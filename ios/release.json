@@ -1,7 +1,7 @@
 {
   "version": "1.0.6",
   "xcode27": true,
-  "build": true,
+  "build": false,
   "testflight": {
     "groups": [
       "Internal",
@@ -15,7 +15,7 @@
   "app_store": {
     "submit": true,
     "release": "after_approval",
-    "replace_in_review": true,
+    "replace_in_review": false,
     "whats_new": {
       "en-US": "New: Puzzles you miss come back after 1, 3, 7, 14 and 30 days, until you've got them.\nNew: Practise my weak spots gives you a mixed set of 10 from what your coach says to work on.\nNew: Your rating counts up or down after each puzzle.\nImproved: A tidier progress card, every rank streak open at any rank, and an up-to-date How it works.",
       "ar-SA": "جديد: الألغاز التي تخطئ فيها تعود بعد 1 و3 و7 و14 و30 يومًا حتى تتقنها.\nجديد: «تدرّب على نقاط ضعفك» يعطيك 10 ألغاز مختلطة مما يقول مدربك أن تركّز عليه.\nجديد: تقييمك يعدّ صعودًا أو نزولًا بعد كل لغز.\nتحسين: بطاقة تقدم أكثر ترتيبًا، وكل سلاسل الرتب متاحة لكل الرتب، وشرح «كيف تعمل» محدَّث.",
@@ -66,5 +66,5 @@
     }
   },
   "release_now": false,
-  "note": "Owner's go-ahead to submit and release 1.0.6 (2026-11-28). Replaces the build in review: a save from 1.0.5 with a second try waiting started the player over (fixed in loadLocal/cleanState). Builds 1.0.6 from main, withdraws the submission of build 2611280452 and submits the new build; released when Apple approves it."
+  "note": "Owner's go-ahead to submit and release 1.0.6 (2026-11-28). App Review turned it down on 2026-11-29 (guideline 2.3.4: the app preview was framed); the preview is now the game full screen. Resubmits the same build, 2611280703 (build false), released when Apple approves it."
 }
