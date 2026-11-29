@@ -246,6 +246,14 @@ def submit_for_review(app_id, v):
     s = open_submission(app_id)
     if s and s['attributes']['state'] in IN_REVIEW:
         log(f"App Store: already {s['attributes']['state'].replace('_', ' ').lower()}"); return
+    if s and s['attributes']['state'] == 'UNRESOLVED_ISSUES':
+        # App Review turned this submission down. Resubmitting it through the API was refused for 40 minutes with
+        # "Version is not ready to be submitted yet" after 1.0.6's fix was in place (29 Nov 2026), and the Resubmit
+        # button in App Store Connect then took it at once: leave it to a person, with everything else ready.
+        log(f"::warning::App Store: version {v['attributes']['versionString']} is ready (build, listing, What's New), but "
+            'App Review turned its submission down before, and the API can\'t resubmit it: in App Store Connect open the '
+            'version and click Resubmit to App Review (read App Review\'s message there first)')
+        return
     if not s:
         s = create('reviewSubmissions', {'platform': 'IOS'}, {'app': rel('apps', app_id)})
     # screenshots and previews just uploaded are still being processed for a few minutes, and adding the version to the
