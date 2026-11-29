@@ -1325,7 +1325,7 @@ function newPlayer(rating) {
 function newDaily() { return { streak: 0, best: 0, last: 0, freezes: 0, days: {} }; }
 const FREEZE_MAX = 2;          /* streak freezes a player can hold */
 const count = v => Math.max(0, v | 0);
-const MARKS = "gyrsx";          /* a daily puzzle move: g first try, y with a hint, r after one wrong try, s after more, x shown (worse to the right) */
+const MARKS = "grsyx";          /* a daily puzzle move: g first try, r after one wrong try, s after more, y with a hint, x shown (worse to the right: a hint outranks wrong tries, so a move that needed one always shows the bulb) */
 function cleanDaily(d) {
   const q = newDaily(); if (!d || typeof d !== "object") return q;
   q.streak = count(d.streak); q.best = Math.max(count(d.best), q.streak); q.last = count(d.last); q.freezes = clamp(count(d.freezes), 0, FREEZE_MAX);
@@ -2656,8 +2656,8 @@ const SQUARE = { g: "🟩", y: "💡", r: "🟨", s: "🟧", x: "🟥" };       
            ⏱ 1:07  🟩💡🟩
            🔥 5
            kingwalk.app/#daily
-   One square per move, as in Duolingo: green first try, yellow after one wrong try, orange after more, red shown, and
-   a bulb with a hint. No moves, so nothing is spoiled. */
+   One square per move, as in Duolingo: green first try, yellow after one wrong try, orange after more, a bulb with a
+   hint (whatever tries came before or after it), red shown. No moves, so nothing is spoiled. */
 /* award: an achievement's name to add after the streak (a daily achievement's card shares the day's result) */
 function dailyShareText(n, award) {
   const p = me(), r = dailyDone(p, n); if (!r) return "";
