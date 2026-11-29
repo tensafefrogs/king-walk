@@ -248,6 +248,15 @@ check(!unknownTags.length, "every Lichess theme the coach maps is one the puzzle
 { const notes = String(JSON.parse(read("android/release.json")).notes || ""), named = ["Duolingo", "Wordle", "Lichess", "Chess.com", "Chessable", "ChessKid"].filter(a => notes.toLowerCase().includes(a.toLowerCase()));
   check(!named.length, "android/release.json's notes don't name other apps or sites", named); }
 
+// the App Store preview shows only the game, full screen (App Review turned down a framed one, guideline 2.3.4): in
+// --preview the game window is the whole picture with no rounded window or shadow, and there's no title or end card
+{ const t = read("scripts/trailer.js"), f = (t.match(/const F = preview \? (\{[^}]*\})/) || [])[1] || "";
+  const num = k => Number((f.match(new RegExp("\\b" + k + ": (\\d+)")) || [])[1]);
+  const full = num("w") === num("gw") && num("h") === num("gh") && num("top") === 0 && num("s") === 1;
+  const unframed = /\$\{preview \? "" : `border-radius:/.test(t);
+  const noCards = /\/\/ 1\. title card[^\n]*\n\s*if \(!preview\)/.test(t) && /\/\/ 7\. end card[^\n]*\n\s*if \(!preview\)/.test(t);
+  check(full && unframed && noCards, "the App Store preview is the game full screen: no window, frame, background or title and end cards", { f, unframed, noCards }); }
+
 // one version number for both apps
 const iv = JSON.parse(read("ios/release.json")).version, av = JSON.parse(read("android/release.json")).version;
 check(iv === av, "the iOS and Android apps have the same version number (ios/release.json, android/release.json)", { ios: iv, android: av });

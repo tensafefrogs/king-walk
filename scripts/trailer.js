@@ -7,8 +7,10 @@
 // usage: node scripts/trailer.js [--vertical | --preview]     Needs Playwright and ffmpeg.
 // Output: press/king-walk-trailer.mp4 (1920x1080) or press/king-walk-trailer-vertical.mp4 (1080x1920), and a poster .jpg.
 // The videos are kept on the media branch, not in main: after watching one, python3 scripts/media.py publish, then commit media.json.
-// --preview makes the App Store app preview instead: ios/store/previews/iphone-1.mp4 (886x1920, 20 to 29 seconds,
-// a silent stereo track, no URL or price on screen).
+// --preview makes the App Store app preview instead: ios/store/previews/iphone-1.mp4 (886x1920, 15 to 30 seconds,
+// a stereo music track, no URL or price on screen). App Review wants only the app on screen, as it looks full screen
+// on the device: the game fills the whole picture, with no window, background, device or title and end cards around
+// it, and the captions lie over the game (Guideline 2.3.4; 1.0.6 was turned down for the framed version).
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path"), os = require("os"), { execFileSync } = require("child_process");
 const server = require("../testing/server");
@@ -17,7 +19,7 @@ const ROOT = path.join(__dirname, "..");
 const preview = process.argv.includes("--preview");
 const vertical = preview || process.argv.includes("--vertical");
 // page size in CSS pixels and scale; the game plays in a window of game size, scaled by s, at (x, top)
-const F = preview ? { w: 443, h: 960, dpr: 2, gw: 390, gh: 760, s: 1, top: 150, name: "iphone-1" }
+const F = preview ? { w: 443, h: 960, dpr: 2, gw: 443, gh: 960, s: 1, top: 0, name: "iphone-1" }
   : vertical ? { w: 540, h: 960, dpr: 2, gw: 390, gh: 760, s: 1, top: 150, name: "king-walk-trailer-vertical" }
   : { w: 1280, h: 720, dpr: 1.5, gw: 870, gh: 716, s: 0.855, top: 24, name: "king-walk-trailer" };
 F.x = Math.round((F.w - F.gw * F.s) / 2);
@@ -86,8 +88,9 @@ const STAGE = `<!doctype html><html><head><meta charset="utf-8"><meta name="view
 <style>${font("Fredoka", 600)}${font("Fredoka", 700)}${font("Nunito", 700)}${font("Nunito", 800)}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#143f38;color:#fdfbf2;font-family:Nunito,system-ui,sans-serif}
 #bg{position:fixed;inset:0;background:radial-gradient(120% 75% at 50% ${vertical ? 8 : 0}%,#1c7868,#143f38 58%,#0f322c)}
-#win{position:absolute;left:${F.x}px;top:${F.top}px;width:${F.gw * F.s}px;height:${F.gh * F.s}px;border-radius:${vertical ? 26 : 16}px;overflow:hidden;
-  box-shadow:0 0 0 1px rgba(253,251,242,.16),0 22px 70px rgba(0,0,0,.45);opacity:0;transition:opacity .7s ease}
+#win{position:absolute;left:${F.x}px;top:${F.top}px;width:${F.gw * F.s}px;height:${F.gh * F.s}px;overflow:hidden;opacity:0;
+  ${preview ? "" /* the game is there from the first frame: no fade in from the background */ : `transition:opacity .7s ease;`}
+  ${preview ? "" : `border-radius:${vertical ? 26 : 16}px;box-shadow:0 0 0 1px rgba(253,251,242,.16),0 22px 70px rgba(0,0,0,.45);`}}
 #win.on{opacity:1}
 #scale{position:relative;width:${F.gw}px;height:${F.gh}px;transform:scale(${F.s});transform-origin:0 0}
 iframe{width:${F.gw}px;height:${F.gh}px;border:0;display:block;background:#edf1ef}
@@ -96,7 +99,8 @@ iframe{width:${F.gw}px;height:${F.gh}px;border:0;display:block;background:#edf1e
   background:rgba(242,194,48,.22);box-shadow:0 0 0 2px rgba(22,48,44,.4),0 0 16px rgba(242,194,48,.6);animation:ring .7s ease-out forwards}
 @keyframes ring{0%{transform:scale(.45);opacity:1}40%{opacity:.95}100%{transform:scale(1.3);opacity:0}}
 #cap{position:absolute;left:0;right:0;text-align:center;font-weight:800;color:#fdfbf2;text-wrap:balance;
-  ${vertical ? `top:0;height:${F.top}px;font-size:${preview ? 25 : 27}px;padding:0 ${preview ? 26 : 34}px;` : `bottom:0;height:${F.h - F.top - F.gh * F.s}px;font-size:30px;`}
+  ${preview ? `left:18px;right:18px;bottom:34px;font-size:23px;padding:16px 20px;border-radius:20px;background:rgba(20,63,56,.92);box-shadow:0 10px 30px rgba(0,0,0,.3);`
+    : vertical ? `top:0;height:${F.top}px;font-size:27px;padding:0 34px;` : `bottom:0;height:${F.h - F.top - F.gh * F.s}px;font-size:30px;`}
   display:flex;align-items:center;justify-content:center;box-sizing:border-box;line-height:1.25;
   opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 #cap.on{opacity:1;transform:none}
@@ -215,10 +219,12 @@ const T=window.T={
   };
   const end = async () => { await E(() => T.caption("")); await wait(400); await stop(); };
 
-  // 1. title card
-  await rec(); await wait(400);
-  await E(() => T.show("#title", true)); await wait(preview ? 1900 : 3200);
-  await E(() => T.show("#title", false)); await wait(500); await stop();
+  // 1. title card (not in the preview, which shows only the game)
+  if (!preview) {
+    await rec(); await wait(400);
+    await E(() => T.show("#title", true)); await wait(3200);
+    await E(() => T.show("#title", false)); await wait(500); await stop();
+  }
 
   // 2. the other side moves first, then the player answers: a mate in 2, confetti, the rating goes up.
   // The preview has a new player's last placement puzzle instead: solved, it ends on the card that says where they placed.
@@ -277,9 +283,11 @@ const T=window.T={
   await wait(2400); await end();
   }
 
-  // 7. end card
-  await rec(); await E(() => T.show("#win", false)); await wait(700);
-  await E(() => T.show("#end", true)); await wait(preview ? 2500 : 4200); await stop();
+  // 7. end card (not in the preview)
+  if (!preview) {
+    await rec(); await E(() => T.show("#win", false)); await wait(700);
+    await E(() => T.show("#end", true)); await wait(4200); await stop();
+  }
 
   if (errs.length) console.log("page errors", errs);
   await b.close(); srv.close();
