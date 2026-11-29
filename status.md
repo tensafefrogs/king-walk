@@ -1,6 +1,6 @@
 # App Store status: King Walk: Chess Puzzles
 
-Updated 2026-11-29 07:32 UTC by `ios/store/release.py status` (the App Store release workflow, after each release and every 6 hours). Not edited by hand.
+Updated 2026-11-29 13:39 UTC by `ios/store/release.py status` (the App Store release workflow, after each release and every 6 hours). Not edited by hand.
 
 App Store page: https://apps.apple.com/app/id6834615859
 
@@ -8,7 +8,7 @@ App Store page: https://apps.apple.com/app/id6834615859
 
 | Version | State | Release | Build |
 | --- | --- | --- | --- |
-| 1.0.6 | WAITING_FOR_REVIEW | AFTER_APPROVAL | 2611280703 |
+| 1.0.6 | REJECTED | AFTER_APPROVAL | 2611280703 |
 | 1.0.5 | READY_FOR_DISTRIBUTION | AFTER_APPROVAL | 2611260318 |
 | 1.0.4 | READY_FOR_DISTRIBUTION | AFTER_APPROVAL | 2611220327 |
 | 1.0.3 | READY_FOR_DISTRIBUTION | AFTER_APPROVAL | 2611181939 |
@@ -19,7 +19,7 @@ App Store page: https://apps.apple.com/app/id6834615859
 
 | State | Submitted |
 | --- | --- |
-| WAITING_FOR_REVIEW | 2026-11-28 07:16 UTC |
+| UNRESOLVED_ISSUES | 2026-11-28 07:16 UTC |
 | COMPLETE | 2026-11-28 06:28 UTC |
 | COMPLETE | 2026-11-26 05:13 UTC |
 | COMPLETE | 2026-11-22 03:59 UTC |
