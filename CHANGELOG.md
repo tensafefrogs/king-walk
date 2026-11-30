@@ -11,7 +11,7 @@ Fixes players wouldn't notice, tooling and store plumbing stay out (the git log 
 
 - **Fixed: the daily's shared result hid a hint after a wrong try.** Each move's square showed the wrong tries (yellow or orange) and dropped the bulb when a hint came too; now a move that needed a hint always shows the bulb. Live on the website; waits for the app.
 
-### 1.0.6 (submitted to App Review 2026-11-28 with a build that replaced the first; turned down 2026-11-29 for its framed app preview, resubmitted the same day with a full-screen one; released on approval; all of it on the website)
+### 1.0.6 (released on the App Store 2026-11-30, build 2611280703; turned down once on 2026-11-29 for its framed app preview and resubmitted with a full-screen one)
 
 - **Fixed: progress could start over after the update.** A save with a missed puzzle still waiting for its second try
   (from before the review schedule) failed to load, and the game began a new player. It loads now, the second tries
