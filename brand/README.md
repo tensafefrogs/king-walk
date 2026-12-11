@@ -49,7 +49,9 @@ Both are in `../fonts/` under the SIL Open Font License.
 
 ## Chess pieces
 
-`pieces/` holds the twelve pieces as separate SVG files on a 100 x 100 grid: `wk`, `wq`, `wr`, `wb`, `wn`, `wp` for White and `bk` to `bp` for Black. They are original to this project. White pieces are cream with an ink outline. Black pieces are slate (`#38454b`) with a near-black outline. Each has a darker right side for depth.
+`pieces/` holds the twelve pieces as separate SVG files on a 100 x 100 grid: `wk`, `wq`, `wr`, `wb`, `wn`, `wp` for White and `bk` to `bp` for Black. They are original to this project. White pieces are cream with an ink outline. Black pieces are slate (`#38454b`) with a near-black outline. Each has a darker right side for depth. The king has a bold cross and the queen a fan of five balls, so the two read apart at a glance (redrawn in December 2026; the old pair looked alike on a phone). The board draws the same pieces (`index.html`, the `pc-` symbols; `testing/parity.js` checks they match).
+
+`icon-king.svg` is the king the app icon and logo are drawn from (`scripts/icon.js`): the king as it was when the icon was made, kept apart so redrawing the board's king doesn't change the icon.
 
 ## Preview image
 

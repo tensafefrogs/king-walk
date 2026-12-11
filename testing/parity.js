@@ -260,6 +260,14 @@ check(!unknownTags.length, "every Lichess theme the coach maps is one the puzzle
   const noCards = /\/\/ 1\. title card[^\n]*\n\s*if \(!preview\)/.test(t) && /\/\/ 7\. end card[^\n]*\n\s*if \(!preview\)/.test(t);
   check(full && unframed && noCards, "the App Store preview is the game full screen: no window, frame, background or title and end cards", { f, unframed, noCards }); }
 
+// the pieces on the board are brand/pieces/ (the widget, achievement art, press kit and sizzle reel read those files)
+{ const html = read("index.html"), off = [];
+  for (const c of ["wk", "wq", "wr", "wb", "wn", "wp", "bk", "bq", "br", "bb", "bn", "bp"]) {
+    const sym = (html.match(new RegExp(`<symbol id="pc-${c}" viewBox="0 0 100 100">([\\s\\S]*?)</symbol>`)) || [])[1];
+    const file = (read(`brand/pieces/${c}.svg`).match(/<svg[^>]*>([\s\S]*)<\/svg>/) || [])[1];
+    if (!sym || sym !== file) off.push(c); }
+  check(!off.length, "the game's pieces are the ones in brand/pieces/ (change both together)", off); }
+
 // one version number for both apps
 const iv = JSON.parse(read("ios/release.json")).version, av = JSON.parse(read("android/release.json")).version;
 check(iv === av, "the iOS and Android apps have the same version number (ios/release.json, android/release.json)", { ios: iv, android: av });

@@ -18,7 +18,7 @@ const out = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
 const GOLD = "#f2c230", INK = "#16302c", CREAM = "#fdfbf2";
 // GRID: cell size and gap, in a 512 square. The king's shapes in their 100 box: crown lobes' top at y 21, base at 90.
 const GRID = { cell: 168, gap: 14 };
-const KING = fs.readFileSync(path.join(ROOT, "brand/pieces/wk.svg"), "utf8");
+const KING = fs.readFileSync(path.join(ROOT, "brand/icon-king.svg"), "utf8");
 const SHAPES = KING.match(/<g fill="#fdfbf2">([\s\S]*?)<\/g>/)[1];
 // the king's drawing in its 100 box, and half its outline: shaded (as on the board) or flat (outlined, for small sizes)
 const king = (flat, id) => flat
