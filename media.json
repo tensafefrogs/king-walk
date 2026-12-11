@@ -1,10 +1,10 @@
 {
   "branch": "media",
   "files": {
-    "ios/store/previews/iphone-1.mp4": "09d08cf59bcb2ea94333691b049aae4a99dd3c22fa4624e009c9ac740e166765",
-    "press/king-walk-trailer.mp4": "67be27faa76e249895c0d77f5c965570781d17b4fa47387cfcb3d3de21430903",
-    "press/king-walk-trailer-vertical.mp4": "e4daae524cbbe60381041d4403fb91702f27f0c6078571dd8c20acc4eba53640",
-    "press/king-walk-sizzle.mp4": "06c31396e65528963c6184310a0e95cacfad1f97e6b0b3c9cbd1bc0151b1d401",
-    "press/king-walk-sizzle-vertical.mp4": "078c8bc1c1a8f64af4bb436b99be081f193ca130d150e9d0405a01ea4c47cd3b"
+    "ios/store/previews/iphone-1.mp4": "4fa052556a7d0f01ca745fb8e90c9e81b3efddd354d04c77fb0a08f0f0b51ee9",
+    "press/king-walk-trailer.mp4": "5a70c64f000f48b2de2bb15d76a9d12802134fd69b381fad1818be6608165e78",
+    "press/king-walk-trailer-vertical.mp4": "6f6842d1997e6c91f39a1c05a39aaf658da531641c94539d753237de1d30de02",
+    "press/king-walk-sizzle.mp4": "dede9cc46fa948f7968db1577cb8c2a09ac818d10c5c80c613fb9213a80f36d7",
+    "press/king-walk-sizzle-vertical.mp4": "763f3fd029751e3da8b3d346c3f5707bc63eb61ffb3e52e34fa326c03f66d36c"
   }
 }
