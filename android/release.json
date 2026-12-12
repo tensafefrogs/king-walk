@@ -1,7 +1,7 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "upload": true,
   "track": "alpha",
   "status": "completed",
-  "notes": "New: puzzles you miss come back after 1, 3, 7, 14 and 30 days. New: Practise my weak spots gives a mixed set of 10. New: your rating counts up or down after each puzzle. Improved: a tidier progress card, every rank streak open at any rank, and an up-to-date How it works."
+  "notes": "Improved: the king and queen are easier to tell apart, with a bolder cross and a wider crown. Fixed: the shared daily result shows every hint you used, even after a wrong try."
 }
