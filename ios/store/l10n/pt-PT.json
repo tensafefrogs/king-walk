@@ -205,31 +205,29 @@
     }
   },
   "screenshots": {
-    "1": {
-      "caption": "Desafios que <b>não dão tréguas</b>",
-      "sub": "Resolveste? O próximo fica mais difícil. Falhaste? Ele abranda."
-    },
+    "1": null,
     "2": {
-      "caption": "<b>53.000</b> problemas de partidas reais",
-      "sub": "Garfos, cravagens, espetos e mates traiçoeiros."
-    },
-    "3": {
-      "caption": "Encravado? <b>Pede uma dica.</b>",
-      "sub": "Não contamos a ninguém."
-    },
-    "4": {
-      "caption": "De Peão a <b>Rei</b>. Bora lá!",
-      "sub": "Sobe de patente. Vence as sequências. Mostra quem manda."
-    },
-    "5": {
       "caption": "Um problema novo <b>todos os dias</b>",
       "sub": "O mesmo para toda a gente. Mantém a sequência viva."
     },
-    "duo-book-1": {
+    "3": null,
+    "4": {
+      "caption": "<b>53.000</b> problemas de partidas reais",
+      "sub": "Garfos, cravagens, espetos e mates traiçoeiros."
+    },
+    "5": {
+      "caption": "Encravado? <b>Pede uma dica.</b>",
+      "sub": "Não contamos a ninguém."
+    },
+    "6": {
+      "caption": "De Peão a <b>Rei</b>. Bora lá!",
+      "sub": "Sobe de patente. Vence as sequências. Mostra quem manda."
+    },
+    "duo-book": {
       "caption": "Dobra-o como um <b>livro</b>",
       "sub": "O tabuleiro numa página. As notas na outra."
     },
-    "duo-table-1": {
+    "duo-table": {
       "caption": "Põe-no de pé. <b>Modo portátil.</b>",
       "sub": "O tabuleiro deitado sob as tuas mãos, o marcador em cima."
     }

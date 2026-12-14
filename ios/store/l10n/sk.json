@@ -205,31 +205,29 @@
     }
   },
   "screenshots": {
-    "1": {
-      "caption": "Úlohy, ktoré <b>vracajú údery</b>",
-      "sub": "Vyriešiš a ďalšia je ťažšia. Pokazíš a hra poľaví."
-    },
+    "1": null,
     "2": {
-      "caption": "<b>53 000</b> úloh zo skutočných partií",
-      "sub": "Vidličky, väzby, napichnutia a zákerné maty."
-    },
-    "3": {
-      "caption": "Nevieš ďalej? <b>Zober nápovedu.</b>",
-      "sub": "Nikomu to nepovieme."
-    },
-    "4": {
-      "caption": "Z Pešiaka <b>Kráľom</b>. Poď na to!",
-      "sub": "Stúpaj v hodnostiach. Prejdi série. Pochváľ sa."
-    },
-    "5": {
       "caption": "Nová úloha <b>každý deň</b>",
       "sub": "Rovnaká pre všetkých. Udrž si sériu."
     },
-    "duo-book-1": {
+    "3": null,
+    "4": {
+      "caption": "<b>53 000</b> úloh zo skutočných partií",
+      "sub": "Vidličky, väzby, napichnutia a zákerné maty."
+    },
+    "5": {
+      "caption": "Nevieš ďalej? <b>Zober nápovedu.</b>",
+      "sub": "Nikomu to nepovieme."
+    },
+    "6": {
+      "caption": "Z Pešiaka <b>Kráľom</b>. Poď na to!",
+      "sub": "Stúpaj v hodnostiach. Prejdi série. Pochváľ sa."
+    },
+    "duo-book": {
       "caption": "Zlož ho ako <b>knihu</b>",
       "sub": "Šachovnica na jednej strane. Poznámky na druhej."
     },
-    "duo-table-1": {
+    "duo-table": {
       "caption": "Postav ho. <b>Režim notebooku.</b>",
       "sub": "Šachovnica naplocho pod rukami, skóre hore."
     }

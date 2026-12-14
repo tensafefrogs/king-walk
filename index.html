@@ -1772,12 +1772,17 @@ function shareProgress(btn, last) {
   try { navigator.clipboard.writeText(text).then(done, () => window.prompt(T("Copy this:"), text)); } catch (e) { window.prompt(T("Copy this:"), text); }
 }
 
-/* The store's rating prompt (App Store, Google Play): only in the app, only right after a clean solve, only once someone has solved 20
-   puzzles, and at most every 4 months. The system decides whether it actually shows (and limits it further). */
-function maybeAskForRating(p) {
-  if (!APP || p.solved < 20 || Date.now() - (S.rateAsked || 0) < 120 * 864e5) return;
-  S.rateAsked = Date.now(); save(); track("rate-ask");
-  setTimeout(() => APP.post({ op: "review" }), 1600);
+/* The store's rating prompt (App Store, Google Play): only in the app, only right after a success, and at most every 4
+   months. The first of these asks: placement finished on a clean solve ("placed", once its card closes), a daily puzzle
+   solved ("daily", once its card closes), or a clean solve once someone has solved 20 puzzles ("solved"). Most players
+   stop before 20, so the first two let the store card show stars sooner (ios/store/funnel-plan.md, step 3). The
+   system decides whether it actually shows (and limits it further: three a year on iOS). */
+const RATE_GAP = 120 * 864e5;
+function maybeAskForRating(p, when) {
+  if (!APP || (when === "solved" && p.solved < 20) || Date.now() - (S.rateAsked || 0) < RATE_GAP) return false;
+  S.rateAsked = Date.now(); save(); track("rate-ask/" + when);
+  setTimeout(() => APP.post({ op: "review" }), when === "solved" ? 1600 : 400);
+  return true;
 }
 
 /* ---------- board: 64 fixed squares, and pieces that slide between them ---------- */
@@ -2168,7 +2173,7 @@ function finish(solvedIt) {
     save();
   }
   reportProgress(p, { clean: score === 1 && !cur.review, r: cur.pz.r, before });
-  if (placed) setTimeout(() => showPlaced(p), REDUCED ? 300 : 900); else checkAwards(p, { clean: score === 1 && !cur.review, r: cur.pz.r, before: level });          /* Giant Slayer: above the level being tried */
+  if (placed) setTimeout(() => showPlaced(p, score === 1), REDUCED ? 300 : 900); else checkAwards(p, { clean: score === 1 && !cur.review, r: cur.pz.r, before: level });          /* Giant Slayer: above the level being tried */
 
   const rankUp = !placed && rankIndex(p.rating) > rankBefore;
   frameEl.classList.add(score > 0 ? "ok" : "miss");
@@ -2203,7 +2208,7 @@ function finish(solvedIt) {
   $("playBtns").hidden = true; $("doneBtns").hidden = false; fitBar(); restart($("doneBtns"), "enter");
   showAreas();
   if (RUN && RUN.practice) stepPractice(score);
-  if (score === 1 && !rankUp) maybeAskForRating(p);
+  if (score === 1 && !rankUp && !placed) maybeAskForRating(p, "solved");
   renderPanel(placed ? undefined : before);
   maybeMeetCoach(p);
   if (rankUp) { const cu = document.querySelector(".lad.cur"); if (cu) restart(cu, "pop"); }
@@ -2403,11 +2408,11 @@ function showCoach() {
 }
 /* the celebration screen, one award after another */
 /* Placement is over: one card with the rank and rating found, then any other new achievements */
-function showPlaced(p) {
+function showPlaced(p, clean) {          /* clean: the last placement puzzle was solved without a hint (the rating prompt may follow) */
   const ri = rankIndex(p.rating), rank = rankName(ri);
   openCard({ art: { piece: RANKS[ri][2], rank: ri }, kind: T("Your level"), title: T("You placed at {rank}", { rank }),
     text: T("Your puzzle rating is {n}. From here it moves a little with each puzzle.", { n: p.rating }), closeLabel: T("Continue"), loud: true,
-    then: () => checkAwards(p),
+    then: () => { checkAwards(p); if (clean) setTimeout(() => whenNoCard(() => maybeAskForRating(p, "placed")), REDUCED ? 400 : 1300); },          /* after any rank award checkAwards shows (it waits 900 ms) */
     onShare: sh => { const t = RANK_GLYPH[ri] + " King Walk \u00b7 " + T("You placed at {rank}", { rank }) + " \u00b7 " + p.rating + (SHARE_URL ? "\n" + SHARE_URL : "");
       track("share/placed"); if (APP) APP.post({ op: "share", text: t }); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else try { navigator.clipboard.writeText(t); sh.textContent = T("Copied"); } catch (e) {} } });
 }
@@ -2648,7 +2653,7 @@ function finishDaily(solved) {
   dailyDoneButtons(); showAreas();
   renderPanel(); sendDaily();
   d.mode = "review";          /* counted: from here it's the result to look at (d: renderPanel drops a daily from before midnight) */
-  setTimeout(() => whenNoCard(() => showDailyDone(awards, d.n)), REDUCED ? 600 : 1500);          /* the day's card, then any achievement it earned */
+  setTimeout(() => whenNoCard(() => { showDailyDone(awards, d.n); if (solved) whenNoCard(() => maybeAskForRating(p, "daily")); }), REDUCED ? 600 : 1500);          /* the day's card, then any achievement it earned */
 }
 const fmtTime = t => Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
 const SQUARE = { g: "🟩", y: "💡", r: "🟨", s: "🟧", x: "🟥" };          /* first try, a hint (the hint button's bulb), one wrong try, more, shown */

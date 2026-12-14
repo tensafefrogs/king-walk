@@ -64,7 +64,7 @@ Every event is named `<prefix>/<event>`. The prefix is `king-walk` for the websi
 | `remind/offered`, `remind/offer-yes` | The app's done card offered a daily reminder (a daily streak of 3, reminders off; once per device), and the player took it (6 pm). How many the offer turns into reminders | the daily's done card |
 | `lefty-on`, `lefty-off` | The Left-handed layout setting is turned on or off | menu |
 | `gamecenter` | The Game Center button is pressed (app only) | menu |
-| `rate-ask` | The app asks iOS to show the rating prompt (iOS may not show it) | `maybeAskForRating()` |
+| `rate-ask/placed`, `rate-ask/daily`, `rate-ask/solved` | The app asks the store to show its rating prompt (the system may not show it), and at which moment: placement finished on a clean solve, a daily puzzle solved, or a clean solve after 20 solved. At most one every 4 months; compare the three to see which moment players reach. Before 1.0.7 the app sent `rate-ask` (only the 20-solve moment) | `maybeAskForRating()` |
 | `sound-off`, `haptics-off` | Sound or haptics turned off | menu |
 | `sound/restart` | The game's sound had gone silent (iOS stopped the audio after an interruption) and was started again on a tap | `wakeAudio()` |
 | `reset` | Start over | menu |

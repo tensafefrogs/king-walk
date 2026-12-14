@@ -47,7 +47,7 @@ def listings():
         if len(lines) != n:
             print(f'{loc}: its description has {len(lines)} lines, the English one {n}: left out'); continue
         desc = '\n'.join(lines[i] for i in keep).replace('VoiceOver', 'TalkBack')
-        out[PLAY[loc]] = {'title': l.get('name', EN['title'])[:30], 'shortDescription': (l.get('subtitle') or '')[:80], 'fullDescription': desc[:4000]}
+        out[PLAY[loc]] = {'title': l.get('name', EN['title'])[:30], 'shortDescription': (l.get('play_short_description') or l.get('subtitle') or '')[:80], 'fullDescription': desc[:4000]}
     return out
 
 

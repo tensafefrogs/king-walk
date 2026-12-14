@@ -205,31 +205,29 @@
     }
   },
   "screenshots": {
-    "1": {
-      "caption": "Sana <b>meydan okuyan</b> bulmacalar",
-      "sub": "Birini çöz, sonraki zorlaşır. Kaçır, biraz geri çekilir."
-    },
+    "1": null,
     "2": {
-      "caption": "Gerçek oyunlardan <b>53.000</b> bulmaca",
-      "sub": "Çatallar, açmazlar, şişler ve sinsi matlar."
-    },
-    "3": {
-      "caption": "Takıldın mı? <b>İpucu al.</b>",
-      "sub": "Kimseye söylemeyiz."
-    },
-    "4": {
-      "caption": "Piyondan <b>Şah'a</b>. Hadi!",
-      "sub": "Rütbe atla. Serileri tamamla. Hava at."
-    },
-    "5": {
       "caption": "<b>Her gün</b> yeni bir bulmaca",
       "sub": "Herkes için aynı. Serini canlı tut."
     },
-    "duo-book-1": {
+    "3": null,
+    "4": {
+      "caption": "Gerçek oyunlardan <b>53.000</b> bulmaca",
+      "sub": "Çatallar, açmazlar, şişler ve sinsi matlar."
+    },
+    "5": {
+      "caption": "Takıldın mı? <b>İpucu al.</b>",
+      "sub": "Kimseye söylemeyiz."
+    },
+    "6": {
+      "caption": "Piyondan <b>Şah'a</b>. Hadi!",
+      "sub": "Rütbe atla. Serileri tamamla. Hava at."
+    },
+    "duo-book": {
       "caption": "<b>Kitap</b> gibi katla",
       "sub": "Bir sayfada tahta. Diğerinde notlar."
     },
-    "duo-table-1": {
+    "duo-table": {
       "caption": "Dik tut. <b>Dizüstü modu.</b>",
       "sub": "Tahta ellerinin altında, skor yukarıda."
     }

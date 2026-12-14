@@ -745,6 +745,34 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
   check(app.hour === 23 && app.dates.length >= 6 && app.dates.length <= 7 && new Set(app.dates).size === app.dates.length && app.titles.every(t => /#\d+/.test(t)), "reminders: a week of days, each once", app);
   check(app.widget && "dailyStreak" in app.widget && app.widget.dailyTodo, "the widget gets the daily state", app.widget);
   await ap.ctx.close();
+  // the store's rating prompt: asked after placement or a solved daily (no 20-solve minimum), after 20 solves otherwise,
+  // and at most once every 4 months whichever moment asks
+  { const rp = await page("", () => { window.sent = []; window.webkit = { messageHandlers: { kingwalk: { postMessage: m => window.sent.push(m) } } }; window.kingWalkApp = {}; });
+    const r = await rp.p.evaluate(async () => {
+      const sleep = ms => new Promise(res => setTimeout(res, ms)), asks = () => window.sent.filter(m => m.op === "review").length, p = me();
+      S.rateAsked = 0; p.solved = 3;
+      const early = maybeAskForRating(p, "solved");
+      const daily = maybeAskForRating(p, "daily"); await sleep(600); const afterDaily = asks();
+      const again = maybeAskForRating(p, "placed");
+      S.rateAsked = Date.now() - 121 * 864e5; p.solved = 20;
+      const later = maybeAskForRating(p, "solved"); await sleep(1800);
+      return { early, daily, afterDaily, again, later, total: asks() };
+    });
+    check(!r.early && r.daily && r.afterDaily === 1 && !r.again && r.later && r.total === 2, "rating prompt: a solved daily asks before 20 solves; one ask per 4 months; after that, 20 solves ask again", r);
+    // a whole daily, solved in the app: the prompt comes once the day's card is closed, not over it
+    const d = await rp.p.evaluate(async () => {
+      const sleep = ms => new Promise(res => setTimeout(res, ms)), asks = () => window.sent.filter(m => m.op === "review").length;
+      S.rateAsked = 0; me().solved = 0; startDaily();
+      for (let i = 0; i < 100 && !(DAILY && cur && cur.daily && !locked); i++) await sleep(100);
+      while (!done) { for (let i = 0; i < 100 && locked && !done; i++) await sleep(50); if (done) break; const m = cur.pz.moves[idx]; commit(m.slice(0, 2), m.slice(2, 4), m[4] || ""); await sleep(300); }
+      let card = false; for (let i = 0; i < 60 && !card; i++) { card = !!document.querySelector(".cele"); if (!card) await sleep(100); }
+      await sleep(800); const duringCard = asks();
+      for (let i = 0; i < 40; i++) { const go = document.querySelector(".cele .go"); if (go) go.click(); else if (asks()) break; await sleep(300); }
+      await sleep(1200);
+      return { card, duringCard, after: asks() };
+    });
+    check(d.card && d.duringCard === 0 && d.after === 1, "rating prompt: a solved daily asks once its card is closed", d);
+    await rp.ctx.close(); }
   // an old save (no awards list) starts with what it has earned: no flood of celebrations
   const old = await page("", () => { if (!sessionStorage.k) { sessionStorage.k = 1; localStorage.setItem("chess-climb-v1", JSON.stringify({ v: 2, updatedAt: 1, cur: 0, players: [{ rating: 1500, peak: 1500, hist: [1500], solved: 300, best: 12 }] })); } });
   await old.p.waitForTimeout(1500);

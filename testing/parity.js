@@ -272,5 +272,23 @@ check(!unknownTags.length, "every Lichess theme the coach maps is one the puzzle
 const iv = JSON.parse(read("ios/release.json")).version, av = JSON.parse(read("android/release.json")).version;
 check(iv === av, "the iOS and Android apps have the same version number (ios/release.json, android/release.json)", { ios: iv, android: av });
 
+// the store listings fit App Store Connect's and Google Play's limits, in every language, and each language has a
+// caption for every screenshot (screenshots.js SHOTS) and the English description's lines (Play keeps them by position)
+{ const L = JSON.parse(read("ios/store/listing.json")), G = JSON.parse(read("android/store/listing.json")), over = [];
+  const len = x => [...(x || "")].length, lim = (where, field, v, n) => { if (!v || len(v) > n) over.push(`${where} ${field}: ${len(v)} of ${n}`); };
+  const shots = [...read("ios/store/screenshots.js").matchAll(/^\s*\{ id: (\d+), caption:/gm)].map(m => m[1]);
+  const lines = L.version.description.split("\n").length;
+  const one = (where, l, caps) => {
+    lim(where, "name", l.name, 30); lim(where, "subtitle", l.subtitle, 30); lim(where, "promotional text", l.promotional_text, 170);
+    lim(where, "keywords", l.keywords, 100); lim(where, "description", l.description, 4000);
+    if (l.play_short_description !== undefined) lim(where, "Google Play short description", l.play_short_description, 80);
+    if (l.description && l.description.split("\n").length !== lines) over.push(`${where} description: ${l.description.split("\n").length} lines, English has ${lines}`);
+    if (caps) for (const id of shots) if (!caps[id] || !/<b>[^<]+<\/b>/.test(caps[id].caption || "") || !caps[id].sub) over.push(`${where} screenshot ${id}: no caption, sub or <b>`);
+  };
+  one("en-US", { ...L.app_info, ...L.version }, null);
+  lim("Google Play", "title", G.title, 30); lim("Google Play", "short description", G.short_description, 80); lim("Google Play", "full description", G.full_description, 4000);
+  for (const f of fs.readdirSync(path.join(ROOT, "ios/store/l10n"))) { const t = JSON.parse(read("ios/store/l10n/" + f)); one(t.locale, t.listing, t.screenshots || {}); }
+  check(shots.length >= 3 && !over.length, "the store listings fit their limits in every language, with a caption for every screenshot", over.slice(0, 12)); }
+
 console.log(`${good} passed, ${bad} failed`);
 process.exit(bad ? 1 : 0);

@@ -1,4 +1,4 @@
-// Makes the App Store screenshots: loads the game with a saved player partway up the ranks, poses five moments,
+// Makes the App Store screenshots: loads the game with a saved player partway up the ranks, poses six moments,
 // captures the screen at the exact device size, then frames each with a caption.
 // usage: node ios/store/screenshots.js [iphone|ipad|duo-inner|duo-book|duo-table|android|tablet] [--lang <locale>]   (default: all devices,
 //        in English). Needs Playwright.
@@ -30,23 +30,27 @@ const DEVICES = {   // App Store sizes: iPhone 6.9" 1320x2868, iPad 13" 2064x275
 const FRAME = { iphone: { cap: 34, sub: 19, top: 0.17, r: 30 }, ipad: { cap: 56, sub: 28, top: 0.15, r: 22 },   // caption sizes, caption band height, corner radius
   "duo-inner": { cap: 40, sub: 22, top: 0.17, r: 26 }, "duo-book": { cap: 40, sub: 22, top: 0.17, r: 26 }, "duo-table": { cap: 38, sub: 21, top: 0.15, r: 22 },
   android: { cap: 28, sub: 16, top: 0.2, r: 26 }, tablet: { cap: 46, sub: 24, top: 0.15, r: 22 } };
-// captions that say what a half-open iPhone Duo does, in place of the usual ones
+// captions that say what a half-open iPhone Duo does, in place of the usual ones, on a shot that shows the board
 const CAPTIONS = {
-  "duo-book": { 1: { caption: "Fold it like a <b>book</b>", sub: "Board on one page. Notes on the other." } },
-  "duo-table": { 1: { caption: "Prop it up. <b>Laptop mode.</b>", sub: "Board flat under your hands, score up top." } },
+  "duo-book": { 4: { caption: "Fold it like a <b>book</b>", sub: "Board on one page. Notes on the other." } },
+  "duo-table": { 5: { caption: "Prop it up. <b>Laptop mode.</b>", sub: "Board flat under your hands, score up top." } },
 };
+const DUO_ID = { "duo-book": 4, "duo-table": 5 };
+// In the order the stores show them. The first three are what App Store search results show, at thumbnail size: each
+// says what the app does in a few words (ios/store/funnel-plan.md, step 2)
 const SHOTS = [
-  { id: 1, caption: "Chess puzzles that <b>fight back</b>", sub: "Solve one, the next gets tougher. Miss one, it backs off." },
-  { id: 2, caption: "<b>53,000</b> real-game puzzles", sub: "Forks, pins, skewers and sneaky mates." },
-  { id: 3, caption: "Stuck? <b>Take a hint.</b>", sub: "We won't tell anyone." },
-  { id: 4, caption: "Pawn to <b>King</b>. Go.", sub: "Climb the ranks. Clear the streaks. Show off." },
-  { id: 5, caption: "A new puzzle <b>every day</b>", sub: "Same one for everyone. Keep your streak alive." },
+  { id: 1, caption: "Finds your <b>level</b> in minutes", sub: "Chess puzzles that fight back: solve one and the next gets tougher." },
+  { id: 2, caption: "A new puzzle <b>every day</b>", sub: "Same one for everyone. Keep your streak alive." },
+  { id: 3, caption: "Learns what you <b>miss</b>", sub: "Your coach finds your weak spots and builds practice sets." },
+  { id: 4, caption: "<b>53,000</b> real-game puzzles", sub: "Forks, pins, skewers and sneaky mates." },
+  { id: 5, caption: "Stuck? <b>Take a hint.</b>", sub: "We won't tell anyone." },
+  { id: 6, caption: "Pawn to <b>King</b>. Go.", sub: "Climb the ranks. Clear the streaks. Show off." },
 ];
-// another language: its captions (l10n/<locale>.json, "screenshots": {"1": {caption, sub}, ..., "duo-book-1", "duo-table-1"})
+// another language: its captions (l10n/<locale>.json, "screenshots": {"1": {caption, sub}, ..., "duo-book", "duo-table"})
 if (L10N) {
   const t = L10N.screenshots || {};
   for (const s of SHOTS) if (t[s.id]) Object.assign(s, t[s.id]); else console.log(LOCALE, "has no caption", s.id, "(English used)");
-  for (const d of ["duo-book", "duo-table"]) if (t[d + "-1"]) Object.assign(CAPTIONS[d][1], t[d + "-1"]);
+  for (const d of ["duo-book", "duo-table"]) if (t[d]) Object.assign(CAPTIONS[d][DUO_ID[d]], t[d]);
 }
 const out = LOCALE ? path.join(__dirname, "screenshots", "l10n", LOCALE) : path.join(__dirname, "screenshots"), raw = path.join(out, "raw");
 fs.mkdirSync(raw, { recursive: true });
@@ -86,42 +90,48 @@ async function solve(p) { while (!(await p.evaluate(() => done))) { await playMo
 const shot = (p, name, id) => { fs.mkdirSync(rawFor(name), { recursive: true }); return p.screenshot({ path: path.join(rawFor(name), `${name}-${id}.png`) }); };
 
 // Seeds that deal a good-looking puzzle (a full-ish board with a clear goal); found by trying a few
-const SEEDS = { 1: 11, 2: 5, 3: 23, 4: 11, 5: 41 };
+const SEEDS = { 1: 11, 2: 41, 3: 11, 4: 5, 5: 23, 6: 11 };
 let srv;
 
 async function capture(b, name) {
-  // 1: the player's turn, with the goal showing
+  // 1: placement done: the card that says where the player placed, over the board
   let g = await newGame(b, name, false, SEEDS[1]);
-  await shot(g.p, name, 1); await g.ctx.close();
-  // 2: solved, with confetti, the rating going up and the puzzle's themes
-  g = await newGame(b, name, false, SEEDS[2]);
-  await g.p.evaluate(() => { countTo = (el, from, to, fmt = String) => { el.textContent = fmt(to); }; });          /* the rating's flip-board count, at its end (the shot comes mid-confetti) */
-  await solve(g.p); await g.p.waitForTimeout(420); await shot(g.p, name, 2); await g.ctx.close();
-  // 3: two hints showing
-  g = await newGame(b, name, false, SEEDS[3]);
-  await g.p.evaluate(() => { showHint(); showHint(); }); await g.p.waitForTimeout(500); await shot(g.p, name, 3); await g.ctx.close();
-  // 4: reaching Rook: the new-rank celebration, once its motion has settled
-  g = await newGame(b, name, false, SEEDS[4]);
-  await g.p.evaluate(() => { const p = me(); p.rating = 1291; p.hist.push(1291); renderPanel(); cur.pz.r = Math.max(cur.pz.r, 1420); });
-  await solve(g.p);
+  await g.p.evaluate(() => showPlaced(me()));
   await g.p.waitForSelector(".cele .cele-btns", { timeout: 10000 }); await g.p.waitForTimeout(2200);
-  await shot(g.p, name, 4); await g.ctx.close();
-  // 5: dark mode, the daily puzzle just solved: a seventh day in a row
-  g = await newGame(b, name, true, SEEDS[5]);
+  await shot(g.p, name, 1); await g.ctx.close();
+  // 2: dark mode, the daily puzzle just solved: a seventh day in a row
+  g = await newGame(b, name, true, SEEDS[2]);
   await g.p.evaluate(() => startDaily());
   await g.p.waitForFunction(() => DAILY && cur && cur.daily && !locked, null, { timeout: 20000 });
   await g.p.evaluate(() => { DAILY.spent = 52; });          /* the page's clock is fixed, so time the solve by hand */
   await solve(g.p);
-  /* the seventh day earns Full Week: close its celebration (shot 4 shows one) to show the board and the week */
+  /* the seventh day earns Full Week: close its celebration (shot 6 shows one) to show the board and the week */
   /* then the share card: close each card as it comes, until none has come for a few seconds */
   for (let quiet = 0; quiet < 8; ) {
     const go = await g.p.$(".cele .go");
     if (go) { quiet = 0; await g.p.waitForTimeout(1400); await go.click().catch(() => {}); await g.p.waitForTimeout(400); } else { quiet++; await g.p.waitForTimeout(400); }
   }
   await g.p.evaluate(() => document.activeElement && document.activeElement.blur());
-  await g.p.waitForTimeout(500); await shot(g.p, name, 5);
+  await g.p.waitForTimeout(500); await shot(g.p, name, 2);
   if (g.errs.length) console.log(name, "page errors", g.errs);
   await g.ctx.close();
+  // 3: the coach: what to work on, what the player is strong at, and the practice button
+  g = await newGame(b, name, false, SEEDS[3]);
+  await g.p.evaluate(() => { const c = document.getElementById("coachBox"); c.scrollIntoView({ block: "center" }); });
+  await g.p.waitForTimeout(400); await shot(g.p, name, 3); await g.ctx.close();
+  // 4: solved, with confetti, the rating going up and the puzzle's themes
+  g = await newGame(b, name, false, SEEDS[4]);
+  await g.p.evaluate(() => { countTo = (el, from, to, fmt = String) => { el.textContent = fmt(to); }; });          /* the rating's flip-board count, at its end (the shot comes mid-confetti) */
+  await solve(g.p); await g.p.waitForTimeout(420); await shot(g.p, name, 4); await g.ctx.close();
+  // 5: two hints showing
+  g = await newGame(b, name, false, SEEDS[5]);
+  await g.p.evaluate(() => { showHint(); showHint(); }); await g.p.waitForTimeout(500); await shot(g.p, name, 5); await g.ctx.close();
+  // 6: reaching Rook: the new-rank celebration, once its motion has settled
+  g = await newGame(b, name, false, SEEDS[6]);
+  await g.p.evaluate(() => { const p = me(); p.rating = 1291; p.hist.push(1291); renderPanel(); cur.pz.r = Math.max(cur.pz.r, 1420); });
+  await solve(g.p);
+  await g.p.waitForSelector(".cele .cele-btns", { timeout: 10000 }); await g.p.waitForTimeout(2200);
+  await shot(g.p, name, 6); await g.ctx.close();
   console.log(name, "captured");
 }
 

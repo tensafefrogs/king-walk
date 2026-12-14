@@ -205,31 +205,29 @@
     }
   },
   "screenshots": {
-    "1": {
-      "caption": "Shakkia, joka <b>iskee takaisin</b>",
-      "sub": "Ratkaise yksi, niin seuraava on kovempi. Mene vikaan, niin se hellittää."
-    },
+    "1": null,
     "2": {
-      "caption": "<b>53 000</b> tehtävää oikeista peleistä",
-      "sub": "Haarukoita, kiinnityksiä, seivästyksiä ja ovelia matteja."
-    },
-    "3": {
-      "caption": "Jumissa? <b>Ota vihje.</b>",
-      "sub": "Emme kerro kenellekään."
-    },
-    "4": {
-      "caption": "Sotilaasta <b>Kuninkaaksi</b>. Nyt!",
-      "sub": "Nouse arvoissa. Läpäise putket. Esittele."
-    },
-    "5": {
       "caption": "Uusi tehtävä <b>joka päivä</b>",
       "sub": "Sama kaikille. Pidä putkesi hengissä."
     },
-    "duo-book-1": {
+    "3": null,
+    "4": {
+      "caption": "<b>53 000</b> tehtävää oikeista peleistä",
+      "sub": "Haarukoita, kiinnityksiä, seivästyksiä ja ovelia matteja."
+    },
+    "5": {
+      "caption": "Jumissa? <b>Ota vihje.</b>",
+      "sub": "Emme kerro kenellekään."
+    },
+    "6": {
+      "caption": "Sotilaasta <b>Kuninkaaksi</b>. Nyt!",
+      "sub": "Nouse arvoissa. Läpäise putket. Esittele."
+    },
+    "duo-book": {
       "caption": "Taita se kuin <b>kirja</b>",
       "sub": "Lauta yhdellä sivulla. Muistiinpanot toisella."
     },
-    "duo-table-1": {
+    "duo-table": {
       "caption": "Nosta pystyyn. <b>Läppäritila.</b>",
       "sub": "Lauta tasaisena käsiesi alla, luvut ylhäällä."
     }

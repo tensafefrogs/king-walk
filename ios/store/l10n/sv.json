@@ -205,31 +205,29 @@
     }
   },
   "screenshots": {
-    "1": {
-      "caption": "Problem som <b>slår tillbaka</b>",
-      "sub": "Lös ett, nästa blir tuffare. Missa ett, det backar."
-    },
+    "1": null,
     "2": {
-      "caption": "<b>53 000</b> problem från riktiga partier",
-      "sub": "Gafflar, bindningar, spett och lömska mattsättningar."
-    },
-    "3": {
-      "caption": "Fastnat? <b>Ta en ledtråd.</b>",
-      "sub": "Vi säger inget till någon."
-    },
-    "4": {
-      "caption": "Från Bonde till <b>Kung</b>. Kör!",
-      "sub": "Klättra i rang. Klara sviterna. Skryt."
-    },
-    "5": {
       "caption": "Ett nytt problem <b>varje dag</b>",
       "sub": "Samma för alla. Håll sviten vid liv."
     },
-    "duo-book-1": {
+    "3": null,
+    "4": {
+      "caption": "<b>53 000</b> problem från riktiga partier",
+      "sub": "Gafflar, bindningar, spett och lömska mattsättningar."
+    },
+    "5": {
+      "caption": "Fastnat? <b>Ta en ledtråd.</b>",
+      "sub": "Vi säger inget till någon."
+    },
+    "6": {
+      "caption": "Från Bonde till <b>Kung</b>. Kör!",
+      "sub": "Klättra i rang. Klara sviterna. Skryt."
+    },
+    "duo-book": {
       "caption": "Vik den som en <b>bok</b>",
       "sub": "Brädet på ena sidan. Anteckningar på den andra."
     },
-    "duo-table-1": {
+    "duo-table": {
       "caption": "Ställ upp den. <b>Laptopläge.</b>",
       "sub": "Brädet plant under händerna, ställningen överst."
     }

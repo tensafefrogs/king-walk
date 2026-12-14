@@ -110,7 +110,7 @@ def main():
     section('Help (times used; the game counts milestones, not every puzzle, so compare these over time)', [('first hint', 'hint/1'), ('second hint', 'hint/2'), ('answer shown', 'answer')])
     section('Sharing', [('progress', 'share'), ('daily result', 'share/daily'), ('an achievement', 'share/award'), ('placement', 'share/placed')])
     section('Settings and other', [(e, e) for e in ('mode/easy', 'mode/normal', 'mode/hard', 'remind/8', 'remind/12', 'remind/18', 'remind/20', 'remind/off',
-        'lefty-on', 'sound-off', 'haptics-off', 'gamecenter', 'rate-ask', 'fold/table', 'fold/book', 'save-code/copy', 'save-code/load', 'icloud/newer', 'reset', 'tip/closed', 'app-promo')])
+        'lefty-on', 'sound-off', 'haptics-off', 'gamecenter', 'rate-ask', 'rate-ask/placed', 'rate-ask/daily', 'rate-ask/solved', 'fold/table', 'fold/book', 'save-code/copy', 'save-code/load', 'icloud/newer', 'reset', 'tip/closed', 'app-promo')])
     print('A % is of what the section title names (new players), or of the first row of its group.')
 
 

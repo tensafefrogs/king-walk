@@ -205,31 +205,29 @@
     }
   },
   "screenshots": {
-    "1": {
-      "caption": "Uganke, ki <b>vračajo udarce</b>",
-      "sub": "Rešiš eno in naslednja je trša. Zgrešiš in igra popusti."
-    },
+    "1": null,
     "2": {
-      "caption": "<b>53.000</b> ugank iz resničnih partij",
-      "sub": "Vilice, vezave, nabodala in zahrbtni mati."
-    },
-    "3": {
-      "caption": "Ne gre naprej? <b>Vzemi namig.</b>",
-      "sub": "Nikomur ne bomo povedali."
-    },
-    "4": {
-      "caption": "Od Kmeta do <b>Kralja</b>. Gremo!",
-      "sub": "Pridobivaj nazive. Opravi nize. Pobahaj se."
-    },
-    "5": {
       "caption": "Nova uganka <b>vsak dan</b>",
       "sub": "Ista za vse. Ohrani svoj niz."
     },
-    "duo-book-1": {
+    "3": null,
+    "4": {
+      "caption": "<b>53.000</b> ugank iz resničnih partij",
+      "sub": "Vilice, vezave, nabodala in zahrbtni mati."
+    },
+    "5": {
+      "caption": "Ne gre naprej? <b>Vzemi namig.</b>",
+      "sub": "Nikomur ne bomo povedali."
+    },
+    "6": {
+      "caption": "Od Kmeta do <b>Kralja</b>. Gremo!",
+      "sub": "Pridobivaj nazive. Opravi nize. Pobahaj se."
+    },
+    "duo-book": {
       "caption": "Prepogni ga kot <b>knjigo</b>",
       "sub": "Šahovnica na eni strani. Zapiski na drugi."
     },
-    "duo-table-1": {
+    "duo-table": {
       "caption": "Postavi ga pokonci. <b>Način prenosnika.</b>",
       "sub": "Šahovnica ploska pod rokami, rezultat zgoraj."
     }

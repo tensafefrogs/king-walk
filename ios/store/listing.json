@@ -1,7 +1,7 @@
 {
   "app_info": {
     "name": "King Walk: Chess Puzzles",
-    "subtitle": "Chess puzzles that fight back",
+    "subtitle": "Daily tactics trainer & coach",
     "privacy_policy_url": "https://kingwalk.app/privacy.html",
     "category": "GAMES",
     "subcategories": [
@@ -13,9 +13,9 @@
   },
   "version": {
     "copyright": "2026 Geoff Stearns",
-    "promotional_text": "Spot the fork. Find the mate. Survive the streak. 53,000 puzzles from real games that get harder as you get better. Plays offline. Pawn today, King someday.",
-    "description": "Think you can see three moves ahead? Prove it.\n\nKing Walk throws real chess puzzles at you, 53,000 of them, pulled from actual games. Solve one and the next gets tougher. Miss one and it backs off. A few dozen puzzles in, it knows exactly how good you are. Then it starts pushing.\n\nYou start as a Pawn. Earn Knight, Bishop, Rook and Queen. Reach King and you've walked the whole board.\n\n• 53,000 puzzles from real games: forks, pins, skewers and sneaky back-rank mates\n• A rating that finds your level and climbs with you\n• A coach that learns your weak spots, with practice sets to work on them\n• A daily puzzle, the same for everyone. Keep the streak alive, brag in emoji\n• Rank streaks: 15 puzzles, no hints, one miss and you're out\n• Challenge friends in Game Center and settle who's actually good\n• Stuck? Take a hint. We won't tell anyone.\n• Missed one? It comes back later for a rematch\n• Big, loud celebrations every time you rank up\n• Widgets for your Home Screen, Lock Screen and StandBy\n• A daily reminder, if you want one\n• Haptics, dark mode, VoiceOver and larger text\n• Plays fully offline: every puzzle is on your device. No account, no ads, no in-app purchases\n\nThe puzzles come from the public-domain Lichess puzzle database. King Walk is not made or endorsed by Lichess.",
-    "keywords": "tactics,checkmate,mate in 2,elo,rating,trainer,strategy,board,offline,logic,fork,pin,endgame,daily",
+    "promotional_text": "A daily chess puzzle, a coach that learns your weak spots, and 53,000 real-game puzzles at your level. Pay once: no ads, no account, no subscription. Plays offline.",
+    "description": "King Walk is a chess tactics trainer: a daily puzzle, a coach that finds your weak spots, and 53,000 puzzles from real games, matched to your level.\n\nThink you can see three moves ahead? Prove it. King Walk throws real chess puzzles at you, 53,000 of them, pulled from actual games. Solve one and the next gets tougher. Miss one and it backs off. A few dozen puzzles in, it knows exactly how good you are. Then it starts pushing.\n\nYou start as a Pawn. Earn Knight, Bishop, Rook and Queen. Reach King and you've walked the whole board.\n\n• 53,000 puzzles from real games: forks, pins, skewers and sneaky back-rank mates\n• A rating that finds your level and climbs with you\n• A coach that learns your weak spots, with practice sets to work on them\n• A daily puzzle, the same for everyone. Keep the streak alive, brag in emoji\n• Rank streaks: 15 puzzles, no hints, one miss and you're out\n• Challenge friends in Game Center and settle who's actually good\n• Stuck? Take a hint. We won't tell anyone.\n• Missed one? It comes back later for a rematch\n• Big, loud celebrations every time you rank up\n• Widgets for your Home Screen, Lock Screen and StandBy\n• A daily reminder, if you want one\n• Haptics, dark mode, VoiceOver and larger text\n• Plays fully offline: every puzzle is on your device. No account, no ads, no in-app purchases\n\nThe puzzles come from the public-domain Lichess puzzle database. King Walk is not made or endorsed by Lichess.",
+    "keywords": "checkmate,mate in 1,mate in 2,elo,rating,strategy,board,offline,fork,pin,endgame,learn,training",
     "support_url": "https://kingwalk.app/support.html",
     "marketing_url": "https://kingwalk.app/"
   },
@@ -27,21 +27,24 @@
       "screenshots/iphone-2.png",
       "screenshots/iphone-3.png",
       "screenshots/iphone-4.png",
-      "screenshots/iphone-5.png"
+      "screenshots/iphone-5.png",
+      "screenshots/iphone-6.png"
     ],
     "APP_IPAD_PRO_3GEN_129": [
       "screenshots/ipad-1.png",
       "screenshots/ipad-2.png",
       "screenshots/ipad-3.png",
       "screenshots/ipad-4.png",
-      "screenshots/ipad-5.png"
+      "screenshots/ipad-5.png",
+      "screenshots/ipad-6.png"
     ],
     "APP_IPHONE_DUO": [
-      "screenshots/duo-table-1.png",
-      "screenshots/duo-book-2.png",
-      "screenshots/duo-table-4.png",
+      "screenshots/duo-inner-1.png",
+      "screenshots/duo-table-2.png",
       "screenshots/duo-inner-3.png",
-      "screenshots/duo-table-5.png"
+      "screenshots/duo-table-5.png",
+      "screenshots/duo-book-4.png",
+      "screenshots/duo-table-6.png"
     ]
   },
   "creative": [

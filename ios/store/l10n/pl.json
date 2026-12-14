@@ -205,31 +205,29 @@
     }
   },
   "screenshots": {
-    "1": {
-      "caption": "Zadania, które <b>oddają cios</b>",
-      "sub": "Rozwiąż jedno, następne jest trudniejsze. Pomyl się, gra odpuści."
-    },
+    "1": null,
     "2": {
-      "caption": "<b>53 000</b> zadań z prawdziwych partii",
-      "sub": "Widełki, związania, szpile i podstępne maty."
-    },
-    "3": {
-      "caption": "Zacięło się? <b>Weź podpowiedź.</b>",
-      "sub": "Nikomu nie powiemy."
-    },
-    "4": {
-      "caption": "Od Pionka do <b>Króla</b>. Naprzód!",
-      "sub": "Zdobywaj rangi. Zaliczaj serie. Chwal się."
-    },
-    "5": {
       "caption": "Nowe zadanie <b>każdego dnia</b>",
       "sub": "To samo dla wszystkich. Nie przerywaj serii."
     },
-    "duo-book-1": {
+    "3": null,
+    "4": {
+      "caption": "<b>53 000</b> zadań z prawdziwych partii",
+      "sub": "Widełki, związania, szpile i podstępne maty."
+    },
+    "5": {
+      "caption": "Zacięło się? <b>Weź podpowiedź.</b>",
+      "sub": "Nikomu nie powiemy."
+    },
+    "6": {
+      "caption": "Od Pionka do <b>Króla</b>. Naprzód!",
+      "sub": "Zdobywaj rangi. Zaliczaj serie. Chwal się."
+    },
+    "duo-book": {
       "caption": "Złóż jak <b>książkę</b>",
       "sub": "Szachownica na jednej stronie. Notatki na drugiej."
     },
-    "duo-table-1": {
+    "duo-table": {
       "caption": "Postaw go. <b>Tryb laptopa.</b>",
       "sub": "Szachownica płasko pod rękami, wynik na górze."
     }

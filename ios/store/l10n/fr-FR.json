@@ -204,31 +204,29 @@
     }
   },
   "screenshots": {
-    "1": {
-      "caption": "Des énigmes qui <b>ripostent</b>",
-      "sub": "Résous-en un, le suivant est plus dur. Rates-en un, il lève le pied."
-    },
+    "1": null,
     "2": {
-      "caption": "<b>53 000</b> problèmes de vraies parties",
-      "sub": "Fourchettes, clouages, enfilades et mats sournois."
-    },
-    "3": {
-      "caption": "Tu sèches ? <b>Prends un indice.</b>",
-      "sub": "On ne le dira à personne."
-    },
-    "4": {
-      "caption": "Du Pion au <b>Roi</b>. C'est parti !",
-      "sub": "Monte en rang. Boucle les séries. Frime."
-    },
-    "5": {
       "caption": "Un nouveau problème <b>chaque jour</b>",
       "sub": "Le même pour tout le monde. Garde ta série en vie."
     },
-    "duo-book-1": {
+    "3": null,
+    "4": {
+      "caption": "<b>53 000</b> problèmes de vraies parties",
+      "sub": "Fourchettes, clouages, enfilades et mats sournois."
+    },
+    "5": {
+      "caption": "Tu sèches ? <b>Prends un indice.</b>",
+      "sub": "On ne le dira à personne."
+    },
+    "6": {
+      "caption": "Du Pion au <b>Roi</b>. C'est parti !",
+      "sub": "Monte en rang. Boucle les séries. Frime."
+    },
+    "duo-book": {
       "caption": "Plie-le comme un <b>livre</b>",
       "sub": "L'échiquier sur une page. Les notes sur l'autre."
     },
-    "duo-table-1": {
+    "duo-table": {
       "caption": "Pose-le debout. <b>Mode portable.</b>",
       "sub": "L'échiquier à plat sous tes mains, le score en haut."
     }

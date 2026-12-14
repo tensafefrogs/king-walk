@@ -204,31 +204,29 @@
     }
   },
   "screenshots": {
-    "1": {
-      "caption": "Puzzels die <b>terugvechten</b>",
-      "sub": "Opgelost? De volgende is pittiger. Fout? Dan wordt het makkelijker."
-    },
+    "1": null,
     "2": {
-      "caption": "<b>53.000</b> puzzels uit echte partijen",
-      "sub": "Vorken, penningen, spiesen en geniepige matjes."
-    },
-    "3": {
-      "caption": "Vast? <b>Neem een hint.</b>",
-      "sub": "We vertellen het aan niemand."
-    },
-    "4": {
-      "caption": "Van Pion naar <b>Koning</b>. Gaan!",
-      "sub": "Stijg in rang. Haal de reeksen. Schep op."
-    },
-    "5": {
       "caption": "<b>Elke dag</b> een nieuwe puzzel",
       "sub": "Voor iedereen dezelfde. Houd je reeks in leven."
     },
-    "duo-book-1": {
+    "3": null,
+    "4": {
+      "caption": "<b>53.000</b> puzzels uit echte partijen",
+      "sub": "Vorken, penningen, spiesen en geniepige matjes."
+    },
+    "5": {
+      "caption": "Vast? <b>Neem een hint.</b>",
+      "sub": "We vertellen het aan niemand."
+    },
+    "6": {
+      "caption": "Van Pion naar <b>Koning</b>. Gaan!",
+      "sub": "Stijg in rang. Haal de reeksen. Schep op."
+    },
+    "duo-book": {
       "caption": "Vouw hem als een <b>boek</b>",
       "sub": "Het bord op de ene pagina. Notities op de andere."
     },
-    "duo-table-1": {
+    "duo-table": {
       "caption": "Zet hem rechtop. <b>Laptopmodus.</b>",
       "sub": "Het bord plat onder je handen, de stand bovenaan."
     }
