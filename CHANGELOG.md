@@ -9,6 +9,7 @@ Fixes players wouldn't notice, tooling and store plumbing stay out (the git log 
 
 ### Next app version (1.0.7)
 
+- **The app may ask for a rating sooner:** after placement ends on a clean solve, or after a solved daily puzzle, as well as after 20 solved puzzles; still only right after a success and at most once every four months. Waits for the app (the website never asks).
 - **Improved: the king and queen are easier to tell apart.** The king's cross is bolder and taller, and the queen's crown is a wider fan of five balls on deep points. Live on the website; waits for the app.
 - **Fixed: the daily's shared result hid a hint after a wrong try.** Each move's square showed the wrong tries (yellow or orange) and dropped the bulb when a hint came too; now a move that needed a hint always shows the bulb. Live on the website; waits for the app.
 

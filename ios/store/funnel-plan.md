@@ -38,6 +38,9 @@ Three things in that search card work against King Walk today:
 
 ### 2. Make the search card say more (next release, a few hours)
 
+**Done for 1.0.7 (14 December):** subtitle "Daily tactics trainer & coach", new keywords, the first three screenshots below (placement, the daily, the coach) with six in all, a plain first line in the description, and promotional text that makes the one price a reason to buy, in every language and on Google Play. They go live with 1.0.7 (the promotional text as soon as the listing workflow runs). Compare page views per impression in `appstats.md` for the weeks either side.
+
+
 - **Subtitle:** new words instead of repeated ones. Candidates: "Daily tactics trainer", "Tactics trainer, daily puzzle", "Daily puzzle and tactics coach". The slogan "fight back" moves to the first screenshot.
 - **Keyword field:** drop words already in the name or subtitle (they count once anywhere), and add what people search for: "mate in 1", "chess tactics", "chess training", "chess coach", "brain", "learn chess".
 - **First three screenshots** are what shows in search, at thumbnail size. Each needs one big idea in a few words and a board you can read:
@@ -48,6 +51,9 @@ Three things in that search card work against King Walk today:
 - **Icon:** no change yet; test it with Product Page Optimization once traffic allows (step 6).
 
 ### 3. Get ratings sooner (next release, an hour)
+
+**Done for 1.0.7:** the prompt also comes after placement (on a clean last solve) and after a solved daily, each once its card has closed; events `rate-ask/placed`, `rate-ask/daily`, `rate-ask/solved`.
+
 
 - Ask for a rating after the first daily puzzle solved without the answer, or after placement, as well as after 20 solves; keep Apple's limit (three prompts a year) and only right after a success. Track `review/asked/<when>` to see which moment works.
 - **(owner)** Ask TestFlight testers and friends who bought the app to leave a rating; a handful of five-star ratings changes the search card more than anything else here.

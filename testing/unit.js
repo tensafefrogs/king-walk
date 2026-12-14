@@ -762,7 +762,7 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
     // a whole daily, solved in the app: the prompt comes once the day's card is closed, not over it
     const d = await rp.p.evaluate(async () => {
       const sleep = ms => new Promise(res => setTimeout(res, ms)), asks = () => window.sent.filter(m => m.op === "review").length;
-      S.rateAsked = 0; me().solved = 0; startDaily();
+      window.sent = []; S.rateAsked = 0; me().solved = 0; startDaily();
       for (let i = 0; i < 100 && !(DAILY && cur && cur.daily && !locked); i++) await sleep(100);
       while (!done) { for (let i = 0; i < 100 && locked && !done; i++) await sleep(50); if (done) break; const m = cur.pz.moves[idx]; commit(m.slice(0, 2), m.slice(2, 4), m[4] || ""); await sleep(300); }
       let card = false; for (let i = 0; i < 60 && !card; i++) { card = !!document.querySelector(".cele"); if (!card) await sleep(100); }

@@ -9,8 +9,8 @@ The text, URLs, categories, age rating, review notes and screenshots are uploade
 | Material | Size / limit | Made by | Status |
 | --- | --- | --- | --- |
 | App icon (light, dark, tinted) | 1024×1024 | `node ios/scripts/art.js` from `brand/mark-square.svg` | Done: `ios/KingWalk/Assets.xcassets/AppIcon.appiconset/` |
-| iPhone screenshots, 6.9" | 1320×2868, 3 to 10 | `node ios/store/screenshots.js iphone` | Done: `screenshots/iphone-1` to `5` |
-| iPad screenshots, 13" | 2064×2752, 3 to 10 | `node ios/store/screenshots.js ipad` | Done: `screenshots/ipad-1` to `5` |
+| iPhone screenshots, 6.9" | 1320×2868, 3 to 10 | `node ios/store/screenshots.js iphone` | Done: `screenshots/iphone-1` to `6` |
+| iPad screenshots, 13" | 2064×2752, 3 to 10 | `node ios/store/screenshots.js ipad` | Done: `screenshots/ipad-1` to `6` |
 | iPhone Duo screenshots | inner screen 2007×2853 (open, or held like a book) and 2853×2007 (propped up) | `node ios/store/screenshots.js duo-inner`, `duo-book`, `duo-table` | Done: one set of five, `APP_IPHONE_DUO` in `listing.json` |
 | App preview video (iPhone, also used for iPhone Duo) | 886×1920, 15 to 30 s, stereo audio track | `node scripts/trailer.js --preview` | `previews/iphone-1.mp4` |
 | Product page header and search results art (iOS 27) | 5244×2950 (16:9), no alpha | `node ios/store/header.js` | Done: `header/universal-16x9.png` (+ 21:9 and 3:2 cuts) |
@@ -29,28 +29,31 @@ Optional, later: a Promotional Event card (needs a 1920×1080 image, no text), i
 ## App information
 
 - **Name** (30): King Walk: Chess Puzzles
-- **Subtitle** (30): Chess puzzles that fight back
+- **Subtitle** (30): Daily tactics trainer & coach (since 1.0.7; new search words, none repeated from the name. Before: "Chess puzzles that fight back", which is now the line under the first screenshot)
 - **Category:** Games. Subcategories: Board, Puzzle. Secondary category: Education
 - **Content rights:** Yes, it contains third-party content, and we have the rights: the puzzles are from the Lichess puzzle database, public domain (CC0)
 - **Age rating:** None to every question. Rating: 4+
 - **Copyright:** © 2026 Geoff Stearns
 
-## Version 1.0
+## Version text
+
+The text as it is now; `listing.json` is what's uploaded, so change it there and keep this in step. Since 1.0.7 the first line of the description says plainly what the app is (only that line shows before "more"), and the promotional text makes the one price a reason to buy (`funnel-plan.md`, step 2).
 
 **Promotional text** (170, can change without a new build):
 
-> Spot the fork. Find the mate. Survive the streak. 53,000 puzzles from real games that get harder as you get better. Pawn today, King someday.
+> A daily chess puzzle, a coach that learns your weak spots, and 53,000 real-game puzzles at your level. Pay once: no ads, no account, no subscription. Plays offline.
 
 **Description** (4000):
 
-> Think you can see three moves ahead? Prove it.
+> King Walk is a chess tactics trainer: a daily puzzle, a coach that finds your weak spots, and 53,000 puzzles from real games, matched to your level.
 >
-> King Walk throws real chess puzzles at you, 53,000 of them, pulled from actual games. Solve one and the next gets tougher. Miss one and it backs off. A few dozen puzzles in, it knows exactly how good you are. Then it starts pushing.
+> Think you can see three moves ahead? Prove it. King Walk throws real chess puzzles at you, 53,000 of them, pulled from actual games. Solve one and the next gets tougher. Miss one and it backs off. A few dozen puzzles in, it knows exactly how good you are. Then it starts pushing.
 >
 > You start as a Pawn. Earn Knight, Bishop, Rook and Queen. Reach King and you've walked the whole board.
 >
 > • 53,000 puzzles from real games: forks, pins, skewers and sneaky back-rank mates
 > • A rating that finds your level and climbs with you
+> • A coach that learns your weak spots, with practice sets to work on them
 > • A daily puzzle, the same for everyone. Keep the streak alive, brag in emoji
 > • Rank streaks: 15 puzzles, no hints, one miss and you're out
 > • Challenge friends in Game Center and settle who's actually good
@@ -60,13 +63,15 @@ Optional, later: a Promotional Event card (needs a 1920×1080 image, no text), i
 > • Widgets for your Home Screen, Lock Screen and StandBy
 > • A daily reminder, if you want one
 > • Haptics, dark mode, VoiceOver and larger text
-> • Works offline. No account, no ads, no in-app purchases
+> • Plays fully offline: every puzzle is on your device. No account, no ads, no in-app purchases
 >
 > The puzzles come from the public-domain Lichess puzzle database. King Walk is not made or endorsed by Lichess.
 
-**Keywords** (100, commas, no spaces after them; words already in the name, like chess and puzzles, don't need repeating):
+**Keywords** (100, commas, no spaces after them; words already in the name or subtitle count once anywhere, so they aren't repeated):
 
-> tactics,checkmate,mate in 2,elo,rating,trainer,strategy,board,brain,logic,fork,pin,endgame,daily
+> checkmate,mate in 1,mate in 2,elo,rating,strategy,board,offline,fork,pin,endgame,learn,training
+
+**Other languages** (`l10n/<locale>.json`): the same fields, translated for search in that language rather than word for word, and `play_short_description`, Google Play's short description (80) in that language (`android/store/listing.py` uses it, or the subtitle where there's none). `testing/parity.js` checks every field's limit in every language.
 
 **Support URL:** https://kingwalk.app/support.html
 **Marketing URL:** https://kingwalk.app/
@@ -74,15 +79,18 @@ Optional, later: a Promotional Event card (needs a 1920×1080 image, no text), i
 
 ## Screenshots
 
-Five per device, in this order. Each is the real game at the device's size, framed on the brand's deep teal with a caption. They're made from a saved player at Bishop rank (rating about 1110), so the progress card and chart look lived in. Re-run the script after any change to what's on screen and look at the results before committing.
+Six per device, in this order. Each is the real game at the device's size, framed on the brand's deep teal with a caption. They're made from a saved player at Bishop rank (rating about 1110), so the progress card and chart look lived in. Re-run the script after any change to what's on screen and look at the results.
+
+The first three are what App Store search results show, at thumbnail size, so each says what the app does in a few words (since 1.0.7; `funnel-plan.md`, step 2). Slogans and the rest come after.
 
 | # | Caption | Shows |
 | --- | --- | --- |
-| 1 | Chess puzzles that fight back | A puzzle, the player's turn, with the goal |
-| 2 | 53,000 real-game puzzles | Solved: confetti, the rating going up, the puzzle's themes |
-| 3 | Stuck? Take a hint. | Both hint circles on the board |
-| 4 | Pawn to King. Go. | The new-rank celebration on reaching Rook |
-| 5 | A new puzzle every day | Dark mode, the daily puzzle just solved: a seventh day in a row |
+| 1 | Finds your level in minutes | The card at the end of placement: You placed at Bishop |
+| 2 | A new puzzle every day | Dark mode, the daily puzzle just solved: a seventh day in a row |
+| 3 | Learns what you miss | The coach: what to work on, what the player is strong at, Practise my weak spots |
+| 4 | 53,000 real-game puzzles | Solved: confetti, the rating going up, the puzzle's themes |
+| 5 | Stuck? Take a hint. | Both hint circles on the board |
+| 6 | Pawn to King. Go. | The new-rank celebration on reaching Rook |
 
 The page's clock is fixed to Saturday 21 November 2026 (`SHOT_DATE` in `testing/media.js`), so the daily puzzle and its week look the same whenever the screenshots are made.
 
@@ -90,7 +98,7 @@ The page's clock is fixed to Saturday 21 November 2026 (`SHOT_DATE` in `testing/
 
 **A new language:** add `l10n/<locale>.json` with `"from_version"`, the first app version whose build has the language (its `.lproj` folders and `CFBundleLocalizations` in `ios/project.yml`). Until that version is being prepared, the upload skips its page, so the store never lists a language the app doesn't have. The 34 languages added in November 2026 (Arabic, Hebrew, Traditional Chinese, Portugal's Portuguese, Hindi and the other Indian languages, Thai, Turkish, Indonesian, Malay, Vietnamese, and Europe's: see `.github/workflows/store.yml`) go up with 1.0.2, the first build that has them.
 
-**iPhone Duo** (one set, `APP_IPHONE_DUO`): `duo-table-1` ("Prop it up like a laptop": the board on the flat half, the scoreboard on the upright half), `duo-book-2` (held like a book: the board on the right page), `duo-table-4`, `duo-inner-3`, `duo-table-5`. The other `duo-*` files are there to swap in. If Apple's API refuses the Duo type, the upload skips that set and says so; it can go up by hand.
+**iPhone Duo** (one set, `APP_IPHONE_DUO`): `duo-inner-1`, `duo-table-2`, `duo-inner-3`, `duo-table-5` ("Prop it up. Laptop mode.": a hint on the board on the flat half, the scoreboard on the upright half), `duo-book-4` ("Fold it like a book": the board on the right page), `duo-table-6`. The Duo captions replace shots 5 (propped up) and 4 (held like a book); the other `duo-*` files are there to swap in. If Apple's API refuses the Duo type, the upload skips that set and says so; it can go up by hand.
 
 Ideas for later sets: the widget on a home screen (needs a real device screenshot), Game Center achievements, an iPad landscape shot, the emoji share text in Messages.
 
