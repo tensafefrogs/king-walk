@@ -3,10 +3,11 @@
   "from_version": "1.0.2",
   "listing": {
     "name": "King Walk: Zadania szachowe",
-    "subtitle": "Zadania, które oddają cios",
-    "promotional_text": "Wypatrz widełki. Znajdź mata. Przetrwaj serię. 53 000 zadań z prawdziwych partii, coraz trudniejszych, im lepiej grasz. Działa offline. Dziś Pionek, kiedyś Król.",
-    "description": "Myślisz, że widzisz trzy ruchy do przodu? Udowodnij to.\n\nKing Walk rzuca ci prawdziwe zadania szachowe, aż 53 000, wyjęte z rozegranych partii. Rozwiąż jedno, a następne będzie trudniejsze. Pomyl się, a gra odpuści. Po kilkudziesięciu zadaniach wie dokładnie, jak mocno grasz. I wtedy zaczyna naciskać.\n\nZaczynasz jako Pionek. Zdobądź Skoczka, Gońca, Wieżę i Hetmana. Dojdź do Króla, a przejdziesz całą szachownicę.\n\n• 53 000 zadań z prawdziwych partii: widełki, związania, szpile i podstępne maty na ostatniej linii\n• Ranking, który znajduje twój poziom i rośnie razem z tobą\n• Trener, który poznaje twoje słabe punkty, z zestawami treningowymi do ich poprawy\n• Zadanie dnia, to samo dla wszystkich. Podtrzymuj serię i chwal się w emoji\n• Serie rang: 15 zadań, bez podpowiedzi, jeden błąd i odpadasz\n• Rzucaj wyzwania znajomym w Game Center i sprawdźcie, kto tu naprawdę rządzi\n• Nie wiesz, co dalej? Weź podpowiedź. Nikomu nie powiemy.\n• Nie wyszło? Zadanie wróci później na rewanż\n• Wielkie, głośne świętowanie przy każdym awansie\n• Widżety na ekran początkowy, ekran blokady i tryb StandBy\n• Codzienne przypomnienie, jeśli chcesz\n• Wibracje, tryb ciemny, VoiceOver i większy tekst\n• Działa w pełni offline: wszystkie zadania są na twoim urządzeniu. Bez konta, bez reklam, bez zakupów w aplikacji\n\nZadania pochodzą z bazy zadań Lichess, należącej do domeny publicznej. King Walk nie jest tworzony ani wspierany przez Lichess.",
-    "keywords": "szachy,taktyka,mat w 2,elo,ranking,trening,logika,łamigłówki,widełki,związanie,końcówki,offline"
+    "subtitle": "Codzienna taktyka i trener",
+    "promotional_text": "Zadanie dnia, trener, który zna twoje słabe strony, i 53 000 zadań z prawdziwych partii na twoim poziomie. Płacisz raz: bez reklam, konta i subskrypcji. Działa offline.",
+    "description": "King Walk to trening taktyki szachowej: zadanie dnia, trener, który znajduje twoje słabe strony, i 53 000 zadań z prawdziwych partii dopasowanych do twojego poziomu.\n\nMyślisz, że widzisz trzy ruchy do przodu? Udowodnij to. King Walk rzuca ci prawdziwe zadania szachowe, aż 53 000, wyjęte z rozegranych partii. Rozwiąż jedno, a następne będzie trudniejsze. Pomyl się, a gra odpuści. Po kilkudziesięciu zadaniach wie dokładnie, jak mocno grasz. I wtedy zaczyna naciskać.\n\nZaczynasz jako Pionek. Zdobądź Skoczka, Gońca, Wieżę i Hetmana. Dojdź do Króla, a przejdziesz całą szachownicę.\n\n• 53 000 zadań z prawdziwych partii: widełki, związania, szpile i podstępne maty na ostatniej linii\n• Ranking, który znajduje twój poziom i rośnie razem z tobą\n• Trener, który poznaje twoje słabe punkty, z zestawami treningowymi do ich poprawy\n• Zadanie dnia, to samo dla wszystkich. Podtrzymuj serię i chwal się w emoji\n• Serie rang: 15 zadań, bez podpowiedzi, jeden błąd i odpadasz\n• Rzucaj wyzwania znajomym w Game Center i sprawdźcie, kto tu naprawdę rządzi\n• Nie wiesz, co dalej? Weź podpowiedź. Nikomu nie powiemy.\n• Nie wyszło? Zadanie wróci później na rewanż\n• Wielkie, głośne świętowanie przy każdym awansie\n• Widżety na ekran początkowy, ekran blokady i tryb StandBy\n• Codzienne przypomnienie, jeśli chcesz\n• Wibracje, tryb ciemny, VoiceOver i większy tekst\n• Działa w pełni offline: wszystkie zadania są na twoim urządzeniu. Bez konta, bez reklam, bez zakupów w aplikacji\n\nZadania pochodzą z bazy zadań Lichess, należącej do domeny publicznej. King Walk nie jest tworzony ani wspierany przez Lichess.",
+    "keywords": "szachy,szachmat,mat w 1,mat w 2,nauka szachów,trening,końcówki,elo,ranking,logika,widełki,offline",
+    "play_short_description": "Codzienny trening taktyki szachowej i trener: 53 000 zadań na twoim poziomie."
   },
   "gamecenter": {
     "leaderboards": {
@@ -205,12 +206,18 @@
     }
   },
   "screenshots": {
-    "1": null,
+    "1": {
+      "caption": "Znajdzie twój <b>poziom</b> w kilka minut",
+      "sub": "Zadania, które oddają cios: rozwiąż jedno, a następne będzie trudniejsze."
+    },
     "2": {
       "caption": "Nowe zadanie <b>każdego dnia</b>",
       "sub": "To samo dla wszystkich. Nie przerywaj serii."
     },
-    "3": null,
+    "3": {
+      "caption": "Uczy się, co <b>przeoczasz</b>",
+      "sub": "Twój trener znajduje słabe strony i układa zestawy ćwiczeń."
+    },
     "4": {
       "caption": "<b>53 000</b> zadań z prawdziwych partii",
       "sub": "Widełki, związania, szpile i podstępne maty."

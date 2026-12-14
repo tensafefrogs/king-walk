@@ -3,10 +3,11 @@
   "from_version": "1.0.2",
   "listing": {
     "name": "King Walk: Skakopgaver",
-    "subtitle": "Opgaver, der slår igen",
-    "promotional_text": "Find gaflen. Find matten. Overlev stimen. 53.000 opgaver fra rigtige partier, der bliver sværere, jo bedre du bliver. Virker offline. Bonde i dag, Konge en dag.",
-    "description": "Tror du, du kan se tre træk frem? Bevis det.\n\nKing Walk kaster rigtige skakopgaver efter dig, 53.000 af dem, hentet fra rigtige partier. Løs én, og den næste bliver sværere. Mis én, og den slækker lidt. Efter et par dusin opgaver ved spillet præcis, hvor god du er. Så begynder det at presse dig.\n\nDu starter som Bonde. Bliv Springer, Løber, Tårn og Dronning. Når du bliver Konge, har du vandret hele brættet op.\n\n• 53.000 opgaver fra rigtige partier: gafler, bindinger, spid og lumske baglinjemater\n• En rating, der finder dit niveau og stiger med dig\n• En coach, der lærer dine svage sider at kende, med øvelsessæt til at arbejde med dem\n• En daglig opgave, den samme for alle. Hold stimen i live, og prål med emojis\n• Rangstimer: 15 opgaver, ingen tip, én fejl, og du er ude\n• Udfordr vennerne i Game Center, og find ud af, hvem der faktisk er god\n• Sidder du fast? Tag et tip. Vi siger det ikke til nogen.\n• Missede du en? Den kommer igen senere til en revanche\n• Store, larmende fejringer, hver gang du stiger i rang\n• Widgets til hjemmeskærmen, låseskærmen og StandBy\n• En daglig påmindelse, hvis du vil have en\n• Haptik, mørk tilstand, VoiceOver og større tekst\n• Virker helt offline: alle opgaver ligger på din enhed. Ingen konto, ingen reklamer, ingen køb i appen\n\nOpgaverne kommer fra Lichess' frit tilgængelige opgavedatabase. King Walk er hverken lavet eller anbefalet af Lichess.",
-    "keywords": "skak,taktik,skakmat,mat i 2,elo,rating,træning,gaffel,binding,slutspil,hjernetræning,logik,offline"
+    "subtitle": "Daglig skaktaktik og coach",
+    "promotional_text": "Dagens opgave, en coach der finder dine svagheder, og 53.000 opgaver fra rigtige partier på dit niveau. Engangskøb: ingen reklamer, konto eller abonnement. Spil offline.",
+    "description": "King Walk er en træner i skaktaktik: dagens opgave, en coach der finder dine svage punkter, og 53.000 opgaver fra rigtige partier, tilpasset dit niveau.\n\nTror du, du kan se tre træk frem? Bevis det. King Walk kaster rigtige skakopgaver efter dig, 53.000 af dem, hentet fra rigtige partier. Løs én, og den næste bliver sværere. Mis én, og den slækker lidt. Efter et par dusin opgaver ved spillet præcis, hvor god du er. Så begynder det at presse dig.\n\nDu starter som Bonde. Bliv Springer, Løber, Tårn og Dronning. Når du bliver Konge, har du vandret hele brættet op.\n\n• 53.000 opgaver fra rigtige partier: gafler, bindinger, spid og lumske baglinjemater\n• En rating, der finder dit niveau og stiger med dig\n• En coach, der lærer dine svage sider at kende, med øvelsessæt til at arbejde med dem\n• En daglig opgave, den samme for alle. Hold stimen i live, og prål med emojis\n• Rangstimer: 15 opgaver, ingen tip, én fejl, og du er ude\n• Udfordr vennerne i Game Center, og find ud af, hvem der faktisk er god\n• Sidder du fast? Tag et tip. Vi siger det ikke til nogen.\n• Missede du en? Den kommer igen senere til en revanche\n• Store, larmende fejringer, hver gang du stiger i rang\n• Widgets til hjemmeskærmen, låseskærmen og StandBy\n• En daglig påmindelse, hvis du vil have en\n• Haptik, mørk tilstand, VoiceOver og større tekst\n• Virker helt offline: alle opgaver ligger på din enhed. Ingen konto, ingen reklamer, ingen køb i appen\n\nOpgaverne kommer fra Lichess' frit tilgængelige opgavedatabase. King Walk er hverken lavet eller anbefalet af Lichess.",
+    "keywords": "skak,taktik,skakmat,mat i 1,mat i 2,lær skak,træning,slutspil,elo,rating,gaffel,logik,offline",
+    "play_short_description": "Daglig træner i skaktaktik med coach: 53.000 rigtige opgaver på dit niveau."
   },
   "gamecenter": {
     "leaderboards": {
@@ -205,12 +206,18 @@
     }
   },
   "screenshots": {
-    "1": null,
+    "1": {
+      "caption": "Finder dit <b>niveau</b> på få minutter",
+      "sub": "Opgaver, der slår igen: løs én, og den næste bliver sværere."
+    },
     "2": {
       "caption": "En ny opgave <b>hver dag</b>",
       "sub": "Den samme for alle. Hold din stime i live."
     },
-    "3": null,
+    "3": {
+      "caption": "Lærer, hvad du <b>overser</b>",
+      "sub": "Din coach finder dine svage punkter og laver øvesæt."
+    },
     "4": {
       "caption": "<b>53.000</b> opgaver fra rigtige partier",
       "sub": "Gafler, bindinger, spid og lumske mater."

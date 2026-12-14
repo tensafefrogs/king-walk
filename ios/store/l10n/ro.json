@@ -3,10 +3,11 @@
   "from_version": "1.0.2",
   "listing": {
     "name": "King Walk: Probleme de șah",
-    "subtitle": "Șah care îți dă de furcă",
-    "promotional_text": "Găsește furculița. Găsește matul. Ține seria. 53.000 de probleme din partide reale, tot mai grele pe măsură ce joci mai bine. Merge offline. Azi Pion, mâine Rege.",
-    "description": "Crezi că vezi trei mutări înainte? Dovedește.\n\nKing Walk îți aruncă probleme de șah adevărate, 53.000 la număr, luate din partide reale. Rezolvi una și următoarea e mai grea. Ratezi una și se mai domolește. După câteva zeci de probleme îți știe exact nivelul. Apoi începe să apese.\n\nÎncepi ca Pion. Câștigă Calul, Nebunul, Turnul și Dama. Ajungi Rege și ai străbătut toată tabla.\n\n• 53.000 de probleme din partide reale: furculițe, țintuiri, frigărui și maturi perfide pe ultima linie\n• Un rating care îți găsește nivelul și urcă odată cu tine\n• Un antrenor care îți află punctele slabe, cu seturi de exerciții ca să lucrezi la ele\n• O problemă a zilei, aceeași pentru toți. Ține seria în viață și laudă-te cu emoji\n• Serii de rang: 15 probleme, fără indicii, o greșeală și ai ieșit\n• Provoacă-ți prietenii în Game Center și lămuriți cine e cu adevărat bun\n• Te-ai împotmolit? Ia un indiciu. Nu spunem nimănui.\n• Ai ratat una? Revine mai târziu pentru revanșă\n• Sărbătoriri mari și zgomotoase de fiecare dată când urci în rang\n• Widgeturi pentru ecranul principal, ecranul de blocare și Standby\n• Un memento zilnic, dacă vrei\n• Vibrații, mod întunecat, VoiceOver și text mai mare\n• Funcționează complet offline: toate problemele sunt pe dispozitivul tău. Fără cont, fără reclame, fără achiziții în aplicație\n\nProblemele provin din baza de probleme Lichess, aflată în domeniul public. King Walk nu este creat sau aprobat de Lichess.",
-    "keywords": "tactică,mat în 2,elo,rating,antrenament,logică,furculiță,țintuire,final,zilnic,puzzle,offline"
+    "subtitle": "Tactică zilnică și antrenor",
+    "promotional_text": "Problema zilei, un antrenor care îți află slăbiciunile și 53.000 de probleme din partide reale, pe nivelul tău. Plată unică: fără reclame, cont, abonament. Și offline.",
+    "description": "King Walk te antrenează la tactica de șah: problema zilei, un antrenor care îți găsește punctele slabe și 53.000 de probleme din partide reale, pe nivelul tău.\n\nCrezi că vezi trei mutări înainte? Dovedește. King Walk îți aruncă probleme de șah adevărate, 53.000 la număr, luate din partide reale. Rezolvi una și următoarea e mai grea. Ratezi una și se mai domolește. După câteva zeci de probleme îți știe exact nivelul. Apoi începe să apese.\n\nÎncepi ca Pion. Câștigă Calul, Nebunul, Turnul și Dama. Ajungi Rege și ai străbătut toată tabla.\n\n• 53.000 de probleme din partide reale: furculițe, țintuiri, frigărui și maturi perfide pe ultima linie\n• Un rating care îți găsește nivelul și urcă odată cu tine\n• Un antrenor care îți află punctele slabe, cu seturi de exerciții ca să lucrezi la ele\n• O problemă a zilei, aceeași pentru toți. Ține seria în viață și laudă-te cu emoji\n• Serii de rang: 15 probleme, fără indicii, o greșeală și ai ieșit\n• Provoacă-ți prietenii în Game Center și lămuriți cine e cu adevărat bun\n• Te-ai împotmolit? Ia un indiciu. Nu spunem nimănui.\n• Ai ratat una? Revine mai târziu pentru revanșă\n• Sărbătoriri mari și zgomotoase de fiecare dată când urci în rang\n• Widgeturi pentru ecranul principal, ecranul de blocare și Standby\n• Un memento zilnic, dacă vrei\n• Vibrații, mod întunecat, VoiceOver și text mai mare\n• Funcționează complet offline: toate problemele sunt pe dispozitivul tău. Fără cont, fără reclame, fără achiziții în aplicație\n\nProblemele provin din baza de probleme Lichess, aflată în domeniul public. King Walk nu este creat sau aprobat de Lichess.",
+    "keywords": "mat,mat în 1,mat în 2,final,învață,antrenament,elo,rating,logică,furculiță,țintuire,puzzle,offline",
+    "play_short_description": "Tactică de șah zilnică și antrenor: 53.000 de probleme reale pe nivelul tău."
   },
   "gamecenter": {
     "leaderboards": {
@@ -205,12 +206,18 @@
     }
   },
   "screenshots": {
-    "1": null,
+    "1": {
+      "caption": "Îți află <b>nivelul</b> în câteva minute",
+      "sub": "Probleme care îți dau de furcă: rezolvi una, următoarea e mai grea."
+    },
     "2": {
       "caption": "O problemă nouă <b>în fiecare zi</b>",
       "sub": "Aceeași pentru toți. Ține seria în viață."
     },
-    "3": null,
+    "3": {
+      "caption": "Ține minte ce <b>ratezi</b>",
+      "sub": "Antrenorul îți găsește punctele slabe și îți face seturi de exerciții."
+    },
     "4": {
       "caption": "<b>53.000</b> de probleme din partide reale",
       "sub": "Furculițe, țintuiri, frigărui și maturi perfide."

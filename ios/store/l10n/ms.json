@@ -3,10 +3,11 @@
   "from_version": "1.0.2",
   "listing": {
     "name": "King Walk: Teka-teki Catur",
-    "subtitle": "Teka-teki yang melawan balik",
-    "promotional_text": "Kesan garpu. Cari sekakmat. Kekalkan rentetan. 53,000 teka-teki dari permainan sebenar, makin sukar bila anda makin hebat. Main luar talian. Hari ini Bidak, esok Raja.",
-    "description": "Rasa boleh nampak tiga langkah ke hadapan? Buktikan.\n\nKing Walk melontarkan teka-teki catur sebenar kepada anda, sebanyak 53,000, diambil daripada permainan yang benar-benar dimainkan. Selesaikan satu dan yang seterusnya lebih sukar. Gagal satu dan ia berundur sedikit. Selepas beberapa dozen teka-teki, ia tahu betapa hebatnya anda. Kemudian ia mula menekan.\n\nAnda bermula sebagai Bidak. Raih Kuda, Gajah, Tir dan Menteri. Capai Raja dan anda sudah menjelajah seluruh papan.\n\n• 53,000 teka-teki daripada permainan sebenar: garpu, pin, tusukan dan mat baris belakang yang licik\n• Rating yang mencari tahap anda dan naik bersama anda\n• Jurulatih yang mengenal pasti kelemahan anda, dengan set latihan untuk memperbaikinya\n• Teka-teki harian, sama untuk semua orang. Kekalkan rentetan, berlagak dengan emoji\n• Rentetan pangkat: 15 teka-teki, tiada petunjuk, sekali silap anda terkeluar\n• Cabar rakan di Game Center dan tentukan siapa yang betul-betul hebat\n• Buntu? Ambil petunjuk. Kami takkan beritahu sesiapa.\n• Terlepas satu? Ia kembali nanti untuk perlawanan semula\n• Sambutan besar dan meriah setiap kali anda naik pangkat\n• Widget untuk Skrin Utama, Skrin Kunci dan StandBy\n• Peringatan harian, jika anda mahu\n• Haptik, mod gelap, VoiceOver dan teks lebih besar\n• Main sepenuhnya di luar talian: setiap teka-teki ada dalam peranti anda. Tiada akaun, tiada iklan, tiada pembelian dalam app\n\nTeka-teki ini datang daripada pangkalan data teka-teki Lichess yang berdomain awam. King Walk tidak dibuat atau disokong oleh Lichess.",
-    "keywords": "taktik,sekakmat,mat dalam 2,elo,rating,latihan,otak,logik,garpu,pin,penamat,harian,puzzle,offline"
+    "subtitle": "Taktik harian dengan jurulatih",
+    "promotional_text": "Teka-teki harian, jurulatih yang kenal kelemahan anda dan 53,000 teka-teki sebenar ikut tahap anda. Bayar sekali: tiada iklan, akaun atau langganan. Main luar talian.",
+    "description": "King Walk ialah aplikasi latihan taktik catur: teka-teki harian, jurulatih yang mengesan kelemahan anda, dan 53,000 teka-teki daripada permainan sebenar, dipadankan dengan tahap anda.\n\nRasa boleh nampak tiga langkah ke hadapan? Buktikan. King Walk melontarkan teka-teki catur sebenar kepada anda, sebanyak 53,000, diambil daripada permainan yang benar-benar dimainkan. Selesaikan satu dan yang seterusnya lebih sukar. Gagal satu dan ia berundur sedikit. Selepas beberapa dozen teka-teki, ia tahu betapa hebatnya anda. Kemudian ia mula menekan.\n\nAnda bermula sebagai Bidak. Raih Kuda, Gajah, Tir dan Menteri. Capai Raja dan anda sudah menjelajah seluruh papan.\n\n• 53,000 teka-teki daripada permainan sebenar: garpu, pin, tusukan dan mat baris belakang yang licik\n• Rating yang mencari tahap anda dan naik bersama anda\n• Jurulatih yang mengenal pasti kelemahan anda, dengan set latihan untuk memperbaikinya\n• Teka-teki harian, sama untuk semua orang. Kekalkan rentetan, berlagak dengan emoji\n• Rentetan pangkat: 15 teka-teki, tiada petunjuk, sekali silap anda terkeluar\n• Cabar rakan di Game Center dan tentukan siapa yang betul-betul hebat\n• Buntu? Ambil petunjuk. Kami takkan beritahu sesiapa.\n• Terlepas satu? Ia kembali nanti untuk perlawanan semula\n• Sambutan besar dan meriah setiap kali anda naik pangkat\n• Widget untuk Skrin Utama, Skrin Kunci dan StandBy\n• Peringatan harian, jika anda mahu\n• Haptik, mod gelap, VoiceOver dan teks lebih besar\n• Main sepenuhnya di luar talian: setiap teka-teki ada dalam peranti anda. Tiada akaun, tiada iklan, tiada pembelian dalam app\n\nTeka-teki ini datang daripada pangkalan data teka-teki Lichess yang berdomain awam. King Walk tidak dibuat atau disokong oleh Lichess.",
+    "keywords": "sekakmat,mat dalam 1,mat dalam 2,endgame,belajar,latihan,elo,rating,logik,garpu,puzzle,offline",
+    "play_short_description": "Latihan taktik catur harian bersama jurulatih: 53,000 teka-teki ikut tahap anda."
   },
   "gamecenter": {
     "leaderboards": {
@@ -205,12 +206,18 @@
     }
   },
   "screenshots": {
-    "1": null,
+    "1": {
+      "caption": "Tahu <b>tahap</b> anda dalam beberapa minit",
+      "sub": "Teka-teki yang melawan balik: selesai satu, yang seterusnya lebih sukar."
+    },
     "2": {
       "caption": "Teka-teki baharu <b>setiap hari</b>",
       "sub": "Sama untuk semua. Kekalkan rentetan anda."
     },
-    "3": null,
+    "3": {
+      "caption": "Tahu apa yang anda <b>terlepas</b>",
+      "sub": "Jurulatih anda mengesan kelemahan dan menyediakan set latihan."
+    },
     "4": {
       "caption": "<b>53,000</b> teka-teki daripada permainan sebenar",
       "sub": "Garpu, pin, tusukan dan mat yang licik."

@@ -3,10 +3,11 @@
   "from_version": "1.0.2",
   "listing": {
     "name": "King Walk: Puzzle Catur",
-    "subtitle": "Puzzle yang melawan balik",
-    "promotional_text": "Temukan garpunya. Cari skakmatnya. Pertahankan runtunan. 53.000 puzzle dari partai nyata yang makin sulit saat kamu makin jago. Main offline. Hari ini Pion, kelak Raja.",
-    "description": "Merasa bisa melihat tiga langkah ke depan? Buktikan.\n\nKing Walk menyodorkan puzzle catur sungguhan, 53.000 jumlahnya, diambil dari partai yang benar-benar dimainkan. Selesaikan satu, yang berikutnya lebih sulit. Gagal satu, tingkatnya turun sedikit. Setelah beberapa puluh puzzle, game ini tahu persis seberapa jago kamu. Lalu ia mulai menekan.\n\nKamu mulai sebagai Pion. Raih Kuda, Gajah, Benteng, dan Menteri. Capai Raja, dan kamu sudah menjelajahi seluruh papan.\n\n• 53.000 puzzle dari partai sungguhan: garpu, pin, tusuk sate, dan mat baris belakang yang licik\n• Rating yang menemukan levelmu dan ikut naik bersamamu\n• Pelatih yang mengenali titik lemahmu, dengan set latihan untuk memperbaikinya\n• Puzzle harian, sama untuk semua orang. Jaga runtunanmu, pamer pakai emoji\n• Runtunan pangkat: 15 puzzle, tanpa petunjuk, sekali salah langsung gugur\n• Tantang teman di Game Center dan buktikan siapa yang benar-benar jago\n• Buntu? Ambil petunjuk. Kami tidak akan bilang siapa-siapa.\n• Gagal di satu puzzle? Nanti ia kembali untuk pertandingan ulang\n• Perayaan besar dan meriah setiap kali kamu naik pangkat\n• Widget untuk Layar Utama, Layar Terkunci, dan StandBy\n• Pengingat harian, kalau kamu mau\n• Getaran, mode gelap, VoiceOver, dan teks lebih besar\n• Bisa dimainkan sepenuhnya offline: semua puzzle ada di perangkatmu. Tanpa akun, tanpa iklan, tanpa pembelian dalam app\n\nPuzzle-puzzle ini berasal dari basis data puzzle Lichess yang berdomain publik. King Walk tidak dibuat atau didukung oleh Lichess.",
-    "keywords": "taktik,skakmat,mat dalam 2,elo,rating,latihan,logika,garpu,pin,endgame,harian,teka-teki,offline"
+    "subtitle": "Taktik harian dengan pelatih",
+    "promotional_text": "Puzzle harian, pelatih yang mempelajari kelemahanmu, dan 53.000 puzzle dari partai nyata sesuai levelmu. Bayar sekali: tanpa iklan, akun, atau langganan. Main offline.",
+    "description": "King Walk adalah aplikasi latihan taktik catur: puzzle harian, pelatih yang menemukan kelemahanmu, dan 53.000 puzzle dari partai nyata yang disesuaikan dengan levelmu.\n\nMerasa bisa melihat tiga langkah ke depan? Buktikan. King Walk menyodorkan puzzle catur sungguhan, 53.000 jumlahnya, diambil dari partai yang benar-benar dimainkan. Selesaikan satu, yang berikutnya lebih sulit. Gagal satu, tingkatnya turun sedikit. Setelah beberapa puluh puzzle, game ini tahu persis seberapa jago kamu. Lalu ia mulai menekan.\n\nKamu mulai sebagai Pion. Raih Kuda, Gajah, Benteng, dan Menteri. Capai Raja, dan kamu sudah menjelajahi seluruh papan.\n\n• 53.000 puzzle dari partai sungguhan: garpu, pin, tusuk sate, dan mat baris belakang yang licik\n• Rating yang menemukan levelmu dan ikut naik bersamamu\n• Pelatih yang mengenali titik lemahmu, dengan set latihan untuk memperbaikinya\n• Puzzle harian, sama untuk semua orang. Jaga runtunanmu, pamer pakai emoji\n• Runtunan pangkat: 15 puzzle, tanpa petunjuk, sekali salah langsung gugur\n• Tantang teman di Game Center dan buktikan siapa yang benar-benar jago\n• Buntu? Ambil petunjuk. Kami tidak akan bilang siapa-siapa.\n• Gagal di satu puzzle? Nanti ia kembali untuk pertandingan ulang\n• Perayaan besar dan meriah setiap kali kamu naik pangkat\n• Widget untuk Layar Utama, Layar Terkunci, dan StandBy\n• Pengingat harian, kalau kamu mau\n• Getaran, mode gelap, VoiceOver, dan teks lebih besar\n• Bisa dimainkan sepenuhnya offline: semua puzzle ada di perangkatmu. Tanpa akun, tanpa iklan, tanpa pembelian dalam app\n\nPuzzle-puzzle ini berasal dari basis data puzzle Lichess yang berdomain publik. King Walk tidak dibuat atau didukung oleh Lichess.",
+    "keywords": "skakmat,mat dalam 1,mat dalam 2,endgame,belajar,latihan,elo,rating,logika,garpu,teka-teki,offline",
+    "play_short_description": "Latihan taktik catur harian dengan pelatih: 53.000 puzzle nyata sesuai levelmu."
   },
   "gamecenter": {
     "leaderboards": {
@@ -205,12 +206,18 @@
     }
   },
   "screenshots": {
-    "1": null,
+    "1": {
+      "caption": "Tahu <b>levelmu</b> dalam beberapa menit",
+      "sub": "Puzzle yang melawan balik: selesaikan satu, berikutnya makin sulit."
+    },
     "2": {
       "caption": "Puzzle baru <b>setiap hari</b>",
       "sub": "Sama untuk semua orang. Jaga runtunanmu."
     },
-    "3": null,
+    "3": {
+      "caption": "Tahu apa yang kamu <b>lewatkan</b>",
+      "sub": "Pelatihmu menemukan kelemahanmu dan menyusun set latihan."
+    },
     "4": {
       "caption": "<b>53.000</b> puzzle dari partai sungguhan",
       "sub": "Garpu, pin, tusuk sate, dan mat yang licik."

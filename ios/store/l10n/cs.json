@@ -3,10 +3,11 @@
   "from_version": "1.0.2",
   "listing": {
     "name": "King Walk: Šachové úlohy",
-    "subtitle": "Úlohy, které se nedají",
-    "promotional_text": "Najdi vidličku. Dej mat. Přežij sérii. 53 000 úloh ze skutečných partií, které jsou tím těžší, čím líp hraješ. Funguje offline. Dnes Pěšec, jednou Král.",
-    "description": "Myslíš, že vidíš tři tahy dopředu? Dokaž to.\n\nKing Walk ti předhodí skutečné šachové úlohy, rovnou 53 000, vytažené z odehraných partií. Vyřeš jednu a další bude těžší. Spleť se a hra poleví. Po pár desítkách úloh přesně ví, jak dobře hraješ. A pak začne přitlačovat.\n\nZačínáš jako Pěšec. Získej Jezdce, Střelce, Věž a Dámu. Dosáhni hodnosti Král a máš za sebou celou šachovnici.\n\n• 53 000 úloh ze skutečných partií: vidličky, vazby, špízy a záludné maty na poslední řadě\n• Rating, který najde tvou úroveň a roste s tebou\n• Trenér, který pozná tvá slabá místa, s tréninkovými sadami na jejich zlepšení\n• Úloha dne, stejná pro všechny. Udrž sérii a chlub se v emoji\n• Série hodností: 15 úloh, bez nápověd, jedna chyba a končíš\n• Vyzvi kamarády v Game Center a zjistěte, kdo je opravdu dobrý\n• Nevíš kudy kam? Vezmi si nápovědu. Nikomu to neřekneme.\n• Nevyšlo to? Úloha se později vrátí k odvetě\n• Velké, hlasité oslavy při každém povýšení\n• Widgety pro plochu, zamčenou obrazovku a režim StandBy\n• Denní připomínka, pokud chceš\n• Haptická odezva, tmavý režim, VoiceOver a větší text\n• Funguje zcela offline: všechny úlohy máš v zařízení. Bez účtu, bez reklam, bez nákupů v aplikaci\n\nÚlohy pocházejí z databáze úloh Lichess, která je volným dílem. King Walk nevytvořil ani nepodporuje Lichess.",
-    "keywords": "šachy,taktika,mat 2. tahem,elo,rating,trénink,logika,hlavolam,vidlička,vazba,koncovky,offline"
+    "subtitle": "Denní šachová taktika a trenér",
+    "promotional_text": "Úloha dne, trenér, který pozná tvá slabá místa, a 53 000 úloh ze skutečných partií na tvé úrovni. Zaplatíš jednou: bez reklam, účtu a předplatného. Funguje offline.",
+    "description": "King Walk je trenažér šachové taktiky: úloha dne, trenér, který najde tvá slabá místa, a 53 000 úloh ze skutečných partií přizpůsobených tvé úrovni.\n\nMyslíš, že vidíš tři tahy dopředu? Dokaž to. King Walk ti předhodí skutečné šachové úlohy, rovnou 53 000, vytažené z odehraných partií. Vyřeš jednu a další bude těžší. Spleť se a hra poleví. Po pár desítkách úloh přesně ví, jak dobře hraješ. A pak začne přitlačovat.\n\nZačínáš jako Pěšec. Získej Jezdce, Střelce, Věž a Dámu. Dosáhni hodnosti Král a máš za sebou celou šachovnici.\n\n• 53 000 úloh ze skutečných partií: vidličky, vazby, špízy a záludné maty na poslední řadě\n• Rating, který najde tvou úroveň a roste s tebou\n• Trenér, který pozná tvá slabá místa, s tréninkovými sadami na jejich zlepšení\n• Úloha dne, stejná pro všechny. Udrž sérii a chlub se v emoji\n• Série hodností: 15 úloh, bez nápověd, jedna chyba a končíš\n• Vyzvi kamarády v Game Center a zjistěte, kdo je opravdu dobrý\n• Nevíš kudy kam? Vezmi si nápovědu. Nikomu to neřekneme.\n• Nevyšlo to? Úloha se později vrátí k odvetě\n• Velké, hlasité oslavy při každém povýšení\n• Widgety pro plochu, zamčenou obrazovku a režim StandBy\n• Denní připomínka, pokud chceš\n• Haptická odezva, tmavý režim, VoiceOver a větší text\n• Funguje zcela offline: všechny úlohy máš v zařízení. Bez účtu, bez reklam, bez nákupů v aplikaci\n\nÚlohy pocházejí z databáze úloh Lichess, která je volným dílem. King Walk nevytvořil ani nepodporuje Lichess.",
+    "keywords": "šachy,šach mat,mat 1. tahem,mat 2. tahem,výuka šachů,trénink,koncovky,elo,rating,logika,offline",
+    "play_short_description": "Denní trénink šachové taktiky a trenér: 53 000 úloh na tvé úrovni."
   },
   "gamecenter": {
     "leaderboards": {
@@ -205,12 +206,18 @@
     }
   },
   "screenshots": {
-    "1": null,
+    "1": {
+      "caption": "Za pár minut zjistí tvou <b>úroveň</b>",
+      "sub": "Úlohy, které se nedají: vyřeš jednu a další bude těžší."
+    },
     "2": {
       "caption": "Nová úloha <b>každý den</b>",
       "sub": "Stejná pro všechny. Udrž svou sérii."
     },
-    "3": null,
+    "3": {
+      "caption": "Pozná, co <b>přehlížíš</b>",
+      "sub": "Tvůj trenér najde slabá místa a sestaví ti cvičení."
+    },
     "4": {
       "caption": "<b>53 000</b> úloh ze skutečných partií",
       "sub": "Vidličky, vazby, špízy a záludné maty."

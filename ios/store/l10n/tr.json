@@ -3,10 +3,11 @@
   "from_version": "1.0.2",
   "listing": {
     "name": "King Walk: Satranç Bulmacaları",
-    "subtitle": "Sana meydan okuyan bulmacalar",
-    "promotional_text": "Çatalı gör. Matı bul. Seriyi sürdür. Gerçek oyunlardan 53.000 bulmaca, sen geliştikçe zorlaşıyor. Çevrimdışı oynanır. Bugün Piyon, bir gün Şah.",
-    "description": "Üç hamle ilerisini görebildiğini mi düşünüyorsun? Kanıtla.\n\nKing Walk sana gerçek satranç bulmacaları fırlatır: gerçek oyunlardan alınmış tam 53.000 bulmaca. Birini çöz, sonraki zorlaşır. Birini kaçır, biraz geri çekilir. Birkaç düzine bulmaca sonra ne kadar iyi olduğunu tam olarak bilir. Sonra da zorlamaya başlar.\n\nPiyon olarak başlarsın. At, Fil, Kale ve Vezir rütbelerini kazan. Şah'a ulaştığında bütün tahtayı yürümüş olursun.\n\n• Gerçek oyunlardan 53.000 bulmaca: çatallar, açmazlar, şişler ve sinsi son sıra matları\n• Seviyeni bulan ve seninle birlikte yükselen bir puan\n• Zayıf noktalarını öğrenen bir koç ve onlara çalışman için alıştırma setleri\n• Herkes için aynı olan günün bulmacası. Serini canlı tut, emojilerle hava at\n• Rütbe serileri: 15 bulmaca, ipucu yok, tek hatada elenirsin\n• Game Center'da arkadaşlarına meydan oku ve kimin gerçekten iyi olduğunu gör\n• Takıldın mı? İpucu al. Kimseye söylemeyiz.\n• Birini mi kaçırdın? Rövanş için daha sonra geri gelir\n• Her rütbe atladığında coşkulu, gürültülü kutlamalar\n• Ana ekran, kilitli ekran ve Bekleme modu için widget'lar\n• İstersen günlük bir hatırlatıcı\n• Titreşim, karanlık mod, VoiceOver ve daha büyük metin\n• Tamamen çevrimdışı oynanır: tüm bulmacalar cihazında. Hesap yok, reklam yok, uygulama içi satın alma yok\n\nBulmacalar, kamu malı olan Lichess bulmaca veritabanından gelir. King Walk, Lichess tarafından yapılmamıştır ve onaylanmamıştır.",
-    "keywords": "taktik,şah mat,2 hamlede mat,elo,puan,antrenman,zeka,mantık,çatal,açmaz,oyun sonu,günlük,çevrimdışı"
+    "subtitle": "Günlük taktik çalışması ve koç",
+    "promotional_text": "Günün bulmacası, zayıf yönlerini öğrenen bir koç ve gerçek oyunlardan seviyene uygun 53.000 bulmaca. Bir kez öde: reklam yok, hesap yok, abonelik yok. Çevrimdışı oynanır.",
+    "description": "King Walk bir satranç taktik antrenörüdür: günün bulmacası, zayıf yönlerini bulan bir koç ve gerçek oyunlardan, seviyene göre seçilen 53.000 bulmaca.\n\nÜç hamle ilerisini görebildiğini mi düşünüyorsun? Kanıtla. King Walk sana gerçek satranç bulmacaları fırlatır: gerçek oyunlardan alınmış tam 53.000 bulmaca. Birini çöz, sonraki zorlaşır. Birini kaçır, biraz geri çekilir. Birkaç düzine bulmaca sonra ne kadar iyi olduğunu tam olarak bilir. Sonra da zorlamaya başlar.\n\nPiyon olarak başlarsın. At, Fil, Kale ve Vezir rütbelerini kazan. Şah'a ulaştığında bütün tahtayı yürümüş olursun.\n\n• Gerçek oyunlardan 53.000 bulmaca: çatallar, açmazlar, şişler ve sinsi son sıra matları\n• Seviyeni bulan ve seninle birlikte yükselen bir puan\n• Zayıf noktalarını öğrenen bir koç ve onlara çalışman için alıştırma setleri\n• Herkes için aynı olan günün bulmacası. Serini canlı tut, emojilerle hava at\n• Rütbe serileri: 15 bulmaca, ipucu yok, tek hatada elenirsin\n• Game Center'da arkadaşlarına meydan oku ve kimin gerçekten iyi olduğunu gör\n• Takıldın mı? İpucu al. Kimseye söylemeyiz.\n• Birini mi kaçırdın? Rövanş için daha sonra geri gelir\n• Her rütbe atladığında coşkulu, gürültülü kutlamalar\n• Ana ekran, kilitli ekran ve Bekleme modu için widget'lar\n• İstersen günlük bir hatırlatıcı\n• Titreşim, karanlık mod, VoiceOver ve daha büyük metin\n• Tamamen çevrimdışı oynanır: tüm bulmacalar cihazında. Hesap yok, reklam yok, uygulama içi satın alma yok\n\nBulmacalar, kamu malı olan Lichess bulmaca veritabanından gelir. King Walk, Lichess tarafından yapılmamıştır ve onaylanmamıştır.",
+    "keywords": "şah mat,1 hamlede mat,2 hamlede mat,oyun sonu,öğren,antrenman,elo,puan,mantık,çatal,açmaz,çevrimdışı",
+    "play_short_description": "Günlük satranç taktik antrenmanı ve koç: seviyene göre 53.000 gerçek bulmaca."
   },
   "gamecenter": {
     "leaderboards": {
@@ -205,12 +206,18 @@
     }
   },
   "screenshots": {
-    "1": null,
+    "1": {
+      "caption": "<b>Seviyeni</b> dakikalar içinde bulur",
+      "sub": "Sana meydan okuyan bulmacalar: birini çöz, sonraki zorlaşır."
+    },
     "2": {
       "caption": "<b>Her gün</b> yeni bir bulmaca",
       "sub": "Herkes için aynı. Serini canlı tut."
     },
-    "3": null,
+    "3": {
+      "caption": "Neyi <b>kaçırdığını</b> öğrenir",
+      "sub": "Koçun zayıf yönlerini bulur ve alıştırma setleri hazırlar."
+    },
     "4": {
       "caption": "Gerçek oyunlardan <b>53.000</b> bulmaca",
       "sub": "Çatallar, açmazlar, şişler ve sinsi matlar."

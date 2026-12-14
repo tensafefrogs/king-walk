@@ -3,10 +3,11 @@
   "from_version": "1.0.2",
   "listing": {
     "name": "King Walk: Sakkfeladványok",
-    "subtitle": "Feladványok, amik visszavágnak",
-    "promotional_text": "Vedd észre a villát. Adj mattot. Bírd a sorozatot. 53 000 feladvány valódi játszmákból, egyre nehezebbek, ahogy fejlődsz. Offline is működik. Ma gyalog, holnap király.",
-    "description": "Azt hiszed, három lépéssel előre látsz? Bizonyítsd be!\n\nA King Walk igazi sakkfeladványokat zúdít rád, 53 000-et, valódi játszmákból. Oldj meg egyet, és a következő nehezebb. Hibázz, és visszavesz a tempóból. Néhány tucat feladvány után pontosan tudja, mennyire vagy jó. Aztán elkezd szorongatni.\n\nGyalogként kezdesz. Szerezd meg a Huszár, a Futó, a Bástya és a Vezér rangot. Ha eléred a Királyt, végigsétáltál az egész táblán.\n\n• 53 000 feladvány valódi játszmákból: villák, kötések, nyársak és alattomos alapsori mattok\n• Értékszám, amely megtalálja a szintedet, és veled együtt nő\n• Edző, aki kiismeri a gyenge pontjaidat, és gyakorlósorokat ad a fejlesztésükhöz\n• Napi feladvány, mindenkinek ugyanaz. Tartsd életben a sorozatot, és dicsekedj emojikkal\n• Rangsorozatok: 15 feladvány, nincs tipp, egy hiba, és kiestél\n• Hívd ki a barátaidat a Game Centerben, és derüljön ki, ki az igazán jó\n• Elakadtál? Kérj tippet. Nem mondjuk el senkinek.\n• Elrontottál egyet? Később visszatér egy visszavágóra\n• Nagy, hangos ünneplés minden rangemelkedésnél\n• Widgetek a főképernyőre, a zárolási képernyőre és a Készenlét nézethez\n• Napi emlékeztető, ha kéred\n• Rezgés, sötét mód, VoiceOver és nagyobb szöveg\n• Teljesen offline működik: minden feladvány a készülékeden van. Nincs fiók, nincs reklám, nincs appon belüli vásárlás\n\nA feladványok a közkincsnek számító Lichess-feladványadatbázisból származnak. A King Walkot nem a Lichess készítette, és nem is támogatja.",
-    "keywords": "sakk,taktika,matt,matt 2 lépésben,élő,értékszám,edző,logika,villa,kötés,végjáték,napi,offline"
+    "subtitle": "Napi sakktaktika és edző",
+    "promotional_text": "Napi feladvány, edző, aki kiszúrja a gyenge pontjaidat, és 53 000 feladvány valódi játszmákból, a szintedhez igazítva. Egyszeri vásárlás: nincs reklám, fiók, előfizetés.",
+    "description": "A King Walk sakktaktikai edzőprogram: napi feladvány, egy edző, aki megtalálja a gyenge pontjaidat, és 53 000 feladvány valódi játszmákból, a szintedhez igazítva.\n\nAzt hiszed, három lépéssel előre látsz? Bizonyítsd be! A King Walk igazi sakkfeladványokat zúdít rád, 53 000-et, valódi játszmákból. Oldj meg egyet, és a következő nehezebb. Hibázz, és visszavesz a tempóból. Néhány tucat feladvány után pontosan tudja, mennyire vagy jó. Aztán elkezd szorongatni.\n\nGyalogként kezdesz. Szerezd meg a Huszár, a Futó, a Bástya és a Vezér rangot. Ha eléred a Királyt, végigsétáltál az egész táblán.\n\n• 53 000 feladvány valódi játszmákból: villák, kötések, nyársak és alattomos alapsori mattok\n• Értékszám, amely megtalálja a szintedet, és veled együtt nő\n• Edző, aki kiismeri a gyenge pontjaidat, és gyakorlósorokat ad a fejlesztésükhöz\n• Napi feladvány, mindenkinek ugyanaz. Tartsd életben a sorozatot, és dicsekedj emojikkal\n• Rangsorozatok: 15 feladvány, nincs tipp, egy hiba, és kiestél\n• Hívd ki a barátaidat a Game Centerben, és derüljön ki, ki az igazán jó\n• Elakadtál? Kérj tippet. Nem mondjuk el senkinek.\n• Elrontottál egyet? Később visszatér egy visszavágóra\n• Nagy, hangos ünneplés minden rangemelkedésnél\n• Widgetek a főképernyőre, a zárolási képernyőre és a Készenlét nézethez\n• Napi emlékeztető, ha kéred\n• Rezgés, sötét mód, VoiceOver és nagyobb szöveg\n• Teljesen offline működik: minden feladvány a készülékeden van. Nincs fiók, nincs reklám, nincs appon belüli vásárlás\n\nA feladványok a közkincsnek számító Lichess-feladványadatbázisból származnak. A King Walkot nem a Lichess készítette, és nem is támogatja.",
+    "keywords": "sakk,matt,matt 1 lépésben,matt 2 lépésben,végjáték,sakktanulás,értékszám,logika,villa,kötés,offline",
+    "play_short_description": "Napi sakktaktika és edző: 53 000 valódi feladvány a szintedhez igazítva."
   },
   "gamecenter": {
     "leaderboards": {
@@ -205,12 +206,18 @@
     }
   },
   "screenshots": {
-    "1": null,
+    "1": {
+      "caption": "Percek alatt felméri a <b>szinted</b>",
+      "sub": "Feladványok, amik visszavágnak: oldj meg egyet, és a következő nehezebb."
+    },
     "2": {
       "caption": "Új feladvány <b>minden nap</b>",
       "sub": "Mindenkinek ugyanaz. Tartsd életben a sorozatod."
     },
-    "3": null,
+    "3": {
+      "caption": "Megjegyzi, mit <b>nézel el</b>",
+      "sub": "Az edződ megtalálja a gyenge pontjaidat, és gyakorlósorokat állít össze."
+    },
     "4": {
       "caption": "<b>53 000</b> feladvány valódi játszmákból",
       "sub": "Villák, kötések, nyársak és alattomos mattok."
