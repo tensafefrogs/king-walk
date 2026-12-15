@@ -7,7 +7,11 @@ Fixes players wouldn't notice, tooling and store plumbing stay out (the git log 
 
 ## Unreleased
 
-### Next app version (1.0.7)
+### Next app version
+
+Nothing yet.
+
+### 1.0.7 (submitted to the App Store 2026-12-15; on TestFlight and the Android closed test since 2026-12-12)
 
 - **The app may ask for a rating sooner:** after placement ends on a clean solve, or after a solved daily puzzle, as well as after 20 solved puzzles; still only right after a success and at most once every four months. Waits for the app (the website never asks).
 - **Improved: the king and queen are easier to tell apart.** The king's cross is bolder and taller, and the queen's crown is a wider fan of five balls on deep points. Live on the website; waits for the app.
