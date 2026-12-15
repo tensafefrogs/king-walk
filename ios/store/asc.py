@@ -28,7 +28,7 @@ def token():
 
 def request(method, path, body=None):
     """Like call(), but raises ApiError instead of exiting, for callers that handle failures.
-    Reads (GET) are retried when Apple's servers are slow or briefly failing (timeouts, dropped connections, 429, 5xx);
+    Reads (GET) are retried when Apple's servers are slow or briefly failing (timeouts, dropped connections, 401, 429, 5xx);
     changes are sent once, since repeating one that did go through could create something twice."""
     tries = 4 if method == 'GET' else 1
     for attempt in range(tries):
@@ -40,7 +40,8 @@ def request(method, path, body=None):
                 text = r.read()
                 return json.loads(text) if text else {}
         except urllib.error.HTTPError as e:
-            if attempt + 1 < tries and (e.code == 429 or e.code >= 500):
+            # 401 too: Apple now and then refuses a freshly signed token once (a 1.0.7 release stopped on one, 15 Dec 2026)
+            if attempt + 1 < tries and (e.code in (401, 429) or e.code >= 500):
                 time.sleep(15 * (attempt + 1)); continue
             raise ApiError(method, path, e.code, e.read().decode()) from None
         except (TimeoutError, ConnectionError, urllib.error.URLError) as e:

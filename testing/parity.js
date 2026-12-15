@@ -61,6 +61,9 @@ const PLATFORM_ONLY = { lang: "android" };          // the phone's per-app langu
 // while the App Store listing is locked, the promotional text still goes up, on the version on sale
 { let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/promo-live.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
   check(out === "ok", "a locked App Store listing still gets the new promotional text, on the version on sale, and nothing else", out.slice(-300)); }
+// a read Apple refuses once with 401 is tried again; a change is sent once
+{ let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/asc-retry.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
+  check(out === "ok", "App Store Connect reads are tried again after a stray 401; changes are sent once", out.slice(-300)); }
 // the stats report adds GoatCounter sites up, reading an old site only from the first day not imported into the new one
 { let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/stats-sites.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
   check(out === "ok", "the stats report reads an old GoatCounter site only from its @date (imported days count once)", out.slice(-300)); }
