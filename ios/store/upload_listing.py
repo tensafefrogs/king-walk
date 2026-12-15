@@ -35,7 +35,8 @@ def main():
     if state not in (None, 'PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED'):
         # in review, waiting for release, or live with no new version: App Store Connect locks the listing until
         # the next version is created, so there's nothing to update now. Not an error; run again later.
-        print(f'The listing is locked ({state}); nothing uploaded. Run this again once the next version is created.')
+        print(f'The listing is locked ({state}); nothing else uploaded. Run this again once the next version is created.')
+        promotional_text_live(app['id'], listing)
         return
     loc = next(l for l in all_pages(f"/v1/appInfos/{info['id']}/appInfoLocalizations")['data'] if l['attributes']['locale'] == 'en-US')
     a = listing['app_info']
@@ -74,6 +75,7 @@ def main():
     versions = all_pages(f"/v1/apps/{app['id']}/appStoreVersions?filter[appStoreState]=PREPARE_FOR_SUBMISSION,DEVELOPER_REJECTED,REJECTED,METADATA_REJECTED")['data']
     if not versions:   # nothing to update until the next version is created in App Store Connect; not an error
         print('No version is being prepared, so the version text and screenshots were left as they are.')
+        promotional_text_live(app['id'], listing)
         return
     ver = versions[0]
     v = listing['version']
@@ -211,6 +213,25 @@ def localizations(info, ver, listing):
         except ApiError as e:
             print('Language', loc, 'not set:', e.code, e.body[:300])
 
+
+
+def promotional_text_live(app_id, listing):
+    """The promotional text is the one part of the listing Apple lets change on the version that's on sale, without a
+    new version: set it there in every language that version has. Returns how many languages changed."""
+    import glob
+    live = all_pages(f"/v1/apps/{app_id}/appStoreVersions?filter[appStoreState]=READY_FOR_SALE")['data']
+    if not live: return 0
+    text = {'en-US': listing['version']['promotional_text']}
+    for f in sorted(glob.glob(os.path.join(HERE, 'l10n', '*.json'))):
+        t = json.load(open(f)); text[t['locale']] = t['listing'].get('promotional_text') or text['en-US']
+    changed = 0
+    for l in all_pages(f"/v1/appStoreVersions/{live[0]['id']}/appStoreVersionLocalizations?limit=200")['data']:
+        loc = l['attributes']['locale']
+        if loc not in text or l['attributes'].get('promotionalText') == text[loc]: continue
+        try: patch('appStoreVersionLocalizations', l['id'], {'promotionalText': text[loc]}); changed += 1
+        except ApiError as e: print('Promotional text', loc, 'not set:', e.code, e.body[:200])
+    print(f"Promotional text on {live[0]['attributes']['versionString']} (on sale): {changed} languages changed")
+    return changed
 
 def accessibility(app_id, cfg):
     """Accessibility Nutrition Labels: one declaration per device family, created or updated, published if asked.

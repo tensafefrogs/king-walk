@@ -55,6 +55,12 @@ const PLATFORM_ONLY = { lang: "android" };          // the phone's per-app langu
 // a submission App Review turned down is left for a person to resubmit in App Store Connect (the API can't)
 { let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/release-resubmit.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
   check(out === "ok", "after a rejection, the release run leaves the version ready and says to resubmit it in App Store Connect", out.slice(-300)); }
+// Google Play's listing upload sends only the pictures Play doesn't have already (a full upload ran out of time)
+{ let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/play-images.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
+  check(out === "ok", "the Google Play listing upload skips pictures Play already has, and replaces a changed kind in order", out.slice(-300)); }
+// while the App Store listing is locked, the promotional text still goes up, on the version on sale
+{ let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/promo-live.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
+  check(out === "ok", "a locked App Store listing still gets the new promotional text, on the version on sale, and nothing else", out.slice(-300)); }
 // the stats report adds GoatCounter sites up, reading an old site only from the first day not imported into the new one
 { let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/stats-sites.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
   check(out === "ok", "the stats report reads an old GoatCounter site only from its @date (imported days count once)", out.slice(-300)); }

@@ -13,7 +13,7 @@ have the same lines as the English one is left out and named, rather than guesse
 
 Only the store listing changes: no release, nothing sent for review beyond what Play Console does for listing edits.
 """
-import glob, json, os, sys
+import hashlib, glob, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
@@ -62,6 +62,28 @@ def pictures(folder, english=False):
     return out
 
 
+
+def upload_images(s, api, upload_api, edit, images, ok):
+    """Each language's pictures of each kind, replaced only where they differ from what Google Play has (Play gives each
+    image's sha256): a full run is about 800 uploads and ran past the job's time limit (15 December 2026)."""
+    sent = kept = 0
+    for lang, kinds in images.items():
+        for kind, files in kinds.items():
+            want = []
+            for f in files:
+                with open(f, 'rb') as fh: want.append(hashlib.sha256(fh.read()).hexdigest())
+            have = [i.get('sha256') for i in (ok(s.get(f'{api}/edits/{edit}/listings/{lang}/{kind}'), f'Reading {lang} {kind}', fatal=False) or {}).get('images', [])]
+            if have == want: kept += len(files); continue
+            ok(s.delete(f'{api}/edits/{edit}/listings/{lang}/{kind}'), f'Clearing {lang} {kind}')
+            for f in files:
+                with open(f, 'rb') as fh:
+                    ok(s.post(f'{upload_api}/edits/{edit}/listings/{lang}/{kind}', params={'uploadType': 'media'}, data=fh,
+                              headers={'Content-Type': 'image/png'}), f'Uploading {lang} {os.path.basename(f)}')
+            sent += len(files)
+            print('images:', lang, kind, len(files), flush=True)
+    print(f'images: {sent} uploaded, {kept} already there', flush=True)
+    return sent, kept
+
 def main():
     data = listings()
     if '--locales' in sys.argv:          # the App Store locales with a Play listing: the workflow makes their screenshots
@@ -98,16 +120,9 @@ def main():
     video = {'video': EN['video']} if EN.get('video') else {}          # the promo video: a YouTube link, the same in every language
     for lang, d in data.items():
         if ok(s.put(f'{api}/edits/{edit}/listings/{lang}', json={'language': lang, **d, **video}), f'The {lang} listing', fatal=lang == 'en-US') is not None:
-            print('listing:', lang)
+            print('listing:', lang, flush=True)
     # English's pictures, which Play shows for every language without its own, then each language's screenshots
-    for lang, kinds in images.items():
-        for kind, files in kinds.items():
-            ok(s.delete(f'{api}/edits/{edit}/listings/{lang}/{kind}'), f'Clearing {lang} {kind}')
-            for f in files:
-                with open(f, 'rb') as fh:
-                    ok(s.post(f'https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{pkg}/edits/{edit}/listings/{lang}/{kind}',
-                              params={'uploadType': 'media'}, data=fh, headers={'Content-Type': 'image/png'}), f'Uploading {lang} {os.path.basename(f)}')
-        print('images:', lang, {k: len(v) for k, v in kinds.items()})
+    upload_images(s, api, f'https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{pkg}', edit, images, ok)
     ok(s.post(f'{api}/edits/{edit}:commit'), 'Saving the listing')
     print('Google Play listing updated')
 

@@ -39,7 +39,7 @@ Optional, later: a Promotional Event card (needs a 1920×1080 image, no text), i
 
 The text as it is now; `listing.json` is what's uploaded, so change it there and keep this in step. Since 1.0.7 the first line of the description says plainly what the app is (only that line shows before "more"), and the promotional text makes the one price a reason to buy (`funnel-plan.md`, step 2).
 
-**Promotional text** (170, can change without a new build):
+**Promotional text** (170, can change without a new build: while the listing is locked, `upload_listing.py` still sets it on the version on sale, in every language):
 
 > A daily chess puzzle, a coach that learns your weak spots, and 53,000 real-game puzzles at your level. Pay once: no ads, no account, no subscription. Plays offline.
 

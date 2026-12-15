@@ -26,7 +26,7 @@ jobs:
       - id: l
         env:
           READY: ${{ vars.ANDROID_APPLICATION_ID != '' && secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
-        run: echo "list=$([ "$READY" = true ] && python3 android/store/listing.py --locales || echo '[]')" | tee -a "$GITHUB_OUTPUT"
+        run: echo "list=$([ "$READY" = true ] && python3 -u android/store/listing.py --locales || echo '[]')" | tee -a "$GITHUB_OUTPUT"
 
   # Each language's phone and tablet screenshots: the game in that language with its captions (ios/store/l10n), made
   # here rather than kept in the repo, as the App Store's are (store.yml). One job per language, side by side
@@ -60,7 +60,7 @@ jobs:
     needs: [locales, screenshots]
     if: always() && needs.locales.result == 'success'          # a language whose screenshots failed keeps English's
     runs-on: ubuntu-latest
-    timeout-minutes: 45          # every language's pictures: about 700 uploads
+    timeout-minutes: 120          # every language's pictures, when they've all changed: about 800 uploads (listing.py skips the ones Play has)
     env:
       ANDROID_APPLICATION_ID: ${{ vars.ANDROID_APPLICATION_ID }}
       PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
@@ -76,11 +76,11 @@ jobs:
           mkdir -p android/store/screenshots/l10n
           for d in shots/play-shots-*; do [ -d "$d" ] && mv "$d" "android/store/screenshots/l10n/${d#shots/play-shots-}"; done; true
       - name: What would be sent
-        run: python3 android/store/listing.py --dry-run
+        run: python3 -u android/store/listing.py --dry-run
       - name: Upload
         run: |
           if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ] || [ -z "$ANDROID_APPLICATION_ID" ]; then
             echo "::notice::Google Play isn't set up yet (android/README.md, Setting up Google Play): nothing uploaded"; exit 0
           fi
           pip install --quiet google-auth==2.40.3 requests==2.32.5
-          python3 android/store/listing.py
+          python3 -u android/store/listing.py
