@@ -104,7 +104,7 @@ Ideas for later sets: the widget on a home screen (needs a real device screensho
 
 ## Header and search results (iOS 27 and later)
 
-`header/universal-16x9.png` (5244×2950) fills both the product page header and the search results slot. It shows a real puzzle board from the game, tilted, beside the icon, the name and the tagline. `header/header-21x9.png` and `header/search-3x2.png` are the same picture cut for each slot; everything that matters sits inside the area both cuts keep. Uploaded by `creative.py` from `creative` in `listing.json`.
+`header/universal-16x9.png` (5244×2950) fills both the product page header and the search results slot. The icon, the name and the tagline sit in the middle, between two real puzzle boards from the game, tilted. An iPhone's product page shows only part of the picture: about the middle 56% of the width and the top 63% of the height (measured from a phone in December 2026; the first version, with the name at the right, lost half of it there). So the icon, name and tagline stay inside x 22–78%, y 12–60%, and the boards at the sides may be cut. `header/header-21x9.png` and `header/search-3x2.png` are the same picture cut for each slot, and keep all of the middle. A new header reaches the store only with the next version (`creative.py` places it on the version being prepared). Uploaded by `creative.py` from `creative` in `listing.json`.
 
 ## App preview (video)
 

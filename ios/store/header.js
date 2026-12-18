@@ -1,12 +1,14 @@
 // Makes the App Store header and search results art (creative assets, iOS 27 and later), also the press kit's key art:
-// a real puzzle board from the game, tilted, beside the King Walk icon, name and tagline, on the brand's deep teal.
+// the King Walk icon, name and tagline in the middle, between two real puzzle boards from the game, tilted, on the
+// brand's deep teal. An iPhone shows only part of the header: about the middle 56% of the width and the top 63% of the
+// height (measured from a phone, December 2026), so the icon, name and tagline sit inside x 22-78%, y 12-60% (the
+// 21:9 cut keeps y 12-88%) and the boards, at the sides, may be cut.
 // Also the website's link preview, og.png (1200x630): the same board and tagline, laid out for a wide card.
 // usage: node ios/store/header.js [--play]     Needs Playwright.
 // Also Google Play's feature graphic, android/store/feature-1024x500.png (the same board and tagline, 1024x500, RGB);
 // --play makes only that one.
 // Output in ios/store/header/: universal-16x9.png (5244x2950, fills both placements), header-21x9.png (3840x1646)
-// and search-3x2.png (3840x2560), both cut from the middle. Everything that matters stays inside the area both cuts
-// keep (the middle 2212x1124 of the 2622x1475 page). Flattened to RGB (Apple rejects alpha).
+// and search-3x2.png (3840x2560), both cut from the middle. Flattened to RGB (Apple rejects alpha).
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
 const server = require("../../testing/server");
@@ -18,19 +20,23 @@ const font = (name, w) => `@font-face{font-family:${name};font-weight:${w};src:u
 
 (async () => {
   const srv = await server.start(), b = await chromium.launch();
-  // 1. the board: a puzzle mid-solve, with the move's target circled, captured large
-  const g = await b.newContext({ viewport: { width: 900, height: 1000 }, deviceScaleFactor: 3 });
-  const gp = await g.newPage();
-  await gp.route(/zgo\.at|goatcounter/, r => r.abort());
-  await gp.addInitScript(seedRandom, 5);
-  await gp.goto(srv.url);
-  await gp.waitForFunction(() => typeof locked !== "undefined" && !locked && !done && cur, null, { timeout: 20000 });
-  await gp.evaluate(() => { const m = cur.pz.moves[idx]; sel = m.slice(0, 2); paint(); });
-  await gp.waitForTimeout(600);
-  // the frame has rounded corners: clear the page behind it so the corners come out transparent, not page-coloured
-  await gp.addStyleTag({ content: "html,body,.wrap{background:transparent!important}" });
-  const board = await (await gp.$("#frame")).screenshot({ omitBackground: true });
-  await g.close();
+  // 1. the boards: puzzles mid-solve, with the move's target circled, captured large
+  const shot = async seed => {
+    const g = await b.newContext({ viewport: { width: 900, height: 1000 }, deviceScaleFactor: 3 });
+    const gp = await g.newPage();
+    await gp.route(/zgo\.at|goatcounter/, r => r.abort());
+    await gp.addInitScript(seedRandom, seed);
+    await gp.goto(srv.url);
+    await gp.waitForFunction(() => typeof locked !== "undefined" && !locked && !done && cur, null, { timeout: 20000 });
+    await gp.evaluate(() => { const m = cur.pz.moves[idx]; sel = m.slice(0, 2); paint(); });
+    await gp.waitForTimeout(600);
+    // the frame has rounded corners: clear the page behind it so the corners come out transparent, not page-coloured
+    await gp.addStyleTag({ content: "html,body,.wrap{background:transparent!important}" });
+    const img = await (await gp.$("#frame")).screenshot({ omitBackground: true });
+    await g.close();
+    return img;
+  };
+  const board = await shot(5), board2 = await shot(11);
 
   const playOnly = process.argv.includes("--play");
   if (!playOnly) {
@@ -40,19 +46,22 @@ const font = (name, w) => `@font-face{font-family:${name};font-weight:${w};src:u
   const word = fs.readFileSync(path.join(ROOT, "brand/wordmark-on-dark.svg"), "utf8").trim();
   await p.setContent(`<!doctype html><html><head><style>${font("Fredoka", 600)}${font("Nunito", 700)}
     html,body{margin:0;width:2622px;height:1475px;overflow:hidden}
-    body{background:radial-gradient(70% 90% at 30% 45%,#1f8572 0%,#165547 45%,#0e2f29 100%);position:relative}
+    body{background:radial-gradient(60% 80% at 50% 40%,#1f8572 0%,#165547 50%,#0e2f29 100%);position:relative}
     .grid{position:absolute;inset:0;background-image:linear-gradient(45deg,rgba(255,255,255,.035) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.035) 75%),linear-gradient(45deg,rgba(255,255,255,.035) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.035) 75%);
       background-size:184px 184px;background-position:0 0,92px 92px;mask-image:radial-gradient(80% 80% at 50% 50%,#000,transparent)}
-    .board{position:absolute;left:470px;top:300px;width:870px;transform:perspective(2600px) rotateY(16deg) rotateX(4deg) rotate(-2deg);transform-origin:50% 50%;
-      filter:drop-shadow(0 50px 90px rgba(0,0,0,.5)) drop-shadow(0 8px 20px rgba(0,0,0,.3))}
+    .board{position:absolute;width:860px;filter:drop-shadow(0 50px 90px rgba(0,0,0,.5)) drop-shadow(0 8px 20px rgba(0,0,0,.3))}
     .board img{display:block;width:100%}
-    .side{position:absolute;left:1480px;top:0;bottom:0;width:800px;display:flex;flex-direction:column;justify-content:center;gap:44px}
-    .mark{width:250px;height:250px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}.mark svg{width:100%;height:100%}
-    .word svg{width:760px;height:auto;display:block}
-    .tag{font:600 74px/1.12 Fredoka,sans-serif;color:#fdfbf2;margin:0;letter-spacing:-.01em}.tag b{color:#f2c230;font-weight:600}
+    .b1{left:-60px;top:290px;transform:perspective(2600px) rotateY(24deg) rotateX(4deg) rotate(-4deg)}
+    .b2{right:-60px;top:230px;transform:perspective(2600px) rotateY(-24deg) rotateX(4deg) rotate(4deg)}
+    .mid{position:absolute;left:0;right:0;top:330px;z-index:1;display:flex;flex-direction:column;align-items:center;gap:48px}
+    .row{display:flex;align-items:center;gap:50px}
+    .mark{width:210px;height:210px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}.mark svg{width:100%;height:100%}
+    .word svg{width:660px;height:auto;display:block}
+    .tag{font:600 72px/1.12 Fredoka,sans-serif;color:#fdfbf2;margin:0;letter-spacing:-.01em;text-align:center}.tag b{color:#f2c230;font-weight:600}
     </style></head><body><div class="grid"></div>
-    <div class="board"><img src="data:image/png;base64,${board.toString("base64")}"></div>
-    <div class="side"><div class="mark">${mark}</div><div class="word">${word}</div><p class="tag">Chess puzzles that<br><b>fight back.</b></p></div>
+    <div class="board b1"><img src="data:image/png;base64,${board.toString("base64")}"></div>
+    <div class="board b2"><img src="data:image/png;base64,${board2.toString("base64")}"></div>
+    <div class="mid"><div class="row"><div class="mark">${mark}</div><div class="word">${word}</div></div><p class="tag">Chess puzzles that <b>fight back.</b></p></div>
     </body></html>`);
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
   await p.screenshot({ path: path.join(out, "raw-16x9.png") });
