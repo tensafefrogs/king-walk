@@ -87,7 +87,9 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--fo
 
 /* ---------- page grid ---------- */
 /* --bw is the width of the board column. Phones: the full width. Larger screens: capped so the board,
-   status line and controls fit the screen height. */
+   status line and controls fit the screen height. The height is svh (the screen with the browser's bars showing),
+   not dvh: in Safari dvh grows while the page scrolls and its bars and the app banner slide away, which made the
+   board grow and the page jump under the player's finger. In the apps there are no bars, so the two are the same. */
 .wrap {
   max-width: 1040px; margin: 0 auto; padding-block: var(--u) calc(var(--u) * 2);
   padding-left: max(var(--u), env(safe-area-inset-left, 0px));
@@ -95,7 +97,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--fo
   display: grid; grid-template-columns: minmax(0, 1fr);
   --bw: min(100%, 616px, max(276px, calc(100vh - var(--u) * 6 - var(--bar) - 90px - var(--safe))));
 }
-@supports (height: 100dvh) { .wrap { --bw: min(100%, 616px, max(276px, calc(100dvh - var(--u) * 6 - var(--bar) - 90px - var(--safe)))); } }
+@supports (height: 100svh) { .wrap { --bw: min(100%, 616px, max(276px, calc(100svh - var(--u) * 6 - var(--bar) - 90px - var(--safe)))); } }
 @media (max-width: 519.98px) { .wrap { --bw: 100%; } }
 .main {
   display: grid; gap: var(--gap) 22px; align-items: start; margin-top: var(--gap);
@@ -110,7 +112,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--fo
   .top, .menu { width: calc(var(--bw) + 366px); }
   .progress { width: 100%; }
 }
-@supports (height: 100dvh) { @media (min-width: 840px) { .wrap { --bw: min(616px, max(276px, calc(100dvh - var(--u) * 6 - var(--bar) - 90px - var(--safe))), calc(100vw - var(--u) * 2 - 366px)); } } }
+@supports (height: 100svh) { @media (min-width: 840px) { .wrap { --bw: min(616px, max(276px, calc(100svh - var(--u) * 6 - var(--bar) - 90px - var(--safe))), calc(100vw - var(--u) * 2 - 366px)); } } }
 /* phone held sideways: the board on one side sized to the screen height, everything else beside it. The board is on
    the right, under a right thumb; the Left-handed layout setting (html.board-left) puts it on the left. The header
    moves into the other column, so the board can use the whole height; the board stays put as that column scrolls. */
@@ -125,7 +127,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--fo
   .top, .menu, .status, .actions, .progress { width: 100%; }
   .status { margin-top: var(--gap); }
 }
-@supports (height: 100dvh) { @media (orientation: landscape) and (max-height: 520px) { .wrap { --bw: max(230px, calc(100dvh - var(--u) * 2 - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); } } }
+@supports (height: 100svh) { @media (orientation: landscape) and (max-height: 520px) { .wrap { --bw: max(230px, calc(100svh - var(--u) * 2 - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); } } }
 /* ---------- a fold across the screen (iPhone Duo or another foldable, propped up like a laptop) ----------
    The status and a scoreboard (the progress card laid out in a row) stand up on the top half to read; the board and
    its buttons lie on the bottom half, under your hands. Nothing sits on the fold. --fold-a is where the fold starts
@@ -201,12 +203,12 @@ html.fold-v .page.board .ranks-card { display: grid; }
   .main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "status" "board" "actions" "progress"; grid-template-rows: none; }
   .top, .menu, .progress { width: var(--bw); }
 }
-@supports (height: 100dvh) { @media (min-width: 700px) and (orientation: portrait) and (min-height: 960px) { .wrap { --bw: min(calc(100vw - var(--u) * 2), calc(100dvh - 470px - var(--safe)), 900px); } } }
+@supports (height: 100svh) { @media (min-width: 700px) and (orientation: portrait) and (min-height: 960px) { .wrap { --bw: min(calc(100vw - var(--u) * 2), calc(100svh - 470px - var(--safe)), 900px); } } }
 /* big screens (iPad on its side, desktops): let the board grow past 616px when there is room */
 @media (min-width: 1180px) and (min-height: 820px) and (orientation: landscape) {
   .wrap { max-width: 1280px; --bw: min(820px, calc(100vh - var(--u) * 6 - var(--bar) - 90px - var(--safe)), calc(100vw - var(--u) * 2 - 366px)); }
 }
-@supports (height: 100dvh) { @media (min-width: 1180px) and (min-height: 820px) and (orientation: landscape) { .wrap { --bw: min(820px, calc(100dvh - var(--u) * 6 - var(--bar) - 90px - var(--safe)), calc(100vw - var(--u) * 2 - 366px)); } } }
+@supports (height: 100svh) { @media (min-width: 1180px) and (min-height: 820px) and (orientation: landscape) { .wrap { --bw: min(820px, calc(100svh - var(--u) * 6 - var(--bar) - 90px - var(--safe)), calc(100vw - var(--u) * 2 - 366px)); } } }
 
 /* ---------- header ---------- */
 .top { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); height: var(--bar); }
@@ -3477,6 +3479,15 @@ function openDialog({ title, text, field, buttons }) {
    is none); other foldables report it through the browser's viewport segments. ?fold=h fakes one across the
    middle of the screen (?fold=v one from top to bottom), for testing and the store screenshots. */
 const Fold = { app: null, fake: (location.search.match(/[?&]fold=([vh])/) || [])[1], key: "" };
+/* Safari on iPhone Duo may not report the fold (the viewport segments API isn't there, or is off). An iPhone whose
+   screen is 600 points or more across can only be the Duo's inner screen, and held upright its fold runs down the
+   middle of the page (Safari's bars are above and below, never beside it): lay it out as a book, so the board stays
+   off the fold. Sideways the fold runs across, but where it falls in the page depends on Safari's bars, so nothing is
+   guessed there. The apps report the fold themselves. */
+function duoSafari() {
+  if (APP || (window.viewport && window.viewport.segments)) return false;
+  return /iPhone/.test(navigator.userAgent) && Math.min(screen.width, screen.height) >= 600 && innerWidth < innerHeight && innerWidth >= 600;
+}
 function foldRect() {
   if (Fold.app) return Fold.app;
   const seg = window.viewport && window.viewport.segments;
@@ -3484,7 +3495,7 @@ function foldRect() {
     const [a, b] = seg;
     return Math.abs(a.top - b.top) < 2 ? { x: a.right, y: 0, w: Math.max(0, b.left - a.right), h: innerHeight } : { x: 0, y: a.bottom, w: innerWidth, h: Math.max(0, b.top - a.bottom) };
   }
-  if (Fold.fake === "v") return { x: innerWidth / 2, y: 0, w: 0, h: innerHeight };
+  if (Fold.fake === "v" || duoSafari()) return { x: innerWidth / 2, y: 0, w: 0, h: innerHeight };
   if (Fold.fake === "h") return { x: 0, y: innerHeight / 2, w: innerWidth, h: 0 };
   return null;
 }

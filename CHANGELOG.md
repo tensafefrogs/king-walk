@@ -7,6 +7,11 @@ Fixes players wouldn't notice, tooling and store plumbing stay out (the git log 
 
 ## Unreleased
 
+### On the website
+
+- **Fixed: the board no longer grows and shifts while you scroll in Safari.** Its size followed Safari's toolbars and the app banner as they slid away. Live on the website; the apps have no toolbars, so nothing changes there.
+- **iPhone Duo in Safari, held upright:** the page lays out as a book, the board on one page and progress on the other, as the app does, instead of a board lying across the fold. Live on the website.
+
 ### Next app version
 
 Nothing yet.

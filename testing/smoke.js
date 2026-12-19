@@ -4,6 +4,7 @@
 // usage: node testing/smoke.js            Needs Playwright (npm i -g playwright, or the one in this environment).
 const { chromium } = require("playwright");
 const server = require("./server");
+const fs = require("fs"), path = require("path");
 
 async function solve(p) {          // play the listed solution for the player's moves
   await p.waitForFunction(() => typeof locked !== "undefined" && !locked && !done, null, { timeout: 15000 });
@@ -186,6 +187,32 @@ async function run(b, url, app) {
     const label = name + (lefty ? ", left-handed" : "");
     if (!ok) { bad++; console.log("FAIL", label, "board in the wrong place", JSON.stringify(f)); } else console.log(label + ": board on the " + (lefty ? "left" : "right"));
     await ctx.close();
+  }
+  // Safari on iPhone Duo's inner screen, which may not report the fold: held upright the page is a book, the board
+  // wholly on one side of the middle (it used to lie across the fold); the app, which reports the fold itself, and other
+  // phones aren't guessed for; sideways nothing is guessed. 780 tall: Safari's bars and the app banner take the rest.
+  const SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.1 Mobile/15E148 Safari/604.1";
+  for (const [name, w, h, sw, sh, app, want] of [["Safari on Duo, upright", 669, 780, 669, 951, false, "v"], ["the app on Duo, opened flat", 669, 951, 669, 951, true, ""],
+      ["Safari on Duo, sideways", 951, 560, 669, 951, false, ""], ["Safari on an iPhone", 390, 664, 390, 844, false, ""]]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, screen: { width: sw, height: sh }, userAgent: SAFARI, isMobile: true, hasTouch: true }), p = await ctx.newPage();
+    await p.route(/zgo\.at|goatcounter/, r => r.abort());
+    await p.addInitScript(() => { try { delete Window.prototype.viewport; delete window.viewport; } catch (e) {} });          // Safari without the segments API (Chromium has it)
+    if (app) await p.addInitScript(() => { window.sent = []; window.webkit = { messageHandlers: { kingwalk: { postMessage: m => window.sent.push(m) } } }; });
+    await p.goto(srv.url); await p.waitForTimeout(900);
+    if (app) { await p.evaluate(() => kingWalkFold(null)); await p.waitForTimeout(200); }
+    const f = await p.evaluate(() => { const r = $("frame").getBoundingClientRect(), c = document.documentElement.classList; return { kind: c.contains("fold-v") ? "v" : c.contains("fold-h") ? "h" : "", l: r.left, r: r.right, t: r.top, b: r.bottom, w: innerWidth, h: innerHeight }; });
+    const half = f.r <= f.w / 2 + 1 || f.l >= f.w / 2 - 1;
+    const ok = f.kind === want && (want !== "v" || (half && f.b <= f.h + 1 && f.r - f.l >= 250));
+    if (!ok) { bad++; console.log("FAIL", name, JSON.stringify(f)); } else console.log(name + ": " + (want ? "a book, the board " + Math.round(f.r - f.l) + " wide on one side of the fold" : "the usual layout"));
+    await ctx.close();
+  }
+  // the board's size doesn't follow Safari's bars as they slide away while the page scrolls (dvh): it made the board
+  // grow and the page jump. Chromium can't show the bars, so this reads the rule itself.
+  {
+    const css = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8").split("\n").filter(l => /--bw:/.test(l) && !/html\.fold-|--fold-a/.test(l));          // the fold layouts fill the screen as it is
+    const dvh = css.filter(l => /dvh/.test(l));
+    if (dvh.length || !css.some(l => /svh/.test(l))) { bad++; console.log("FAIL the board's size follows dvh:", dvh.map(l => l.trim().slice(0, 90))); }
+    else console.log("board size: from svh, steady while Safari's bars slide away");
   }
   await b.close(); srv.close();
   console.log(bad ? bad + " failed" : "all passed");
