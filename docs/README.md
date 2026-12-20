@@ -39,7 +39,7 @@ The website deploys from `main` in about a minute. App releases are separate: ed
 | Release scripts | `python3 ios/store/release_config.py`, `check_pages.py`, `release_model.py` | via parity |
 | The Android app | `android/testing/device.js` (emulator) | `android.yml` (not required; the emulator is flaky) |
 | The iOS app | — | `ios.yml` simulator build |
-| How Safari on iPhone Duo lays out the page (the fold, the app banner) | Actions → **iPhone Duo in Safari** (`duo.yml`): Safari in Xcode's Duo simulator, screenshots with what Safari reports printed over the page (`testing/duo-probe.py`) | by hand only |
+| How Safari on iPhone Duo lays out the page (the fold, the app banner) | `smoke.js` acts out Safari on the Duo. For the real Safari: on a Mac with Xcode 27.1, `python3 testing/duo-probe.py`, open http://localhost:8765/ in the Duo simulator's Safari, unfold and turn it from the Device menu; the probe prints what Safari reports over the page. Actions → **iPhone Duo in Safari** (`duo.yml`) does it on GitHub, but only folded (no Simulator app there) | smoke |
 
 Each check is there because a mistake slipped through once. `docs/mistake-catalog.md` lists the mistakes, the
 checks, and what's still checked only by hand (Safari's zoom, real-device screenshots).

@@ -1,6 +1,13 @@
-# Opens the game in Safari on the iPhone Duo simulator (Xcode 27.1) and saves screenshots, upright and sideways, with a
-# probe laid over the page that prints what Safari reports: sizes, the fold, the layout chosen and where the board is
-# (testing/duo-probe.py). For checking the Duo in Safari without one. Run by hand: Actions -> iPhone Duo in Safari.
+# Opens the game in Safari on the iPhone Duo simulator (Xcode 27.1) and saves screenshots, with a probe laid over the
+# page that prints what Safari reports: sizes, the fold, the layout chosen and where the board is (testing/duo-probe.py).
+# Run by hand: Actions -> iPhone Duo in Safari.
+# Limits (December 2026): the simulator boots folded, so Safari is on the outer screen (466x678), and GitHub's
+# xcode-27 machines have no Simulator app, whose menus are the only way to unfold or turn it (simctl has no command
+# for either). So this shows the outer screen only. On a Mac with Xcode 27.1, run testing/duo-probe.py, open
+# http://localhost:8765/ in the Duo simulator's Safari and use Device > unfold and rotate to see the inner screen.
+# What it found: Safari 27.2 has neither the viewport segments API nor the device posture API, so the page can't
+# learn about the fold (index.html guesses it from the screen size, duoSafari()), and Safari's bars change the page's
+# height by 38 points (svh 580, lvh 618), which is why the board is sized from svh.
 # The screenshots are the run's "duo-safari" artifact and the duo-shots branch (replaced each run); the probe's
 # findings are in the log, under "What the probe saw".
 name: iPhone Duo in Safari
@@ -25,9 +32,6 @@ jobs:
         run: |
           xcrun simctl list devicetypes | grep -i -E "duo|fold" || echo "no Duo device type"
           xcrun simctl list runtimes
-          xcrun simctl help 2>&1 | sed -n '/Subcommands/,$p' || true
-          xcrun simctl ui 2>&1 | head -30 || true
-          find /Applications /Library/Developer -maxdepth 6 -name "Simulator.app" -type d 2>/dev/null | head -3 || true
           xcrun simctl help 2>&1 | grep -i -E "fold|posture|hinge|rotate|orient" || echo "simctl: no fold or rotation command"
       - name: Start the game with the probe
         env:
@@ -45,33 +49,15 @@ jobs:
           udid=$(xcrun simctl create duo "$type" "$rt")
           echo "UDID=$udid" >> "$GITHUB_ENV"
           xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
-          sim=$(find "$(dirname "$(xcode-select -p)")" /Applications /Library/Developer -maxdepth 6 -name "Simulator.app" -type d 2>/dev/null | head -1)
-          echo "Simulator app: ${sim:-not found}"
-          [ -n "$sim" ] && open "$sim" --args -CurrentDeviceUDID "$udid" || echo "Simulator app didn't open"
-          sleep 15; pgrep -lf Simulator.app || echo "Simulator app not running"
-          xcrun simctl ui "$udid" 2>&1 | head -5 || true
           mkdir -p shots
-      - name: Upright
+      - name: Safari
         run: |
+          sleep 10
           xcrun simctl openurl "$UDID" "http://localhost:8765/"
           sleep 25
-          xcrun simctl io "$UDID" screenshot --display=3 shots/1-upright-inner.png || true; xcrun simctl io "$UDID" screenshot --display=1 shots/1-upright-outer.png || true
+          xcrun simctl io "$UDID" screenshot --display=3 shots/1-safari-inner.png || true; xcrun simctl io "$UDID" screenshot --display=1 shots/1-safari-outer.png || true
           sleep 4
-          xcrun simctl io "$UDID" screenshot --display=3 shots/2-upright-after-scroll-inner.png || true; xcrun simctl io "$UDID" screenshot --display=1 shots/2-upright-after-scroll-outer.png || true
-      - name: Sideways
-        continue-on-error: true          # turning the simulator needs the Simulator app's menu; skipped if the runner refuses it
-        run: |
-          osascript -e 'tell application "System Events" to tell process "Simulator" to set frontmost to true' -e 'delay 1' -e 'tell application "System Events" to key code 124 using command down'
-          sleep 6
-          xcrun simctl openurl "$UDID" "http://localhost:8765/?sideways"
-          sleep 20
-          xcrun simctl io "$UDID" screenshot --display=3 shots/3-sideways-inner.png || true; xcrun simctl io "$UDID" screenshot --display=1 shots/3-sideways-outer.png || true
-      - name: The Simulator app's menus (to find a fold control)
-        continue-on-error: true
-        run: |
-          osascript -e 'tell application "System Events" to get name of every process whose background only is false' || true
-          osascript -e 'tell application "System Events" to tell process "Simulator" to get name of every menu item of menu 1 of menu bar item "Device" of menu bar 1' || true
-          osascript -e 'tell application "System Events" to tell process "Simulator" to get name of every menu bar item of menu bar 1' || true
+          xcrun simctl io "$UDID" screenshot --display=3 shots/2-after-scroll-inner.png || true; xcrun simctl io "$UDID" screenshot --display=1 shots/2-after-scroll-outer.png || true
       - name: What the probe saw
         if: always()
         run: cat probe.log
