@@ -22,6 +22,7 @@ jobs:
         run: |
           xcrun simctl list devicetypes | grep -i -E "duo|fold" || echo "no Duo device type"
           xcrun simctl list runtimes
+          xcrun simctl io help 2>&1 | head -40 || true
           xcrun simctl help 2>&1 | grep -i -E "fold|posture|hinge|rotate|orient" || echo "simctl: no fold or rotation command"
       - name: Start the game with the probe
         env:
@@ -45,9 +46,9 @@ jobs:
         run: |
           xcrun simctl openurl "$UDID" "http://localhost:8765/"
           sleep 25
-          xcrun simctl io "$UDID" screenshot shots/1-upright.png
+          xcrun simctl io "$UDID" screenshot --display=3 shots/1-upright-inner.png || true; xcrun simctl io "$UDID" screenshot --display=1 shots/1-upright-outer.png || true
           sleep 4
-          xcrun simctl io "$UDID" screenshot shots/2-upright-after-scroll.png
+          xcrun simctl io "$UDID" screenshot --display=3 shots/2-upright-after-scroll-inner.png || true; xcrun simctl io "$UDID" screenshot --display=1 shots/2-upright-after-scroll-outer.png || true
       - name: Sideways
         continue-on-error: true          # turning the simulator needs the Simulator app's menu; skipped if the runner refuses it
         run: |
@@ -55,7 +56,7 @@ jobs:
           sleep 6
           xcrun simctl openurl "$UDID" "http://localhost:8765/?sideways"
           sleep 20
-          xcrun simctl io "$UDID" screenshot shots/3-sideways.png
+          xcrun simctl io "$UDID" screenshot --display=3 shots/3-sideways-inner.png || true; xcrun simctl io "$UDID" screenshot --display=1 shots/3-sideways-outer.png || true
       - name: The Simulator app's menus (to find a fold control)
         continue-on-error: true
         run: |
