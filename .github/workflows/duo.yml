@@ -25,7 +25,9 @@ jobs:
         run: |
           xcrun simctl list devicetypes | grep -i -E "duo|fold" || echo "no Duo device type"
           xcrun simctl list runtimes
-          xcrun simctl io help 2>&1 | head -40 || true
+          xcrun simctl help 2>&1 | sed -n '/Subcommands/,$p' || true
+          xcrun simctl ui 2>&1 | head -30 || true
+          ls "$(xcode-select -p)/Applications" || true
           xcrun simctl help 2>&1 | grep -i -E "fold|posture|hinge|rotate|orient" || echo "simctl: no fold or rotation command"
       - name: Start the game with the probe
         env:
@@ -43,7 +45,9 @@ jobs:
           udid=$(xcrun simctl create duo "$type" "$rt")
           echo "UDID=$udid" >> "$GITHUB_ENV"
           xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
-          open "$(xcode-select -p)/Applications/Simulator.app" || true; sleep 10
+          open "$(xcode-select -p)/Applications/Simulator.app" --args -CurrentDeviceUDID "$udid" || echo "Simulator app didn't open"
+          sleep 15; pgrep -lf Simulator.app || echo "Simulator app not running"
+          xcrun simctl ui "$udid" 2>&1 | head -5 || true
           mkdir -p shots
       - name: Upright
         run: |
@@ -55,7 +59,7 @@ jobs:
       - name: Sideways
         continue-on-error: true          # turning the simulator needs the Simulator app's menu; skipped if the runner refuses it
         run: |
-          osascript -e 'tell application "Simulator" to activate' -e 'delay 1' -e 'tell application "System Events" to key code 124 using command down'
+          osascript -e 'tell application "System Events" to tell process "Simulator" to set frontmost to true' -e 'delay 1' -e 'tell application "System Events" to key code 124 using command down'
           sleep 6
           xcrun simctl openurl "$UDID" "http://localhost:8765/?sideways"
           sleep 20
@@ -63,7 +67,9 @@ jobs:
       - name: The Simulator app's menus (to find a fold control)
         continue-on-error: true
         run: |
+          osascript -e 'tell application "System Events" to get name of every process whose background only is false' || true
           osascript -e 'tell application "System Events" to tell process "Simulator" to get name of every menu item of menu 1 of menu bar item "Device" of menu bar 1' || true
+          osascript -e 'tell application "System Events" to tell process "Simulator" to get name of every menu bar item of menu bar 1' || true
       - name: What the probe saw
         if: always()
         run: cat probe.log
