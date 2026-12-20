@@ -39,7 +39,7 @@ jobs:
           udid=$(xcrun simctl create duo "$type" "$rt")
           echo "UDID=$udid" >> "$GITHUB_ENV"
           xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
-          open -a Simulator; sleep 10
+          open "$(xcode-select -p)/Applications/Simulator.app" || true; sleep 10
           mkdir -p shots
       - name: Upright
         run: |
