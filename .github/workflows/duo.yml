@@ -67,7 +67,7 @@ jobs:
           [ -n "$(ls shots 2>/dev/null)" ] || exit 0
           cd shots && git init -q -b duo-shots && git add -A
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "iPhone Duo in Safari, run $GITHUB_RUN_ID"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" duo-shots
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:duo-shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
