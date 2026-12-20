@@ -1,0 +1,65 @@
+# Opens the game in Safari on the iPhone Duo simulator (Xcode 27.1) and saves screenshots, upright and sideways, with a
+# probe laid over the page that prints what Safari reports: sizes, the fold, the layout chosen and where the board is
+# (testing/duo-probe.py). For checking the Duo in Safari without one. Run by hand: Actions -> iPhone Duo in Safari.
+# The screenshots are the run's "duo-safari" artifact; the probe's findings are also in the log.
+name: iPhone Duo in Safari
+on:
+  workflow_dispatch:
+
+jobs:
+  safari:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Use Xcode 27.1
+        run: |
+          for c in /Applications/Xcode_27.1.app /Applications/Xcode_27.1.0.app /Applications/Xcode_27.1_Release_Candidate.app; do
+            [ -d "$c" ] && { sudo xcode-select -s "$c"; break; }
+          done
+          xcodebuild -version
+      - name: What the simulator offers for the Duo
+        run: |
+          xcrun simctl list devicetypes | grep -i -E "duo|fold" || echo "no Duo device type"
+          xcrun simctl list runtimes
+          xcrun simctl help 2>&1 | grep -i -E "fold|posture|hinge|rotate|orient" || echo "simctl: no fold or rotation command"
+      - name: Start the game with the probe
+        env:
+          APP_STORE_ID: ${{ vars.APP_STORE_ID }}
+        run: |
+          python3 testing/duo-probe.py 8765 > probe.log 2>&1 &
+          sleep 2; curl -sf http://localhost:8765/ > /dev/null && echo "serving"
+      - name: Boot an iPhone Duo
+        run: |
+          type=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; t=[d['identifier'] for d in json.load(sys.stdin)['devicetypes'] if 'duo' in d['name'].lower()]; print(t[0] if t else '')")
+          [ -n "$type" ] || { echo "::error::No iPhone Duo simulator in this Xcode"; exit 1; }
+          rt=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x['identifier'] for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']]; print(r[-1])")
+          udid=$(xcrun simctl create duo "$type" "$rt")
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
+          open -a Simulator; sleep 10
+          mkdir -p shots
+      - name: Upright
+        run: |
+          xcrun simctl openurl "$UDID" "http://localhost:8765/"
+          sleep 25
+          xcrun simctl io "$UDID" screenshot shots/1-upright.png
+          sleep 4
+          xcrun simctl io "$UDID" screenshot shots/2-upright-after-scroll.png
+      - name: Sideways
+        continue-on-error: true          # turning the simulator needs the Simulator app's menu; skipped if the runner refuses it
+        run: |
+          osascript -e 'tell application "Simulator" to activate' -e 'delay 1' -e 'tell application "System Events" to key code 124 using command down'
+          sleep 6
+          xcrun simctl openurl "$UDID" "http://localhost:8765/?sideways"
+          sleep 20
+          xcrun simctl io "$UDID" screenshot shots/3-sideways.png
+      - name: The Simulator app's menus (to find a fold control)
+        continue-on-error: true
+        run: |
+          osascript -e 'tell application "System Events" to tell process "Simulator" to get name of every menu item of menu 1 of menu bar item "Device" of menu bar 1' || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duo-safari
+          path: shots/
