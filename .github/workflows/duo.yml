@@ -1,10 +1,13 @@
 # Opens the game in Safari on the iPhone Duo simulator (Xcode 27.1) and saves screenshots, upright and sideways, with a
 # probe laid over the page that prints what Safari reports: sizes, the fold, the layout chosen and where the board is
 # (testing/duo-probe.py). For checking the Duo in Safari without one. Run by hand: Actions -> iPhone Duo in Safari.
-# The screenshots are the run's "duo-safari" artifact; the probe's findings are also in the log.
+# The screenshots are the run's "duo-safari" artifact and the duo-shots branch (replaced each run); the probe's
+# findings are in the log, under "What the probe saw".
 name: iPhone Duo in Safari
 on:
   workflow_dispatch:
+permissions:
+  contents: write          # the duo-shots branch
 
 jobs:
   safari:
@@ -61,6 +64,16 @@ jobs:
         continue-on-error: true
         run: |
           osascript -e 'tell application "System Events" to tell process "Simulator" to get name of every menu item of menu 1 of menu bar item "Device" of menu bar 1' || true
+      - name: What the probe saw
+        if: always()
+        run: cat probe.log
+      - name: Screenshots to the duo-shots branch
+        if: always()
+        run: |
+          [ -n "$(ls shots 2>/dev/null)" ] || exit 0
+          cd shots && git init -q -b duo-shots && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "iPhone Duo in Safari, run $GITHUB_RUN_ID"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" duo-shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:

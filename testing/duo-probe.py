@@ -33,8 +33,9 @@ addEventListener("load", () => setTimeout(() => {
     "board " + f1.join(",") + "  " + (f1[2] <= mid + 1 || f1[0] >= mid - 1 ? "clear of the middle" : "ACROSS THE MIDDLE"),
   ];
   box.textContent = s.join("\n");
+  const report = t => fetch("/probe-report", { method: "POST", body: location.search + "\n" + t }).catch(() => {});          // into the workflow's log
   scrollTo(0, 400);
-  setTimeout(() => { const f2 = frame(); box.textContent += "\nafter a scroll: board " + (f2[2] - f2[0]) + " wide (was " + (f1[2] - f1[0]) + ")"; scrollTo(0, 0); }, 1500);
+  setTimeout(() => { const f2 = frame(); box.textContent += "\nafter a scroll: board " + (f2[2] - f2[0]) + " wide (was " + (f1[2] - f1[0]) + ")"; scrollTo(0, 0); report(box.textContent); }, 1500);
 }, 2500));
 </script>'''
 
@@ -51,6 +52,12 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(html))); self.end_headers()
             self.wfile.write(html); return
         super().do_GET()
+
+    def do_POST(self):
+        if self.path == '/probe-report':
+            body = self.rfile.read(int(self.headers.get('Content-Length', 0))).decode('utf-8', 'replace')
+            print('--- probe ---\n' + body, flush=True)
+        self.send_response(204); self.end_headers()
 
     def log_message(self, *a): pass
 
