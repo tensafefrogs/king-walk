@@ -396,6 +396,7 @@
   "{area}: {n} of {total}": "{area}：{n}/{total}",
   "Others: {n} of {total}": "その他：{n}/{total}",
   "Each move has two hints. The first lights up the piece to move, the second draws an arrow to where it goes. Solving with a hint counts as half.": "1手ごとにヒントは2つ。1つ目で動かす駒が光り、2つ目は行き先まで矢印を描きます。ヒントを使って解くと半分の扱いです。",
+  "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "同じ手で2回間違えると、ヒントが自動で出ます。さらに2回間違えると矢印も出ます。",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "ミスしたパズルやヒントを使って解いたパズルは、翌日、そのあと3日、7日、14日、30日後に再登場します。すばやく解けば間隔が延び、ミスすると最初からやり直しです。この復習はレーティングに影響しません。",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "約30問を解くと、コーチ（「進行状況」）が得意なことと苦手なことを教えてくれます。「苦手を練習する」では、主に苦手な種類から混ぜた10問を、どれがどれかを伏せて出題します。練習はレーティングに半分だけ反映されます。",
   "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "ランクチャレンジ（「進行状況」から）：どんどん難しくなる15問。どのランクでも挑戦できます。ヒントなし、1回ミスしたら即終了。レーティングはノーダメージ。"

@@ -396,6 +396,7 @@
   "{area}: {n} of {total}": "{area}：{n}/{total}",
   "Others: {n} of {total}": "其他：{n}/{total}",
   "Each move has two hints. The first lights up the piece to move, the second draws an arrow to where it goes. Solving with a hint counts as half.": "每一步有两个提示：第一个会点亮要走的棋子，第二个画出箭头指向目标格。用了提示解出算一半。",
+  "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "同一步走错两次，提示会自动出现；再错两次，箭头也会出现。",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "做错或用提示解出的谜题会在第二天再出现，之后再隔 3、7、14、30 天出现。解得快就隔得更久；做错就从头开始。这些复习不会改变你的等级分。",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "做了约 30 题后，教练（在“进度”中）会告诉你擅长什么、需要加强什么。“练习我的弱项”会给你 10 道混合题，大多来自这些类型，但不说哪题是哪种。练习只按一半计入等级分。",
   "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "段位挑战（在“进度”中）：15 道题，越来越难，任何段位都能挑战。没有提示，错一次就出局。等级分完全不受影响。"

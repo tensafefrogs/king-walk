@@ -396,6 +396,7 @@
   "{area}: {n} of {total}": "{area}：{n}/{total}",
   "Others: {n} of {total}": "其他：{n}/{total}",
   "Each move has two hints. The first lights up the piece to move, the second draws an arrow to where it goes. Solving with a hint counts as half.": "每一步有兩個提示：第一個會點亮要走的棋子，第二個會畫出箭頭指向目的地。靠提示解出只算一半。",
+  "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "同一步走錯兩次，提示會自動出現；再錯兩次，箭頭也會出現。",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "解錯或靠提示解出的謎題會在隔天再出現，之後再隔 3、7、14、30 天出現。解得快就隔得更久；解錯就從頭開始。這些複習不會影響你的積分。",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "解了約 30 題後，教練（在「進度」中）會告訴你擅長什麼、需要加強什麼。「練習我的弱項」會給你 10 道混合謎題，大多來自這些類型，但不說哪題是哪種。練習只以一半計入積分。",
   "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "階級挑戰（在「進度」中）：15 道越來越難的謎題，任何階級都能挑戰。不能用提示，錯一次就出局。完全不影響積分。"

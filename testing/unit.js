@@ -624,6 +624,38 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
     await w.ctx.close();
     check(h.moves >= 3 && h.first === 1 && h.second === 2 && h.used, "hints: on a move, the first lights the piece and the second adds the arrow, then none", h);
     check(h.next.enabled && h.next.label === "Hint" && h.next.sq === 0 && h.next.first === 1 && h.half, "hints: the next move starts again at the piece; any hint makes it a hint solve", h); }
+  // stuck on a move: two wrong tries bring up the first hint by itself, two more the arrow; the next move starts again;
+  // a hint asked for starts the count again; a rank streak never gives one; counted apart from the hints asked for
+  { const w = await page();
+    const h = await w.p.evaluate(async () => {
+      const nap = ms => new Promise(r => setTimeout(r, ms)), wait = async () => { for (let t = 0; t < 80 && locked && !done; t++) await nap(100); };
+      for (let k = 0; k < 30 && cur.pz.moves.length - idx < 3; k++) { $("answerBtn").click(); for (let t = 0; t < 120 && !done; t++) await nap(100); await nap(400);
+        document.querySelectorAll(".cele .go").forEach(b => b.click()); $("nextBtn").click(); for (let t = 0; t < 80 && (locked || done); t++) await nap(100); }
+      await wait(); const sent = [], keep = track; track = n => { sent.push(n); keep(n); };
+      const miss = async () => { const want = cur.pz.moves[idx].slice(0, 4);
+        const m = game.moves({ verbose: true }).find(m => { if (m.from + m.to === want || m.promotion) return false; game.move(m); const mate = game.in_checkmate(); game.undo(); return !mate; });
+        commit(m.from, m.to, ""); await nap(100); await wait(); return hintSq.length; };
+      const right = async () => { const m = cur.pz.moves[idx]; commit(m.slice(0, 2), m.slice(2, 4), m[4] || ""); await nap(100); await wait(); };
+      const out = { moves: cur.pz.moves.length - idx, tries: [] };
+      for (let k = 0; k < 6; k++) out.tries.push([await miss(), turnHint]);
+      out.piece = hintSq[0] === cur.pz.moves[idx].slice(0, 2) || !hintSq.length; out.sent = sent.filter(n => n.startsWith("hint/"));
+      await right(); out.next = [turnHint, hintSq.length]; out.nextTries = [await miss()];
+      showHint(); out.nextTries.push(await miss()); out.nextTries.push(await miss());
+      out.nextHint = turnHint; out.failed = failed; out.sentAll = sent.filter(n => n.startsWith("hint/"));
+      track = keep; return out; });
+    await w.ctx.close();
+    check(h.moves >= 3 && JSON.stringify(h.tries) === "[[0,0],[1,1],[0,1],[2,2],[0,2],[0,2]]" && h.sent.join() === "hint/auto/1,hint/auto/2",
+      "stuck: two wrong tries on a move bring up the first hint, two more the arrow, then none", h);
+    check(h.next.join() === "0,0" && h.nextTries.join() === "0,0,2" && h.nextHint === 2 && h.failed && h.sentAll.slice(2).join() === "hint/1,hint/auto/2",
+      "stuck: the next move starts again, and a hint asked for starts the count again; the puzzle stays a miss", h); }
+  { const w = await page();
+    const h = await w.p.evaluate(async () => {
+      const nap = ms => new Promise(r => setTimeout(r, ms)); for (let t = 0; t < 80 && locked; t++) await nap(100);
+      const sent = [], keep = track; track = n => { sent.push(n); keep(n); };
+      RUN = { rank: 0, step: 0 }; turnWrong = HINT_AFTER; showHint(true); const out = { hint: turnHint, sent: sent.filter(n => n.startsWith("hint/")) };
+      RUN = null; track = keep; return out; });
+    await w.ctx.close();
+    check(h.hint === 0 && !h.sent.length, "stuck: a rank streak never gives a hint", h); }
   // a save with a coach record loads again after a reload (the save is read before most of the page's script runs: a
   // constant the cleaning needs, defined further down, once made every reload start over)
   { const w = await page(); await w.p.evaluate(() => { const q = me(); q.n = 7; q.coach = { pin: [3, 0.5] }; save(); });

@@ -83,6 +83,8 @@ const PLATFORM_ONLY = { lang: "android" };          // the phone's per-app langu
   want(help.includes("After about " + coachN + " puzzles your coach"), "coach ready after " + coachN);
   want(help.includes("Every " + every + " days in a row earns a streak freeze (you can hold " + freezes + ")"), "streak freezes " + every + "/" + freezes);
   want(help.includes("Each move has two hints"), "two hints per move");
+  const after = num(/const HINT_AFTER = (\d+)/);
+  want(after === 2 && help.includes("Two wrong tries on the same move and a hint comes up by itself. Two more"), "a hint by itself after " + after + " wrong tries");
   want(ranks.includes(R.slice(1, -1).map(r => r[1] + " at " + r[0]).join(", ") + " and " + R.at(-1)[1] + " at " + R.at(-1)[0]), "rank thresholds");
   check(!wrong.length, "the in-game help gives the numbers the game uses (spaced repetition, rank streaks, practice, the coach, streak freezes, hints, ranks)", wrong); }
 // the website publishes its hidden files: .well-known/assetlinks.json (links that open the Android app) and .nojekyll;

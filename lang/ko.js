@@ -396,6 +396,7 @@
   "{area}: {n} of {total}": "{area}: {n}/{total}",
   "Others: {n} of {total}": "기타: {n}/{total}",
   "Each move has two hints. The first lights up the piece to move, the second draws an arrow to where it goes. Solving with a hint counts as half.": "수마다 힌트가 두 개예요. 첫 번째는 움직일 기물을 밝혀 주고, 두 번째는 갈 칸까지 화살표를 그려요. 힌트를 쓰고 풀면 절반으로 계산돼요.",
+  "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "같은 수에서 두 번 틀리면 힌트가 저절로 나와요. 두 번 더 틀리면 화살표도 나와요.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "틀렸거나 힌트를 쓰고 푼 퍼즐은 다음 날, 그다음엔 3일, 7일, 14일, 30일 뒤에 다시 나와요. 빨리 풀면 더 오래 기다렸다 나오고, 틀리면 처음부터 다시 시작해요. 이 복습은 레이팅에 영향을 주지 않아요.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "퍼즐을 30개쯤 풀면 코치(진행 상황에서)가 강점과 보완할 점을 보여 줘요. '약점 연습하기'는 주로 그런 유형에서 섞은 퍼즐 10개를 어떤 유형인지 알려 주지 않고 내 줘요. 연습은 레이팅에 절반만 반영돼요.",
   "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "등급 도전(진행 상황에서): 갈수록 어려워지는 15문제, 어느 등급에서나 도전할 수 있어요. 힌트 없음, 한 번 틀리면 바로 탈락. 레이팅은 건드리지 않아요."

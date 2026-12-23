@@ -14,7 +14,7 @@ Fixes players wouldn't notice, tooling and store plumbing stay out (the git log 
 
 ### Next app version
 
-Nothing yet.
+- **New: a hint comes up by itself when you're stuck.** Two wrong tries on the same move light up the piece to move, and two more draw the arrow; the next move starts again. Not in rank streaks, where one miss ends the run. In the daily puzzle it shows as a hint (the bulb) in the shared result. Live on the website; waits for the app.
 
 ### 1.0.7 (submitted to the App Store 2026-12-15; on TestFlight and the Android closed test since 2026-12-12)
 

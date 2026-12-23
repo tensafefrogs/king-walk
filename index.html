@@ -984,6 +984,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
               <li>Solve a puzzle with no mistakes and no hints and your puzzle rating goes up. The next puzzles get harder.</li>
               <li>Miss one and your rating goes down a little. The next puzzles get easier.</li>
               <li>Each move has two hints. The first lights up the piece to move, the second draws an arrow to where it goes. Solving with a hint counts as half.</li>
+              <li>Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.</li>
               <li>A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.</li>
               <li>After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.</li>
               <li>The daily puzzle is the same for everyone each day. Monday's is gentle, and each day gets a little harder, up to Sunday. Solve it every day to grow your daily streak. It doesn't touch your rating.</li>
@@ -1935,8 +1936,10 @@ let cur = null;               /* the puzzle on the board: { band, i, pz, size, r
 let idx = 0;                  /* index of the next move in cur.pz.moves */
 let locked = true;            /* true while the board should ignore the player */
 /* hintLevel: the most hints asked on any one turn of this puzzle (any makes it a hint solve, scored 0.5); turnHint: the
-   hints on the player's current turn. Each turn starts again at the piece (1), then the arrow (2). */
-let done = false, failed = false, hintLevel = 0, turnHint = 0;
+   hints on the player's current turn. Each turn starts again at the piece (1), then the arrow (2). turnWrong: the wrong
+   tries on this turn since its last hint; every HINT_AFTER of them bring up the next hint by itself. */
+const HINT_AFTER = 2;
+let done = false, failed = false, hintLevel = 0, turnHint = 0, turnWrong = 0;
 let first = true;             /* true until the first puzzle is on the board */
 let puzzleGen = 0;            /* goes up with every load, so a slow older load can tell it has been replaced */
 let timers = [];
@@ -1984,7 +1987,7 @@ async function nextPuzzle() {
   const gen = ++puzzleGen, resume = first || resumeMain;
   resumeMain = false;
   clearTimers(); closePromo(); promoBar(); $("dailyCover").hidden = true;
-  locked = true; done = false; failed = false; hintLevel = 0; turnHint = 0; drag = null; pendingTap = null;
+  locked = true; done = false; failed = false; hintLevel = 0; turnHint = 0; turnWrong = 0; drag = null; pendingTap = null;
   sel = null; lastMove = []; hintSq = []; wrongSq = null; overSq = null;
   $("doneBtns").hidden = true; $("againBtn").hidden = true; $("playBtns").hidden = false; if (!first) restart($("playBtns"), "enter"); fitBar();
   $("playBtns").classList.toggle("run", !!RUN && !RUN.practice);
@@ -2072,9 +2075,9 @@ function commit(from, to, promo) {
     if (mated || idx >= cur.pz.moves.length) { announce(said); later(() => finish(true), 260); return; }
     announce(T("{move}. Good move.", { move: said }));
     setStatus("good", T("Good move! Keep going."), "", "good");
-    later(() => { playUci(cur.pz.moves[idx]); idx++; later(() => { locked = false; turnHint = 0; setButtons(true); showTurn(); }, 280); }, 560);          /* a new turn: its hints start at the piece again */
+    later(() => { playUci(cur.pz.moves[idx]); idx++; later(() => { locked = false; turnHint = 0; turnWrong = 0; setButtons(true); showTurn(); }, 280); }, 560);          /* a new turn: its hints start at the piece again */
   } else {          /* wrong: show it, then take it back */
-    failed = true; markNow(); dailyMark("r"); locked = true; wrongSq = to; lastMove = [];
+    failed = true; turnWrong++; markNow(); dailyMark("r"); locked = true; wrongSq = to; lastMove = [];
     syncPieces({ from, to }); paint(); sfx.bad(); haptic("wrong");
     const o = els.get(to); if (o) later(() => restart(o.el, "nope"), 200);
     restart(frameEl, "shake");
@@ -2086,12 +2089,13 @@ function commit(from, to, promo) {
       if (o) o.el.classList.remove("nope");
       syncPieces({ from: to, to: from }); paint(); locked = false;
       if (RUN && !RUN.practice) showAnswer();          /* one miss ends a streak: show the solution */
+      else if (turnWrong >= HINT_AFTER) showHint(true);
     }, 820);
   }
 }
-function showHint() {
+function showHint(auto) {          /* auto: it came up by itself after wrong tries, not from the button */
   if (locked || done || turnHint >= 2 || (RUN && !RUN.practice)) return;
-  turnHint++; hintLevel = Math.max(hintLevel, turnHint); track("hint/" + turnHint);
+  turnHint++; turnWrong = 0; hintLevel = Math.max(hintLevel, turnHint); track((auto ? "hint/auto/" : "hint/") + turnHint);
   const want = cur.pz.moves[idx];
   hintSq = turnHint === 1 ? [want.slice(0, 2)] : [want.slice(0, 2), want.slice(2, 4)];
   setStatus("hint", (turnHint === 1 ? T("Move the glowing piece") : T("Follow the arrow")), "", "hint");
@@ -3208,7 +3212,7 @@ function renderPanel(fromRating) {
   renderRuns(); renderCoach(); renderDaily(); renderRemind(); renderLang();
 }
 
-$("hintBtn").addEventListener("click", showHint);
+$("hintBtn").addEventListener("click", () => showHint());
 $("dcGo").addEventListener("click", resumeDaily);
 $("dTimer").addEventListener("click", () => { if (!DAILY || DAILY.mode !== "play" || done) return; if (DAILY.paused) resumeDaily(); else if (locked) DAILY.pauseWhenReady = true; else { pauseDaily(false); track("daily/pause"); } renderTimer(); });
 $("tipX").addEventListener("click", () => { hideTip(); track("tip/closed"); });
