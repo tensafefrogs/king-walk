@@ -3,5 +3,5 @@
   "upload": true,
   "track": "alpha",
   "status": "completed",
-  "notes": "New: a hint comes up by itself when you're stuck. Two wrong tries on the same move light up the piece to move, and two more draw an arrow. Improved: the king and queen are easier to tell apart. Fixed: the shared daily result shows every hint you used, even after a wrong try."
+  "notes": "New: a hint comes up by itself when you're stuck on a move. Performance improvements."
 }

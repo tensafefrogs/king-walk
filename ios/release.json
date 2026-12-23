@@ -10,14 +10,14 @@
         "public_link": true
       }
     ],
-    "whats_new": "New in this build:\n- New: a hint comes up by itself when you're stuck. Two wrong tries on the same move light up the piece to move, and two more draw an arrow.\n\nAlso recently:\n- Improved: the king and queen are easier to tell apart.\n- Fixed: the shared daily result shows the bulb on any move where you used a hint, even after a wrong try.\n\nPlease play a few puzzles, get a move wrong on purpose, and tell me if the hints come too soon, too late or at the right time."
+    "whats_new": "New in this build:\n- New: a hint comes up by itself when you're stuck on a move.\n- Performance improvements.\n\nPlease play a few puzzles and tell me if the hints come at the right time."
   },
   "app_store_next": {
     "submit": true,
     "release": "after_approval",
     "replace_in_review": false,
     "whats_new": {
-      "en-US": "New: Stuck on a move? A hint comes up by itself after two wrong tries, and an arrow after two more."
+      "en-US": "New: A hint comes up by itself when you're stuck on a move.\nPerformance improvements."
     }
   },
   "release_now": false,

@@ -9,7 +9,7 @@ Fixes players wouldn't notice, tooling and store plumbing stay out (the git log 
 
 ### On the website
 
-- **Improved: the first visit downloads much less.** Names in the language picker made the browser fetch a font for every script on the list, about 390 KB in English; now only the fonts on screen are fetched. Live on the website; the apps carry their fonts, so nothing changes there.
+- **Performance improvements.** Live on the website; waits for the app.
 - **Fixed: the board no longer grows and shifts while you scroll in Safari.** Its size followed Safari's toolbars and the app banner as they slid away. Live on the website; the apps have no toolbars, so nothing changes there.
 - **iPhone Duo in Safari, held upright:** the page lays out as a book, the board on one page and progress on the other, as the app does, instead of a board lying across the fold. Live on the website.
 
