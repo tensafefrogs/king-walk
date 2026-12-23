@@ -90,14 +90,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--fo
    status line and controls fit the screen height. The height is svh (the screen with the browser's bars showing),
    not dvh: in Safari dvh grows while the page scrolls and its bars and the app banner slide away, which made the
    board grow and the page jump under the player's finger. In the apps there are no bars, so the two are the same. */
+:root { --vh: 100vh; }
+@supports (height: 100svh) { :root { --vh: 100svh; } }
 .wrap {
   max-width: 1040px; margin: 0 auto; padding-block: var(--u) calc(var(--u) * 2);
   padding-left: max(var(--u), env(safe-area-inset-left, 0px));
   padding-right: max(var(--u), env(safe-area-inset-right, 0px));
   display: grid; grid-template-columns: minmax(0, 1fr);
-  --bw: min(100%, 616px, max(276px, calc(100vh - var(--u) * 6 - var(--bar) - 90px - var(--safe))));
+  --bw: min(100%, 616px, max(276px, calc(var(--vh) - var(--u) * 6 - var(--bar) - 90px - var(--safe))));
 }
-@supports (height: 100svh) { .wrap { --bw: min(100%, 616px, max(276px, calc(100svh - var(--u) * 6 - var(--bar) - 90px - var(--safe)))); } }
 @media (max-width: 519.98px) { .wrap { --bw: 100%; } }
 .main {
   display: grid; gap: var(--gap) 22px; align-items: start; margin-top: var(--gap);
@@ -107,17 +108,16 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--fo
 /* one column: every block shares the board's width */
 .top, .menu, .status, .frame, .actions, .progress { width: var(--bw); justify-self: center; }
 @media (min-width: 840px) {
-  .wrap { --bw: min(616px, max(276px, calc(100vh - var(--u) * 6 - var(--bar) - 90px - var(--safe))), calc(100vw - var(--u) * 2 - 366px)); }
+  .wrap { --bw: min(616px, max(276px, calc(var(--vh) - var(--u) * 6 - var(--bar) - 90px - var(--safe))), calc(100vw - var(--u) * 2 - 366px)); }
   .main { grid-template-columns: var(--bw) 344px; justify-content: center; grid-template-areas: "status progress" "board progress" "actions progress"; grid-template-rows: auto auto 1fr; }
   .top, .menu { width: calc(var(--bw) + 366px); }
   .progress { width: 100%; }
 }
-@supports (height: 100svh) { @media (min-width: 840px) { .wrap { --bw: min(616px, max(276px, calc(100svh - var(--u) * 6 - var(--bar) - 90px - var(--safe))), calc(100vw - var(--u) * 2 - 366px)); } } }
 /* phone held sideways: the board on one side sized to the screen height, everything else beside it. The board is on
    the right, under a right thumb; the Left-handed layout setting (html.board-left) puts it on the left. The header
    moves into the other column, so the board can use the whole height; the board stays put as that column scrolls. */
 @media (orientation: landscape) and (max-height: 520px) {
-  .wrap { --bw: max(230px, calc(100vh - var(--u) * 2 - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); max-width: 1100px; grid-template-columns: minmax(0, 1fr) var(--bw); column-gap: 14px; align-items: start;
+  .wrap { --bw: max(230px, calc(var(--vh) - var(--u) * 2 - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); max-width: 1100px; grid-template-columns: minmax(0, 1fr) var(--bw); column-gap: 14px; align-items: start;
     grid-template-areas: "top board" "menu board" "status board" "actions board" "progress board"; grid-template-rows: auto auto auto auto 1fr; }
   html.board-left .wrap { grid-template-columns: var(--bw) minmax(0, 1fr); grid-template-areas: "board top" "board menu" "board status" "board actions" "board progress"; }
   .main { display: contents; }
@@ -127,7 +127,6 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--fo
   .top, .menu, .status, .actions, .progress { width: 100%; }
   .status { margin-top: var(--gap); }
 }
-@supports (height: 100svh) { @media (orientation: landscape) and (max-height: 520px) { .wrap { --bw: max(230px, calc(100svh - var(--u) * 2 - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); } } }
 /* ---------- a fold across the screen (iPhone Duo or another foldable, propped up like a laptop) ----------
    The status and a scoreboard (the progress card laid out in a row) stand up on the top half to read; the board and
    its buttons lie on the bottom half, under your hands. Nothing sits on the fold. --fold-a is where the fold starts
@@ -199,16 +198,14 @@ html.fold-v .page.notes .menu { flex: none; }
 html.fold-v .page.board .ranks-card { display: grid; }
 /* tablets held upright (iPad): one column with a big board, the progress card below it */
 @media (min-width: 700px) and (orientation: portrait) and (min-height: 960px) {
-  .wrap { max-width: none; --bw: min(calc(100vw - var(--u) * 2), calc(100vh - 470px - var(--safe)), 900px); }
+  .wrap { max-width: none; --bw: min(calc(100vw - var(--u) * 2), calc(var(--vh) - 470px - var(--safe)), 900px); }
   .main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "status" "board" "actions" "progress"; grid-template-rows: none; }
   .top, .menu, .progress { width: var(--bw); }
 }
-@supports (height: 100svh) { @media (min-width: 700px) and (orientation: portrait) and (min-height: 960px) { .wrap { --bw: min(calc(100vw - var(--u) * 2), calc(100svh - 470px - var(--safe)), 900px); } } }
 /* big screens (iPad on its side, desktops): let the board grow past 616px when there is room */
 @media (min-width: 1180px) and (min-height: 820px) and (orientation: landscape) {
-  .wrap { max-width: 1280px; --bw: min(820px, calc(100vh - var(--u) * 6 - var(--bar) - 90px - var(--safe)), calc(100vw - var(--u) * 2 - 366px)); }
+  .wrap { max-width: 1280px; --bw: min(820px, calc(var(--vh) - var(--u) * 6 - var(--bar) - 90px - var(--safe)), calc(100vw - var(--u) * 2 - 366px)); }
 }
-@supports (height: 100svh) { @media (min-width: 1180px) and (min-height: 820px) and (orientation: landscape) { .wrap { --bw: min(820px, calc(100svh - var(--u) * 6 - var(--bar) - 90px - var(--safe)), calc(100vw - var(--u) * 2 - 366px)); } } }
 
 /* ---------- header ---------- */
 .top { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); height: var(--bar); }
@@ -289,7 +286,7 @@ details > .body { margin-top: 10px; animation: rise 0.28s var(--ease-out) both; 
 .save-box { display: grid; gap: 8px; }
 /* ---------- awards: the celebration screen and the rank streak badges ----------
    Flat travel-poster colours (the same in light and dark), hard edges, a hard offset shadow; motion in big swipes. */
-:root { --p-gold: #f2c230; --p-sun: #f7d35a; --p-ink: #16302c; --p-deep: #143f38; --p-teal: #1c7868; --p-sea: #2f9c86; --p-mint: #56c2ad; --p-sky: #cfe9df; --p-cream: #fdfbf2; --p-coral: #e2704f; }
+:root { --p-gold: #f2c230; --p-sun: #f7d35a; --p-ink: #16302c; --p-deep: #143f38; --p-teal: #1c7868; --p-mint: #56c2ad; --p-sky: #cfe9df; --p-cream: #fdfbf2; --p-coral: #e2704f; }
 /* Every modal: .scrim dims and blurs what's behind; .poster is the box on top (the celebration card, the promotion picker) */
 .scrim { background: var(--scrim); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .poster { background: var(--p-cream); color: var(--p-ink); border: 4px solid var(--p-ink); border-radius: 26px; box-shadow: 10px 10px 0 var(--pop-lift), 0 28px 70px -10px rgba(0, 0, 0, 0.45); }
@@ -476,6 +473,10 @@ html.fold-h.daily .progress { display: block; }
 .week .today i { border-color: var(--p-coral); border-width: 3px; }
 .week .today { color: var(--fg); }
 .di-streak { margin: 0; font: 700 16px var(--font-display); }
+/* the language picker holds every language's own name: in the page's font the browser would download a font for each
+   script on the list (390 KB, at every first visit), so it has only that font's Latin letters, and the device's for the rest */
+@font-face { font-family: 'Fredoka Latin'; font-weight: 600; font-display: swap; src: url(fonts/fredoka-latin-600-normal.woff2) format('woff2'); }
+.setrow #langSel { font-family: 'Fredoka Latin', system-ui, sans-serif; }
 .setrow select { max-width: 100%; min-width: 0; min-height: 34px; padding: 0 10px; border-radius: var(--r-ctl); border: 1.5px solid var(--line); background: var(--card); }
 .run-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; container-type: inline-size; }
 @container (max-width: 320px) { .run-btn span { font-size: 9.5px; letter-spacing: -0.01em; } }          /* long rank names (Springer, Конь…) in a narrow row */
@@ -738,7 +739,6 @@ html.kbd .sq:focus-visible { outline: 3px solid var(--gold); outline-offset: -3p
 @keyframes redflash { 0%, 55% { background: var(--miss-frame); } 100% { background: var(--frame); } }
 @keyframes shake { 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-3px); } 100% { transform: none; } }
 @keyframes breathe { from { opacity: 1; } to { opacity: 0.72; } }
-@keyframes pulse { from { transform: scale(1); } to { transform: scale(0.88); } }
 @keyframes raysPulse { from { transform: scale(0.94); } to { transform: scale(1.06); } }
 @keyframes arrowIn { from { opacity: 0; } to { opacity: 1; } }
 /* ---------- right to left (Arabic, Hebrew): html[dir="rtl"] ----------
@@ -1244,6 +1244,11 @@ const $ = id => document.getElementById(id);
 const REDUCED = !!((window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || (window.kingWalkApp && window.kingWalkApp.reducedMotion));
 if (REDUCED) document.documentElement.classList.add("reduce-motion");
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+/* two small random helpers: a shuffle in place, and one item of a list */
+function shuffle(a) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+const oneOf = a => a[Math.floor(Math.random() * a.length)];
+const toTop = () => window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
+const closeMenu = () => { if ($("menu").classList.contains("open")) toggleSection($("menuBtn"), $("menu")); };
 const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };   /* replay a CSS animation */
 /* Hide with a short exit (.leave), then set hidden. Showing needs nothing: an element's entry animation runs when it appears. */
 function hideSoft(el, done) {
@@ -1453,8 +1458,7 @@ async function puzzleAt(b, i) { if (!(i >= 0 && i < bandSize(b))) return null; c
    every chunk spans the band's whole rating range, so this downloads one chunk, more only when they run dry. skip(i)
    passes over chunks with nothing left (all seen) without downloading them. Returns [[b, i, pz], ...]. */
 async function findInBand(b, ok, skip = () => false, maxLoads = Infinity) {
-  const size = bandSize(b), n = Math.ceil(size / CHUNK), order = [...Array(n).keys()];
-  for (let k = n - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+  const size = bandSize(b), order = shuffle([...Array(Math.ceil(size / CHUNK)).keys()]);
   for (const k of order) {
     let open = false; for (let i = k * CHUNK; i < Math.min(size, (k + 1) * CHUNK) && !open; i++) open = !skip(i);
     if (!open) continue;
@@ -1464,6 +1468,18 @@ async function findInBand(b, ok, skip = () => false, maxLoads = Infinity) {
     if (out.length) return out;
   }
   return [];
+}
+/* one puzzle for the board, from findInBand's [b, i, pz] */
+const asPick = ([b, i, pz], extra) => ({ band: b, i, pz, size: bandSize(b), review: false, ...extra });
+/* a random puzzle rated between lo and hi that passes ok, from every band they cross (skip: see findInBand; it gets the
+   band's seen bits too); null when there is none */
+async function findRated(lo, hi, ok = () => true, skip) {
+  const cands = [];
+  for (let b = bandOf(lo); b <= bandOf(hi); b += 100) {
+    const bits = seenBits(b, bandSize(b));
+    cands.push(...await findInBand(b, pz => pz.r >= lo && pz.r <= hi && ok(pz), skip && (i => skip(bits, i))));
+  }
+  return cands.length ? oneOf(cands) : null;
 }
 const bandOf = r => clamp(Math.floor(r / 100) * 100, 400, 2400);
 function gauss() { let s = 0; for (let i = 0; i < 6; i++) s += Math.random(); return (s - 3) / 0.7071; }
@@ -1514,16 +1530,11 @@ async function pickPuzzle(resume) {
   const target = clamp(Math.round(p.place ? p.place.r + gauss() * 25 : p.rating + MODES[p.mode] + gauss() * 40), MIN_R, MAX_R);
   const coached = await pickCoached(p, target); if (coached) return coached;
   for (const w of [50, 120, 250, 500, 2200]) {          /* widen the search until something unseen turns up */
-    const cands = [];
-    for (let b = bandOf(target - w); b <= bandOf(target + w); b += 100) {
-      const bits = seenBits(b, bandSize(b));
-      cands.push(...await findInBand(b, pz => Math.abs(pz.r - target) <= w, i => isSeen(bits, i)));
-    }
-    if (cands.length) { const [b, i, pz] = cands[Math.floor(Math.random() * cands.length)]; return { band: b, i, pz, size: bandSize(b), review: false }; }
+    const found = await findRated(target - w, target + w, undefined, isSeen); if (found) return asPick(found);
   }
   p.seen = {}; seenCache = {};          /* every puzzle seen: start the list over */
   const b = bandOf(target), i = Math.floor(Math.random() * bandSize(b));
-  return { band: b, i, pz: await puzzleAt(b, i), size: bandSize(b), review: false };
+  return asPick([b, i, await puzzleAt(b, i)]);
 }
 
 /* Coached play: about 3 in 10 new puzzles come from the weak areas, taking turns, aimed 50 below the usual target.
@@ -1534,9 +1545,7 @@ async function pickCoached(p, target) {
   const weak = coachWeak(p); if (!weak.length) return null;
   const area = weak[p.n % weak.length], aim = clamp(target - 50, MIN_R, MAX_R), b = bandOf(aim), bits = seenBits(b, bandSize(b));
   const cands = await findInBand(b, pz => Math.abs(pz.r - aim) <= 120 && puzzleAreas(pz).includes(area), i => isSeen(bits, i), 2);
-  if (!cands.length) return null;
-  const [bb, i, pz] = cands[Math.floor(Math.random() * cands.length)];
-  return { band: bb, i, pz, size: bandSize(bb), review: false, coached: area };
+  return cands.length ? asPick(oneOf(cands), { coached: area }) : null;
 }
 
 /* ---------- sound ---------- */
@@ -1606,10 +1615,12 @@ const CONFIG = Object.assign({ goatcounter: "", site: "", appStoreId: "", appLiv
 /* The website's address: on the web, wherever this page is; in the app, the configured site */
 const SITE = /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)
   ? new URL(ROOT || "./", location.href.replace(/[?#].*$/, "").replace(/index\.html$/, "")).href : CONFIG.site;          /* the site's top, also from a language page */
+/* the app's store pages (empty until the build has their IDs) */
+const STORE_URL = CONFIG.appStoreId ? "https://apps.apple.com/app/id" + encodeURIComponent(CONFIG.appStoreId) : "";
+const PLAY_URL = CONFIG.playId ? "https://play.google.com/store/apps/details?id=" + encodeURIComponent(CONFIG.playId) : "";
 /* What Share links to: the app's store page from the app (the site until its ID is set), the site from the web.
    The daily puzzle's share always links the site's daily (dailyShareText). */
-const SHARE_URL = APP && APP.os === "ios" && CONFIG.appStoreId ? "https://apps.apple.com/app/id" + encodeURIComponent(CONFIG.appStoreId)
-  : APP && APP.os === "android" && CONFIG.playId ? "https://play.google.com/store/apps/details?id=" + encodeURIComponent(CONFIG.playId) : SITE;
+const SHARE_URL = (APP && (APP.os === "ios" ? STORE_URL : PLAY_URL)) || SITE;
 /* the stats script, only when this copy has a GoatCounter address; loadStatsScript (with the queue, below) tries again
    later if it doesn't load, e.g. opened offline */
 if (CONFIG.goatcounter) setTimeout(() => loadStatsScript(), 0);
@@ -1725,7 +1736,7 @@ function dailyBoards() {
   if (boardsCache && boardsCache.n === n) return boardsCache.p;
   const p = Promise.all([...Array(7).keys()].map(async k => {
     const d = await dailyPuzzle(n + k), pz = d.pz, g = new Chess(pz.fen + " 0 1"), u = pz.moves[0];
-    g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+    playOn(g, u);
     /* focus: where the small widget's close-up looks: for a checkmate, the king that's mated (and its escape squares);
        otherwise the square the opponent just moved to */
     const mate = pz.th.some(t => /mate/i.test(t)), at = g.board().flat().findIndex(q => q && q.type === "k" && q.color !== g.turn());
@@ -1764,9 +1775,10 @@ function shareText(last) {
   if (SHARE_URL) lines.push(SHARE_URL);
   return lines.join("\n");
 }
-function shareProgress(btn, last) {
-  const text = shareText(last);
-  track(last && last.daily ? "share/daily" : "share");
+function shareProgress(btn, last) { shareOut(btn, shareText(last), last && last.daily ? "share/daily" : "share"); }
+/* text to the share sheet, or copied where there is none; stat: the event to count */
+function shareOut(btn, text, stat) {
+  track(stat);
   if (APP) { APP.post({ op: "share", text }); return; }
   if (navigator.share) { navigator.share({ text }).catch(() => {}); return; }
   /* "Copied" on the button's text; a button that's an icon (or has one) keeps it, and the copy is announced */
@@ -1840,7 +1852,7 @@ function paint() {
   if (sel) for (const m of game.moves({ square: sel, verbose: true })) targets[m.to] = (game.get(m.to) || m.flags.indexOf("e") >= 0) ? "tc" : "t";
   let chk = null;
   if (game.in_check()) {
-    let ksq = null; eachPiece((sq, p) => { if (p.type === "k" && p.color === game.turn()) ksq = sq; });
+    const ksq = kingSquare();
     if (game.in_checkmate()) {          /* the checkmated king tips over, toward the middle of the board */
       const o = els.get(ksq); if (o && !o.el.classList.contains("fallen")) { o.el.classList.toggle("left", xy(ksq)[0] > 3); o.el.classList.add("fallen"); }
     } else if (game.turn() === orient) chk = ksq;          /* warn only when the player's own king is in check */
@@ -1917,16 +1929,20 @@ function confetti(sq) {
     const a = Math.random() * Math.PI * 2, v = 2.5 + Math.random() * 6.5;
     parts.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3.5, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.5, w: 5 + Math.random() * 5, h: 3 + Math.random() * 4, c: colors[i % colors.length] });
   }
-  const t0 = performance.now(), dur = 1300;
+  throwConfetti(ctx, parts, { w: rect.width, h: rect.height, dur: 1300, fall: 0.22, fade: 0.6 });
+}
+/* the pieces of paper in the air: fall is their gravity, fade the share of the time (dur, ms) after which they fade */
+function throwConfetti(ctx, parts, { w, h, dur, fall, fade }) {
+  const t0 = performance.now();
   (function frame(t) {
-    const k = (t - t0) / dur;
-    ctx.clearRect(0, 0, rect.width, rect.height);
-    if (k >= 1) return;
+    const k = (t - t0) / dur; ctx.clearRect(0, 0, w, h);
+    if (k >= 1 || !ctx.canvas.isConnected) return;
+    ctx.save(); ctx.globalAlpha = k < fade ? 1 : 1 - (k - fade) / (1 - fade);
     for (const p of parts) {
-      p.vy += 0.22; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      ctx.save(); ctx.globalAlpha = k < 0.6 ? 1 : 1 - (k - 0.6) / 0.4; ctx.translate(p.x, p.y); ctx.rotate(p.r);
-      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      p.vy += fall; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
     }
+    ctx.restore();
     requestAnimationFrame(frame);
   })(t0);
 }
@@ -1975,6 +1991,8 @@ function setButtons(on) {
   $("hintBtn").disabled = !on || turnHint >= 2; $("answerBtn").disabled = !on;
   $("hintLabel").textContent = (turnHint === 0 ? T("Hint") : T("Hint 2"));
 }
+/* the puzzle is over: Next puzzle (or Back to puzzles) and its neighbours in place of Hint and Answer */
+function showDoneBar() { $("playBtns").hidden = true; $("doneBtns").hidden = false; fitBar(); restart($("doneBtns"), "enter"); }
 /* Remember a miss or a hint on the puzzle in progress, so a reload cannot wipe it out. */
 function markNow() { if (RUN || DAILY) return; const n = me().now; if (n) { n.f = failed; n.h = hintLevel; save(); } }
 let promoCancel = null;
@@ -2022,7 +2040,7 @@ async function nextPuzzle() {
   if (DAILY && DAILY.mode === "review") { showDailyFinal(); return; }
   /* the daily, picked up where it was left: its moves so far, straight onto the board, under the Continue cover */
   if (DAILY && DAILY.mode === "play" && DAILY.k >= 1 && DAILY.k < cur.pz.moves.length) {
-    for (let j = 0; j < DAILY.k; j++) { const u = cur.pz.moves[j]; game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); }
+    for (let j = 0; j < DAILY.k; j++) playOn(game, cur.pz.moves[j]);
     idx = DAILY.k; const u = cur.pz.moves[idx - 1]; lastMove = [u.slice(0, 2), u.slice(2, 4)];
     dealPieces(); paint(); locked = false; showTurn(); renderSetup(); pauseDaily(true); return;
   }
@@ -2032,16 +2050,19 @@ async function nextPuzzle() {
   }, REDUCED ? 300 : 760);
 }
 
+/* a move written as in the puzzle files (e2e4, e7e8q) */
+const playOn = (g, u) => g.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
+/* the square of the king whose turn it is */
+function kingSquare() { let at = null; eachPiece((sq, p) => { if (p.type === "k" && p.color === game.turn()) at = sq; }); return at; }
 /* Play a move from the puzzle's own move list (the other side's moves, and the answer when shown). */
 /* a king just put in check (not mated: that one tips over) gives a little wiggle */
 function wiggleCheckedKing() {
   if (!game.in_check() || game.in_checkmate()) return;
-  let ksq = null; eachPiece((sq, p) => { if (p.type === "k" && p.color === game.turn()) ksq = sq; });
-  const o = ksq && els.get(ksq); if (o) setTimeout(() => restart(o.el, "check"), 240);
+  const ksq = kingSquare(), o = ksq && els.get(ksq); if (o) setTimeout(() => restart(o.el, "check"), 240);
 }
 function playUci(uci) {
   const from = uci.slice(0, 2), to = uci.slice(2, 4);
-  const mv = game.move({ from, to, promotion: uci[4] });
+  const mv = playOn(game, uci);
   if (!mv) return;
   announce(mv.color === orient ? describeMove(mv) : T("{move}. Your move.", { move: describeMove(mv) }));
   lastMove = [from, to]; sel = null; hintSq = []; wrongSq = null;
@@ -2211,7 +2232,7 @@ function finish(solvedIt) {
   if (p.place || placed) d.textContent = "";          /* placement: no points to show */
   else { void d.offsetWidth; d.classList.add("show"); }
   lastResult = { rankUp, delta: cur.review ? 0 : delta, score, review: !!cur.review };
-  $("playBtns").hidden = true; $("doneBtns").hidden = false; fitBar(); restart($("doneBtns"), "enter");
+  showDoneBar();
   showAreas();
   if (RUN && RUN.practice) stepPractice(score);
   if (score === 1 && !rankUp && !placed) maybeAskForRating(p, "solved");
@@ -2345,18 +2366,20 @@ function burst(canvas, x, y) {
   const colors = ["#f2c230", "#e2704f", "#56c2ad", "#fdfbf2", "#1c7868"], parts = [];
   for (let i = 0; i < 120; i++) { const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 11;
     parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.6, w: 7 + Math.random() * 7, h: 4 + Math.random() * 5, c: colors[i % colors.length] }); }
-  const t0 = performance.now(), dur = 1800;
-  (function frame(t) {
-    const k = (t - t0) / dur; ctx.clearRect(0, 0, W, H); if (k >= 1 || !canvas.isConnected) return;
-    for (const p of parts) { p.vy += 0.3; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-      ctx.save(); ctx.globalAlpha = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3; ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore(); }
-    requestAnimationFrame(frame);
-  })(t0);
+  throwConfetti(ctx, parts, { w: W, h: H, dur: 1800, fall: 0.3, fade: 0.7 });
+}
+/* what closes a card or dialog (once; Escape does too): it fades out, then `then` runs, or focus goes back where it was */
+function closer(el, then) {
+  const back = document.activeElement; let closed = false;
+  const close = () => { if (closed) return; closed = true; el.classList.add("out"); document.removeEventListener("keydown", onKey);
+    setTimeout(() => { el.remove(); if (then) then(); else if (back && back.focus) back.focus({ preventScroll: true }); }, 260); };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  return close;
 }
 /* A card over the game: the poster, a small heading, a title, a few lines, Share and a close button. A celebration
    (loud) swipes in with confetti, sound and haptics; an info card (the daily puzzle done) just appears. */
 function openCard({ art, kind, title, text, closeLabel, onShare, loud, then, preview, small }) {
-  const back = document.activeElement;
   const el = document.createElement("div"); el.className = "cele scrim" + (loud ? "" : " quiet"); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "celeTitle");
   el.innerHTML = `${loud ? '<div class="cele-swipe" aria-hidden="true"><i></i><i></i><i></i></div><div class="cele-lines" aria-hidden="true"></div>' : ""}
     <div class="cele-card poster">${posterSvg(art)}<p class="cele-kind"></p><h2 class="cele-title" id="celeTitle"></h2><p class="cele-text"></p>
@@ -2381,13 +2404,9 @@ function openCard({ art, kind, title, text, closeLabel, onShare, loud, then, pre
   if (preview) { const pv = document.createElement("p"); pv.className = "cele-share"; pv.setAttribute("aria-hidden", "true"); pv.dir = "ltr"; pv.textContent = preview; tx.after(pv); }
   const go = el.querySelector(".go"), sh = el.querySelector(".sh");
   go.textContent = closeLabel; sh.textContent = T("Share");
-  let closed = false;
-  const close = () => { if (closed) return; closed = true; el.classList.add("out"); document.removeEventListener("keydown", onKey);
-    setTimeout(() => { el.remove(); if (then) then(); else if (back && back.focus) back.focus({ preventScroll: true }); }, 260); };
-  const onKey = e => { if (e.key === "Escape") close(); };
+  const close = closer(el, then);
   go.addEventListener("click", close);
   if (onShare) sh.addEventListener("click", () => onShare(sh)); else sh.remove();          /* an info card with nothing to share */
-  document.addEventListener("keydown", onKey);
   document.body.append(el);
   if (loud) {
     haptic("celebrate"); setTimeout(() => sfx.rank(), REDUCED ? 0 : 620);
@@ -2420,7 +2439,7 @@ function showPlaced(p, clean) {          /* clean: the last placement puzzle was
     text: T("Your puzzle rating is {n}. From here it moves a little with each puzzle.", { n: p.rating }), closeLabel: T("Continue"), loud: true,
     then: () => { checkAwards(p); if (clean) setTimeout(() => whenNoCard(() => maybeAskForRating(p, "placed")), REDUCED ? 400 : 1300); },          /* after any rank award checkAwards shows (it waits 900 ms) */
     onShare: sh => { const t = RANK_GLYPH[ri] + " King Walk \u00b7 " + T("You placed at {rank}", { rank }) + " \u00b7 " + p.rating + (SHARE_URL ? "\n" + SHARE_URL : "");
-      track("share/placed"); if (APP) APP.post({ op: "share", text: t }); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else try { navigator.clipboard.writeText(t); sh.textContent = T("Copied"); } catch (e) {} } });
+      shareOut(sh, t, "share/placed"); } });
 }
 function celebrate(ids) {
   const id = ids.shift(); if (!id || !AWARDS[id]) return;
@@ -2430,7 +2449,7 @@ function celebrate(ids) {
     onShare: sh => {          /* a daily achievement (it shows right after the daily) shares the day's result with it */
       const daily = /^daily_/.test(id) && dailyDone(me(), dayNumber()) ? dailyShareText(dayNumber(), title) : "";
       const t = daily || "\u2654 King Walk \u00b7 " + title + "\n" + body + (SHARE_URL ? "\n" + SHARE_URL : "");
-      track("share/award"); if (APP) APP.post({ op: "share", text: t }); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else try { navigator.clipboard.writeText(t); sh.textContent = T("Copied"); } catch (e) {} } });
+      shareOut(sh, t, "share/award"); } });
   if (/^daily_/.test(id)) promoLine("streak", T("Keep your streak going: the app can remind you every day."));
 }
 /* Today's puzzle is done: a card that says so, with the result, when the next one comes, and Share there (not a
@@ -2453,12 +2472,14 @@ function showDailyDone(after, n = dayNumber()) {          /* n: the day finished
   promoLine("daily", T("Never miss a day: the app reminds you and puts today's puzzle on your Home Screen."));
   remindOffer(st);
 }
+/* the buttons of the card that's open, if one is: lines are added above them */
+const openCele = () => document.querySelector(".cele:not(.out) .cele-card .cele-btns");
 /* The app, a daily streak of 3 or more and no reminder: offer one on the done card, once on this device (the reminder
    lives on the device too). A tap turns it on at 6 pm, which asks for notifications. */
 function remindOffer(st) {
   if (!(APP && APP.reminders) || S.remind >= 0 || st < 3) return;
   try { if (localStorage.getItem("kw-remind-offered")) return; localStorage.setItem("kw-remind-offered", "1"); } catch (e) { return; }
-  const card = document.querySelector(".cele:not(.out) .cele-card"), btns = card && card.querySelector(".cele-btns"); if (!btns) return;
+  if (!openCele()) return;
   const at = new Intl.DateTimeFormat(LOCALE, { hour: "numeric", minute: "2-digit" }).format(new Date(2026, 0, 1, 18));
   const line = document.createElement("p"), b = document.createElement("button");
   line.className = "cele-app"; b.type = "button"; b.textContent = T("Remind me at {time}", { time: at });
@@ -2467,7 +2488,7 @@ function remindOffer(st) {
     line.textContent = T("A reminder every day at {time}.", { time: at });
   });
   line.append(T("Don't break the streak.") + " ", b);
-  card.insertBefore(line, btns);
+  openCele().before(line);
   track("remind/offered");
 }
 
@@ -2508,7 +2529,7 @@ function startDaily() {
   if (!dailyOpen()) return;
   const p = me(), n = dayNumber();
   if (RUN) RUN = null;
-  if ($("menu").classList.contains("open")) toggleSection($("menuBtn"), $("menu"));
+  closeMenu();
   if (dailyDone(p, n)) {          /* done today: the solved puzzle, with its card on top */
     DAILY = { n, mode: "review", marks: [], spent: 0, t0: 0 };
     renderDaily(); nextPuzzle(); return;
@@ -2519,7 +2540,7 @@ function startDaily() {
   track(now ? "daily/resume" : "daily/start");
   if (!now && !p.n) track("daily/start/new-player");          /* the daily before any other puzzle: no first-move tip yet */
   renderDaily();
-  window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
+  toTop();
   nextPuzzle();
 }
 /* The daily's clock stops while the game is hidden (the app in the background, another tab), and what's been played is
@@ -2610,12 +2631,12 @@ function dailyDoneButtons() {
   $("stLevel").hidden = true; $("delta").className = "delta";
   lastResult = { daily: { n: DAILY.n } };
   $("nextLabel").textContent = T("Back to puzzles"); $("againBtn").textContent = T("Try again"); $("againBtn").hidden = false;
-  $("playBtns").hidden = true; $("doneBtns").hidden = false; fitBar(); restart($("doneBtns"), "enter");
+  showDoneBar();
 }
 /* today's daily, already done: the board as it ends, the result above it, and the card */
 function showDailyFinal() {
   const r = dailyDone(me(), DAILY.n);
-  for (idx = 0; idx < cur.pz.moves.length; idx++) { const u = cur.pz.moves[idx]; game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); }
+  for (idx = 0; idx < cur.pz.moves.length; idx++) playOn(game, cur.pz.moves[idx]);
   const last = cur.pz.moves[cur.pz.moves.length - 1]; lastMove = [last.slice(0, 2), last.slice(2, 4)];
   done = true; locked = true; dealPieces(); paint(); setButtons(false);
   if (!r || r.ok) setStatus("good", T("Daily #{n} solved!", { n: DAILY.n }), T("Come back tomorrow for the next one"), "good");
@@ -2803,23 +2824,17 @@ async function pickRunPuzzle() {
   const [lo, hi] = RUN_RANGE[RUN.rank];
   const target = Math.round(lo + (hi - lo) * Math.min(RUN.step, STREAK_LEN - 1) / (STREAK_LEN - 1));
   for (const w of [25, 50, 100, 200]) {
-    const cands = [];
-    for (let b = bandOf(Math.max(lo, target - w)); b <= bandOf(Math.min(hi, target + w)); b += 100)
-      cands.push(...await findInBand(b, pz => Math.abs(pz.r - target) <= w && pz.r >= lo && pz.r <= hi && !RUN.used.has(pz.id)));
-    if (cands.length) {
-      const [b, i, pz] = cands[Math.floor(Math.random() * cands.length)];
-      RUN.used.add(pz.id);
-      return { band: b, i, pz, size: bandSize(b), review: false, run: true };
-    }
+    const found = await findRated(Math.max(lo, target - w), Math.min(hi, target + w), pz => !RUN.used.has(pz.id));
+    if (found) { RUN.used.add(found[2].id); return asPick(found, { run: true }); }
   }
   throw new Error("no puzzle for the streak");
 }
 function startRun(ri) {
   DAILY = null;
   RUN = { rank: ri, step: 0, used: new Set(), over: false };
-  if ($("menu").classList.contains("open")) toggleSection($("menuBtn"), $("menu"));
+  closeMenu();
   track("run/start/" + RANKS[ri][1].toLowerCase());
-  window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
+  toTop();
   nextPuzzle();
 }
 function leaveRun() { RUN = null; showEndSet(); resumeMain = true; nextPuzzle(); }
@@ -2851,25 +2866,20 @@ function askPractice() {
 function startPractice(extra) {
   const p = me(), weak = coachWeak(p).slice();
   if (extra && AREAS.includes(extra) && !weak.includes(extra)) weak.unshift(extra);
-  const slots = Array.from({ length: PRACTICE_LEN }, (_, k) => k < PRACTICE_WEAK && weak.length ? "w" : "o");
-  for (let k = slots.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [slots[k], slots[j]] = [slots[j], slots[k]]; }
+  const slots = shuffle(Array.from({ length: PRACTICE_LEN }, (_, k) => k < PRACTICE_WEAK && weak.length ? "w" : "o"));
   const from = {}; for (const a of weak) from[a] = coachStrength(p, a);
   DAILY = null;
   RUN = { practice: { slots, weak, turn: 0, from, byArea: {} }, step: 0, good: 0, used: new Set(), over: false };
-  if ($("menu").classList.contains("open")) toggleSection($("menuBtn"), $("menu"));
+  closeMenu();
   track("coach/practice");
-  window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" });
+  toTop();
   nextPuzzle();
 }
 /* a puzzle near target passing ok, unseen first, then seen; within maxW of the target (null: nothing that close) */
 async function pickNear(target, ok, maxW) {
   for (const fresh of [true, false]) for (const w of [50, 120, 250, 500, 2200].filter(w => w <= maxW)) {
-    const cands = [];
-    for (let b = bandOf(target - w); b <= bandOf(target + w); b += 100) {
-      const bits = seenBits(b, bandSize(b));
-      cands.push(...await findInBand(b, pz => Math.abs(pz.r - target) <= w && ok(pz), i => fresh && isSeen(bits, i)));
-    }
-    if (cands.length) { const [b, i, pz] = cands[Math.floor(Math.random() * cands.length)]; RUN.used.add(pz.id); return { band: b, i, pz, size: bandSize(b), review: false }; }
+    const found = await findRated(target - w, target + w, ok, fresh ? isSeen : undefined);
+    if (found) { RUN.used.add(found[2].id); return asPick(found); }
   }
   return null;
 }
@@ -2941,7 +2951,7 @@ function finishRun(clean) {
   lastResult = { run: { rank: r.rank, step: r.step, over: r.over, cleared } };
   $("nextLabel").textContent = (r.over ? T("Back to puzzles") : T("Next puzzle"));
   $("againBtn").hidden = !r.over;
-  $("playBtns").hidden = true; $("doneBtns").hidden = false; fitBar(); restart($("doneBtns"), "enter");
+  showDoneBar();
   showAreas(); renderPanel();
   $("nextBtn").focus({ preventScroll: true });
 }
@@ -3258,11 +3268,10 @@ $("remindRow").hidden = !(APP && APP.reminders);
    At most one a week, each at most once a month; × hides them for a month; app owners (who followed a link, or arrived
    from a link in the app, ?from=app) get at most one a month. The settings and Advanced say what the app adds (always, not counted).
    A website can't tell whether the app is installed, so this is the best it can know. */
-const STORE_URL = CONFIG.appStoreId ? "https://apps.apple.com/app/id" + encodeURIComponent(CONFIG.appStoreId) : "";
 /* the store this browser's device gets its apps from: Google Play on Android (once the app is there: CONFIG.playLive,
    checked by the website build), the App Store everywhere else */
 const STORE = /^android/.test(PLATFORM)
-  ? { android: true, url: CONFIG.playId ? "https://play.google.com/store/apps/details?id=" + encodeURIComponent(CONFIG.playId) : "", live: !!CONFIG.playLive,
+  ? { android: true, url: PLAY_URL, live: !!CONFIG.playLive,
       name: "Google Play", title: T("King Walk for Android"), pitch: T("Widgets, a daily reminder, Google Play Games"), label: "King Walk for Android" }
   : { android: false, url: STORE_URL, live: !!CONFIG.appLive,
       name: "App Store", title: T("King Walk for iPhone and iPad"), pitch: T("Widgets, a daily reminder, Game Center, iCloud sync"), label: "King Walk for iPhone and iPad" };
@@ -3305,9 +3314,9 @@ if (/[?&]from=app\b/.test(location.search)) { Promo.write(Object.assign(Promo.re
 /* a line under a card's text, with a link to the App Store */
 function promoLine(kind, text) {
   if (!Promo.can(kind)) return;
-  const card = document.querySelector(".cele:not(.out) .cele-card"), btns = card && card.querySelector(".cele-btns"); if (!btns) return;
+  if (!openCele()) return;
   const pEl = document.createElement("p"), a = document.createElement("a"); pEl.className = "cele-app";
-  a.textContent = STORE.name + " \u203a"; pEl.append(text + " ", Promo.link(kind, a)); card.insertBefore(pEl, btns);
+  a.textContent = STORE.name + " \u203a"; pEl.append(text + " ", Promo.link(kind, a)); openCele().before(pEl);
   Promo.shown(kind);
 }
 /* the bar, for browsers on iPhone and iPad that don't show Safari's App Store banner, and on Android; between puzzles, never during one */
@@ -3459,21 +3468,18 @@ $("pasteCode").addEventListener("click", () => {
 /* A small dialog in the cards' style: a title, a line of text, an optional text field, and buttons. A button's
    onClick returning false keeps it open. Escape or Cancel closes it; focus goes back where it was. */
 function openDialog({ title, text, field, buttons }) {
-  const back = document.activeElement, el = document.createElement("div");
+  const el = document.createElement("div");
   el.className = "cele scrim quiet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "dlgTitle");
   el.innerHTML = `<div class="cele-card poster dlg"><h2 class="cele-title" id="dlgTitle"></h2><p class="cele-text"></p>${field ? '<textarea spellcheck="false" autocomplete="off"></textarea>' : ""}<p class="dlg-err" aria-live="polite"></p><div class="cele-btns"></div></div>`;
   el.querySelector(".cele-title").textContent = title; el.querySelector(".cele-text").textContent = text;
   const ta = el.querySelector("textarea");
   if (ta) { ta.setAttribute("aria-label", title); if (field.placeholder) ta.placeholder = field.placeholder; if (field.value) ta.value = field.value; ta.readOnly = !!field.readOnly; }
-  let closed = false;
-  const close = () => { if (closed) return; closed = true; el.classList.add("out"); document.removeEventListener("keydown", onKey);
-    setTimeout(() => { el.remove(); if (back && back.focus) back.focus({ preventScroll: true }); }, 260); };
-  const onKey = e => { if (e.key === "Escape") close(); };
+  const close = closer(el);
   const btns = buttons.map(b => { const x = document.createElement("button"); x.type = "button"; x.className = b.primary ? "go" : "sh"; x.textContent = b.label;
     x.addEventListener("click", () => { if (b.onClick && b.onClick() === false) return; close(); }); return x; });
   el.querySelector(".cele-btns").append(...btns);
   el.addEventListener("click", e => { if (e.target === el) close(); });
-  document.addEventListener("keydown", onKey); document.body.append(el);
+  document.body.append(el);
   setTimeout(() => (ta || btns[btns.length - 1]).focus({ preventScroll: true }), 50);
   return { el, field: ta, buttons: btns, close, error: m => { el.querySelector(".dlg-err").textContent = m; } };
 }

@@ -46,27 +46,23 @@ const PLATFORM_ONLY = { lang: "android" };          // the phone's per-app langu
   const game = ["/"].concat(langs.concat(variants).map(t => `/${t}/`)), missed = game.filter(p => !claims(p));
   const other = ["/press/", "/privacy.html", "/terms.html", "/support.html", "/404.html", "/index.html"].concat(fs.readdirSync(ROOT).filter(d => !d.startsWith(".") && fs.statSync(path.join(ROOT, d)).isDirectory()).map(d => `/${d}/`)), taken = other.filter(claims);
   check(!missed.length && !taken.length, "the Android app opens the game's and language pages' links, and no other page's", { missed, taken }); }
+// the store scripts against pretend stores: each script prints "ok", or what went wrong
+const fake = (script, what) => { let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, script)], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
+  check(out === "ok", what, out.slice(-300)); };
 // Play Games setup (android/store/playgames.py apply) against a fake Google that refuses some languages
-{ let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/playgames-fake.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
-  check(out === "ok", "Play Games setup makes every achievement and leaderboard, dropping languages Google refuses", out.slice(-300)); }
+fake("testing/playgames-fake.py", "Play Games setup makes every achievement and leaderboard, dropping languages Google refuses");
 // the App Store numbers (ios/store/appstats.py) against a fake App Store Connect
-{ let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/appstats-fake.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
-  check(out === "ok", "App Store numbers: analytics asked for once, then added up by day; sales count the app, not updates", out.slice(-300)); }
+fake("testing/appstats-fake.py", "App Store numbers: analytics asked for once, then added up by day; sales count the app, not updates");
 // a submission App Review turned down is left for a person to resubmit in App Store Connect (the API can't)
-{ let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/release-resubmit.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
-  check(out === "ok", "after a rejection, the release run leaves the version ready and says to resubmit it in App Store Connect", out.slice(-300)); }
+fake("testing/release-resubmit.py", "after a rejection, the release run leaves the version ready and says to resubmit it in App Store Connect");
 // Google Play's listing upload sends only the pictures Play doesn't have already (a full upload ran out of time)
-{ let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/play-images.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
-  check(out === "ok", "the Google Play listing upload skips pictures Play already has, and replaces a changed kind in order", out.slice(-300)); }
+fake("testing/play-images.py", "the Google Play listing upload skips pictures Play already has, and replaces a changed kind in order");
 // while the App Store listing is locked, the promotional text still goes up, on the version on sale
-{ let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/promo-live.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
-  check(out === "ok", "a locked App Store listing still gets the new promotional text, on the version on sale, and nothing else", out.slice(-300)); }
+fake("testing/promo-live.py", "a locked App Store listing still gets the new promotional text, on the version on sale, and nothing else");
 // a read Apple refuses once with 401 is tried again; a change is sent once
-{ let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/asc-retry.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
-  check(out === "ok", "App Store Connect reads are tried again after a stray 401; changes are sent once", out.slice(-300)); }
+fake("testing/asc-retry.py", "App Store Connect reads are tried again after a stray 401; changes are sent once");
 // the stats report adds GoatCounter sites up, reading an old site only from the first day not imported into the new one
-{ let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, "testing/stats-sites.py")], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }
-  check(out === "ok", "the stats report reads an old GoatCounter site only from its @date (imported days count once)", out.slice(-300)); }
+fake("testing/stats-sites.py", "the stats report reads an old GoatCounter site only from its @date (imported days count once)");
 // the in-game help (How it works, and the ranks under Progress' ?) says what the game does: each number it gives is the
 // one in the code, so a change to a rule fails here until the help says it too (CLAUDE.md, "The help")
 { const help = (html.match(/<ul class="body help">([\s\S]*?)<\/ul>/) || [, ""])[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");

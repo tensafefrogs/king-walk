@@ -206,12 +206,24 @@ async function run(b, url, app) {
     if (!ok) { bad++; console.log("FAIL", name, JSON.stringify(f)); } else console.log(name + ": " + (want ? "a book, the board " + Math.round(f.r - f.l) + " wide on one side of the fold" : "the usual layout"));
     await ctx.close();
   }
+  // a player in English downloads only Latin fonts: the language picker's 45 names once fetched one for every script (390 KB)
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(), fonts = [];
+    p.on("request", r => { if (/\/fonts\//.test(r.url())) fonts.push(r.url().split("/").pop()); });
+    await p.route(/zgo\.at|goatcounter/, r => r.abort());
+    await p.goto(srv.url); await p.waitForFunction(() => typeof cur !== "undefined" && cur && !locked, null, { timeout: 15000 });
+    await p.click("#menuBtn"); await p.waitForTimeout(700);
+    const extra = fonts.filter(f => !/-latin-/.test(f)), names = await p.evaluate(() => $("langSel").options.length);
+    if (extra.length || !fonts.length || names < 45) { bad++; console.log("FAIL fonts downloaded in English:", extra, names); } else console.log("fonts in English: " + new Set(fonts).size + ", all Latin, the menu open too");
+    await ctx.close();
+  }
   // the board's size doesn't follow Safari's bars as they slide away while the page scrolls (dvh): it made the board
   // grow and the page jump. Chromium can't show the bars, so this reads the rule itself.
   {
     const css = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8").split("\n").filter(l => /--bw:/.test(l) && !/html\.fold-|--fold-a/.test(l));          // the fold layouts fill the screen as it is
     const dvh = css.filter(l => /dvh/.test(l));
-    if (dvh.length || !css.some(l => /svh/.test(l))) { bad++; console.log("FAIL the board's size follows dvh:", dvh.map(l => l.trim().slice(0, 90))); }
+    const page = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+    if (dvh.length || css.some(l => /100s?vh/.test(l)) || !css.some(l => /var\(--vh\)/.test(l)) || !/@supports \(height: 100svh\) \{ :root \{ --vh: 100svh; \} \}/.test(page) || /--vh:[^;]*dvh/.test(page)) { bad++; console.log("FAIL the board's size follows dvh:", dvh.map(l => l.trim().slice(0, 90))); }
     else console.log("board size: from svh, steady while Safari's bars slide away");
   }
   await b.close(); srv.close();

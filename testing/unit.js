@@ -43,11 +43,23 @@ function translations() {
 const NOW = new Date(process.env.UNIT_NOW || "2026-11-15T00:30:00Z"), ZONE = process.env.UNIT_TZ || "UTC";
 if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); process.exit(1); }
 
+// in every page, for the checks that play: a pause, waiting for the player's turn (or the puzzle's end), and skipping
+// ahead to a puzzle with at least two moves for the player
+function helpers() {
+  window.nap = ms => new Promise(r => setTimeout(r, ms));
+  window.turnReady = async () => { for (let t = 0; t < 80 && locked && !done; t++) await nap(100); };
+  window.longPuzzle = async () => {
+    for (let k = 0; k < 30 && cur.pz.moves.length - idx < 3; k++) { $("answerBtn").click(); for (let t = 0; t < 120 && !done; t++) await nap(100); await nap(400);
+      document.querySelectorAll(".cele .go").forEach(b => b.click()); $("nextBtn").click(); for (let t = 0; t < 80 && (locked || done); t++) await nap(100); }
+  };
+}
+
 (async () => {
   const langs = translations();
   const srv = await server.start(), b0 = await chromium.launch();
   const b = { newContext: async (opts = {}) => {          /* every context on the tests' clock */
     const ctx = await b0.newContext({ timezoneId: ZONE, ...opts });
+    await ctx.addInitScript(helpers);
     const np = ctx.newPage.bind(ctx); ctx.newPage = async () => { const p = await np(); await p.clock.install({ time: NOW }); return p; };
     return ctx;
   }, close: () => b0.close() };
@@ -128,7 +140,6 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
 
   // a save code round trip gives the same progress, and loading one ends a rank streak
   const code = await p.evaluate(async () => {
-    const nap = ms => new Promise(r => setTimeout(r, ms));
     me().rating = 1234; me().runs.n = 7; save();
     const c = saveCode(); startRun(2); await nap(50);
     const inRun = !!RUN; me().rating = 600;
@@ -256,7 +267,7 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
   // card splitting the score by area
   { const w = await page();
     const ps = await w.p.evaluate(async () => {
-      const nap = ms => new Promise(r => setTimeout(r, ms)), q = me(); delete q.place; q.n = 5; renderPanel();
+      const q = me(); delete q.place; q.n = 5; renderPanel();
       const learning = $("coachBody").innerText;
       q.n = 40; q.coach = { pin: [10, -3], fork: [9, 2], mate: [12, 0.1], skewer: [9, -1], sac: [3, -2] }; renderPanel();
       const card = { work: [...document.querySelectorAll("#coachBody .co-row b")].map(b => b.textContent), marks: [...document.querySelectorAll("#coachBody .co-mark")].map(m => m.className.split(" ")[1]),
@@ -307,7 +318,7 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
   // to the normal game's waiting puzzle. Not there in normal play or a rank streak
   { const w = await page();
     const es = await w.p.evaluate(async () => {
-      const nap = ms => new Promise(r => setTimeout(r, ms)), q = me(); delete q.place; q.n = 40; q.coach = { pin: [10, -3], fork: [9, 2], mate: [12, 0.1] };
+      const q = me(); delete q.place; q.n = 40; q.coach = { pin: [10, -3], fork: [9, 2], mate: [12, 0.1] };
       const waiting = JSON.stringify(q.now), out = { normal: !$("endSetBtn").hidden };
       startPractice(); for (let t = 0; t < 80 && (locked || !RUN); t++) await nap(100);
       out.shown = !$("endSetBtn").hidden && $("stLevel").hidden; out.pill = $("endSetBtn").textContent; out.label = $("endSetBtn").getAttribute("aria-label");
@@ -374,7 +385,7 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
   // red going down, ending on the new value; the badge goes +0, +1, ... (or −0, −1, ...)
   { const w = await page();
     const ct = await w.p.evaluate(async () => {
-      const nap = ms => new Promise(r => setTimeout(r, ms)), watch = async (el, ms) => { const seen = [], cls = new Set(), t0 = performance.now(); let end = 0;
+      const watch = async (el, ms) => { const seen = [], cls = new Set(), t0 = performance.now(); let end = 0;
         while (performance.now() - t0 < ms) { const v = el.textContent; if (seen[seen.length - 1] !== v) { seen.push(v); end = performance.now() - t0; } el.classList.forEach(c => cls.add(c)); await nap(10); }
         return { seen, end, cls: [...cls], after: el.className }; };
       const el = $("rating"); countTo(el, 1000, 1012); const up = await watch(el, 2500);
@@ -434,7 +445,7 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
       out.migrated = JSON.stringify(st.players[0].review[0]) === JSON.stringify({ b: 900, i: 7, s: 0, d: 0, a: 62, ft: 0 });
       /* in play: a missed puzzle is listed for tomorrow; when it's due it comes up, a clean quick solve moves it up, the rating stays */
       p.review = []; p.sinceReview = 9;
-      const nap = ms => new Promise(r => setTimeout(r, ms)), settle = async () => { for (let t = 0; t < 100 && (locked || !cur); t++) await nap(100); };
+      const settle = async () => { for (let t = 0; t < 100 && (locked || !cur); t++) await nap(100); };
       await settle(); const first = { b: cur.band, i: cur.i }; showAnswer(); for (let t = 0; t < 100 && !done; t++) await nap(100);
       out.listed = p.review.length === 1 && p.review[0].b === first.b && p.review[0].i === first.i && p.review[0].d === today + 1;
       p.review[0].d = today; p.review[0].a = p.n; p.sinceReview = 4;
@@ -455,7 +466,6 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
   // a puzzle's clock stops while the game is hidden
   { const w = await page();
     const ck = await w.p.evaluate(async () => {
-      const nap = ms => new Promise(r => setTimeout(r, ms));
       cur.clock = null; startClock(); await nap(1200);
       Object.defineProperty(document, "hidden", { configurable: true, get: () => true }); document.dispatchEvent(new Event("visibilitychange"));
       await nap(2500);
@@ -481,7 +491,7 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
   { const w = await page();
     const ev = await w.p.evaluate(async () => {
       const sent = [], keep = track; track = n => { sent.push(n); };
-      const nap = ms => new Promise(r => setTimeout(r, ms)), ready = async () => { for (let t = 0; t < 100 && !(DAILY && cur && cur.daily && !locked); t++) await nap(100); };
+      const ready = async () => { for (let t = 0; t < 100 && !(DAILY && cur && cur.daily && !locked); t++) await nap(100); };
       const out = {};
       me().n = 0; startDaily(); await ready(); showAnswer(); for (let t = 0; t < 100 && !done; t++) await nap(100);
       out.fresh = sent.filter(n => n.startsWith("daily/")); sent.length = 0;
@@ -497,7 +507,7 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
   // shows it; a normal puzzle's Answer shows it at once. A daily played as the very first puzzle shows the how-to-move tip
   { const w = await page();
     const r = await w.p.evaluate(async () => {
-      const nap = ms => new Promise(r => setTimeout(r, ms)), out = {};
+      const out = {};
       $("answerBtn").click(); await nap(300); out.normalShown = failed && !document.querySelector(".dlg"); for (let t = 0; t < 100 && !done; t++) await nap(100);
       me().n = 0; S.tip = false; startDaily(); for (let t = 0; t < 100 && !(DAILY && cur && cur.daily && !locked); t++) await nap(100);
       out.tip = !$("tip").hidden;
@@ -538,7 +548,7 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
   // and the bounce; after a wrong move, the bounce
   { const w = await page();
     const cel = await w.p.evaluate(async () => {
-      const nap = ms => new Promise(r => setTimeout(r, ms)), out = [];
+      const out = [];
       for (const how of ["clean", "hint", "miss"]) {
         for (let t = 0; t < 80 && (locked || done); t++) await nap(100);
         let conf = 0; const orig = window.confetti; window.confetti = sq => { conf++; };
@@ -586,7 +596,6 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
   // board on a phone) and lights it up. Nothing to share on it; not shown again; kept in the save
   { const w = await page("", null, { viewport: { width: 390, height: 844 } });
     const r = await w.p.evaluate(async () => {
-      const nap = ms => new Promise(r => setTimeout(r, ms));
       const q = me(); delete q.place; q.n = 40; q.coach = { pin: [10, -3], fork: [9, 2], mate: [12, 0.1], skewer: [9, -1] }; save();
       const solve = async () => { while (!done) { for (let t = 0; t < 80 && locked && !done; t++) await nap(100); if (done) break; const m = cur.pz.moves[idx]; commit(m.slice(0, 2), m.slice(2, 4), m[4] || ""); await nap(50); } };
       const coachCard = async ms => { for (let t = 0; t < ms / 100; t++) { const c = document.querySelector(".cele"); const title = c && c.querySelector(".cele-title").textContent;
@@ -609,9 +618,7 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
   // makes it a hint solve
   { const w = await page();
     const h = await w.p.evaluate(async () => {
-      const nap = ms => new Promise(r => setTimeout(r, ms)), wait = async () => { for (let t = 0; t < 80 && locked && !done; t++) await nap(100); };
-      for (let k = 0; k < 30 && cur.pz.moves.length - idx < 3; k++) { $("answerBtn").click(); for (let t = 0; t < 120 && !done; t++) await nap(100); await nap(400);
-        document.querySelectorAll(".cele .go").forEach(b => b.click()); $("nextBtn").click(); for (let t = 0; t < 80 && (locked || done); t++) await nap(100); }
+      const wait = turnReady; await longPuzzle();
       await wait(); const out = { moves: cur.pz.moves.length - idx };
       showHint(); out.first = hintSq.length; out.label = $("hintLabel").textContent;
       showHint(); out.second = hintSq.length; out.used = $("hintBtn").disabled;
@@ -628,9 +635,7 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
   // a hint asked for starts the count again; a rank streak never gives one; counted apart from the hints asked for
   { const w = await page();
     const h = await w.p.evaluate(async () => {
-      const nap = ms => new Promise(r => setTimeout(r, ms)), wait = async () => { for (let t = 0; t < 80 && locked && !done; t++) await nap(100); };
-      for (let k = 0; k < 30 && cur.pz.moves.length - idx < 3; k++) { $("answerBtn").click(); for (let t = 0; t < 120 && !done; t++) await nap(100); await nap(400);
-        document.querySelectorAll(".cele .go").forEach(b => b.click()); $("nextBtn").click(); for (let t = 0; t < 80 && (locked || done); t++) await nap(100); }
+      const wait = turnReady; await longPuzzle();
       await wait(); const sent = [], keep = track; track = n => { sent.push(n); keep(n); };
       const miss = async () => { const want = cur.pz.moves[idx].slice(0, 4);
         const m = game.moves({ verbose: true }).find(m => { if (m.from + m.to === want || m.promotion) return false; game.move(m); const mate = game.in_checkmate(); game.undo(); return !mate; });
@@ -650,7 +655,7 @@ if (isNaN(NOW)) { console.log("UNIT_NOW isn't a date:", process.env.UNIT_NOW); p
       "stuck: the next move starts again, and a hint asked for starts the count again; the puzzle stays a miss", h); }
   { const w = await page();
     const h = await w.p.evaluate(async () => {
-      const nap = ms => new Promise(r => setTimeout(r, ms)); for (let t = 0; t < 80 && locked; t++) await nap(100);
+      for (let t = 0; t < 80 && locked; t++) await nap(100);
       const sent = [], keep = track; track = n => { sent.push(n); keep(n); };
       RUN = { rank: 0, step: 0 }; turnWrong = HINT_AFTER; showHint(true); const out = { hint: turnHint, sent: sent.filter(n => n.startsWith("hint/")) };
       RUN = null; track = keep; return out; });

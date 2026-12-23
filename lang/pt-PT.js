@@ -32,7 +32,6 @@
   "Find the best move": "Encontra o melhor lance",
   "Find the best move: tap a piece, then tap where it goes.": "Encontra o melhor lance: toca numa peça e depois na casa para onde vai.",
   "Find the checkmate": "Encontra o xeque-mate",
-  "Free chess puzzles that grow with you. 53,000 puzzles from real games, with a rating that tracks your level. No account needed.": "Problemas de xadrez grátis que crescem contigo. 53.000 problemas de partidas reais, com uma pontuação que acompanha o teu nível. Não precisas de conta.",
   "Getting the puzzles ready": "A preparar os problemas",
   "Good move! Keep going.": "Bom lance! Continua.",
   "In-between move": "Lance intermédio",
