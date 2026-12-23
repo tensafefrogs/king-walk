@@ -13,11 +13,11 @@ Fixes players wouldn't notice, tooling and store plumbing stay out (the git log 
 - **Fixed: the board no longer grows and shifts while you scroll in Safari.** Its size followed Safari's toolbars and the app banner as they slid away. Live on the website; the apps have no toolbars, so nothing changes there.
 - **iPhone Duo in Safari, held upright:** the page lays out as a book, the board on one page and progress on the other, as the app does, instead of a board lying across the fold. Live on the website.
 
-### Next app version
+### Next app version (1.0.8: sent to TestFlight and the Android closed test 2026-12-23; not submitted to the App Store)
 
 - **New: a hint comes up by itself when you're stuck.** Two wrong tries on the same move light up the piece to move, and two more draw the arrow; the next move starts again. Not in rank streaks, where one miss ends the run. In the daily puzzle it shows as a hint (the bulb) in the shared result. Live on the website; waits for the app.
 
-### 1.0.7 (submitted to the App Store 2026-12-15; on TestFlight and the Android closed test since 2026-12-12)
+### 1.0.7 (on the App Store; submitted 2026-12-15; on TestFlight and the Android closed test since 2026-12-12)
 
 - **The app may ask for a rating sooner:** after placement ends on a clean solve, or after a solved daily puzzle, as well as after 20 solved puzzles; still only right after a success and at most once every four months. Waits for the app (the website never asks).
 - **Improved: the king and queen are easier to tell apart.** The king's cross is bolder and taller, and the queen's crown is a wider fan of five balls on deep points. Live on the website; waits for the app.
