@@ -1,14 +1,15 @@
 # App Store numbers: King Walk
 
-Updated 2026-12-24 06:12 UTC by `ios/store/appstats.py` (the App Store release workflow, every 6 hours). Not edited by hand.
+Updated 2026-12-25 06:07 UTC by `ios/store/appstats.py` (the App Store release workflow, every 6 hours). Not edited by hand.
 
 Analytics counts only people who share analytics with developers, so they run low; Units are every purchase (Sales and Trends). Recent days fill in a day or two late.
 
 | Day | Impressions | Page views | First downloads | Redownloads | Sessions | Units | Proceeds |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2026-12-23 Wed |  |  |  |  |  |  |  |
-| 2026-12-22 Tue | 49 | 1 |  |  |  |  |  |
-| 2026-12-21 Mon | 118 |  |  |  |  |  |  |
+| 2026-12-24 Thu |  |  |  |  |  |  |  |
+| 2026-12-23 Wed | 63 | 1 |  |  |  |  |  |
+| 2026-12-22 Tue | 98 | 2 |  |  |  |  |  |
+| 2026-12-21 Mon | 177 |  |  |  |  |  |  |
 | 2026-12-20 Sun | 186 | 3 |  |  |  |  |  |
 | 2026-12-19 Sat | 183 | 3 |  |  |  |  |  |
 | 2026-12-18 Fri | 380 | 24 |  |  |  |  |  |
@@ -19,8 +20,7 @@ Analytics counts only people who share analytics with developers, so they run lo
 | 2026-12-13 Sun | 648 | 5 |  |  |  |  |  |
 | 2026-12-12 Sat | 216 | 21 | 2 |  |  |  |  |
 | 2026-12-11 Fri | 272 | 3 |  |  |  |  |  |
-| 2026-12-10 Thu | 318 | 9 |  |  |  |  |  |
-| **Total** | **3751** | **114** | **4** | **0** | **0** |  |  |
+| **Total** | **3604** | **107** | **4** | **0** | **0** |  |  |
 
 - No App Sessions Standard days yet.
 - Sales and Trends skipped: set the ASC_VENDOR_NUMBER Actions variable (App Store Connect > Payments and Financial Reports, the number at the top left).
