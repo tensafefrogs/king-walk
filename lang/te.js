@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "ఒకే ఎత్తులో రెండుసార్లు తప్పైతే సూచన దానంతటదే వస్తుంది. ఇంకో రెండుసార్లు తప్పైతే బాణం కూడా కనిపిస్తుంది.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "మీరు మిస్ చేసిన లేదా సూచనతో పరిష్కరించిన పజిల్ మరుసటి రోజు, తర్వాత 3, 7, 14, 30 రోజులకు మళ్లీ వస్తుంది. త్వరగా పరిష్కరిస్తే ఎక్కువ కాలం ఆగుతుంది; మిస్ చేస్తే మళ్లీ మొదటి నుంచి. ఈ పునశ్చరణలు మీ రేటింగ్‌ను మార్చవు.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "సుమారు 30 పజిల్స్ తర్వాత మీ కోచ్ (పురోగతి విభాగంలో) మీరు దేనిలో బలంగా ఉన్నారో, దేనిపై పనిచేయాలో చూపిస్తారు. “బలహీనతలను ప్రాక్టీస్ చేయండి” మీకు 10 కలిపిన పజిల్స్ ఇస్తుంది, ఎక్కువగా వాటి నుంచే, ఏది ఏదో చెప్పకుండా. ప్రాక్టీస్ మీ రేటింగ్‌లో సగమే లెక్కకు వస్తుంది.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "ర్యాంక్ వరుసలు (పురోగతి విభాగంలో): ముందుకు వెళ్లే కొద్దీ కష్టమయ్యే 15 పజిల్స్, ఏ ర్యాంక్‌లోనైనా ఆడవచ్చు. సూచనలు లేవు, ఒక్క తప్పు చేస్తే బయటకు. ఇవి మీ రేటింగ్‌ను ప్రభావితం చేయవు."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "ర్యాంక్ వరుసలు (పురోగతి విభాగంలో): ముందుకు వెళ్లే కొద్దీ కష్టమయ్యే 15 పజిల్స్, ఏ ర్యాంక్‌లోనైనా ఆడవచ్చు. సూచనలు లేవు, ఒక్క తప్పు చేస్తే బయటకు. ఇవి మీ రేటింగ్‌ను ప్రభావితం చేయవు.",
+  "Unlock everything": "అన్నీ అన్‌లాక్ చేయండి",
+  "Your coach: what you're strong at, what to work on, and practice for it": "మీ కోచ్: మీ బలాలు, మెరుగుపరచుకోవాల్సినవి, వాటికి ప్రాక్టీస్",
+  "Rank streaks at every rank": "ప్రతి ర్యాంక్ వరుసలు",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "హోమ్ స్క్రీన్, లాక్ స్క్రీన్ విడ్జెట్‌లు, కంట్రోల్ సెంటర్ బటన్",
+  "Home screen widgets and the Quick Settings tile": "హోమ్ స్క్రీన్ విడ్జెట్‌లు, క్విక్ సెట్టింగ్స్ టైల్",
+  "One payment and it's yours. No subscription.": "ఒకసారి చెల్లిస్తే మీదే. సబ్‌స్క్రిప్షన్ లేదు.",
+  "Unlock for {price}": "{price}కు అన్‌లాక్ చేయండి",
+  "Restore purchase": "కొనుగోలును పునరుద్ధరించండి",
+  "Everything is unlocked. Thank you!": "అన్నీ అన్‌లాక్ అయ్యాయి. ధన్యవాదాలు!",
+  "The purchase didn't go through. You can try again.": "కొనుగోలు పూర్తి కాలేదు. మళ్లీ ప్రయత్నించవచ్చు.",
+  "No earlier purchase was found.": "మునుపటి కొనుగోలు కనబడలేదు.",
+  "Your purchase is waiting for approval.": "మీ కొనుగోలు ఆమోదం కోసం వేచి ఉంది.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "మీ కోచ్‌కు ఇప్పుడు మీ బలాలు, బలహీనతలు తెలుసు. ఒక ప్రాక్టీస్ సెషన్‌ను ఉచితంగా ప్రయత్నించండి.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "మీ బలాలు, బలహీనతలు చూడడానికి, కావలసినంత ప్రాక్టీస్ చేయడానికి అన్నీ అన్‌లాక్ చేయండి.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "యాప్ ఉచితం, అన్ని పజిల్స్, రోజువారీ పజిల్‌తో సహా. ఒక్క చెల్లింపుతో కోచ్, ర్యాంక్ వరుసలు, విడ్జెట్‌లు అన్‌లాక్ అవుతాయి."
 };

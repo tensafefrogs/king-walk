@@ -36,6 +36,7 @@ jobs:
     outputs:
       build: ${{ steps.read.outputs.build }}
       version: ${{ steps.read.outputs.version }}
+      first_free_build: ${{ steps.read.outputs.first_free_build }}
       xcode27: ${{ steps.read.outputs.xcode27 }}
       act: ${{ steps.read.outputs.act }}
       beta: ${{ steps.read.outputs.beta }}
@@ -60,6 +61,7 @@ jobs:
           print('build=' + str(bool(act and (beta or c.get('build')))).lower())
           print('beta=' + str(beta).lower())
           print('version=' + c['version'])
+          print('first_free_build=' + (c.get('first_free_build') or ''))
           print('xcode27=' + str(c.get('xcode27', True)).lower())
           print('act=' + str(act).lower())
           print('ready=' + os.environ['READY'])
@@ -89,6 +91,7 @@ jobs:
       upload: true
       xcode27: ${{ needs.plan.outputs.xcode27 == 'true' }}
       version: ${{ needs.plan.outputs.version }}
+      first_free_build: ${{ needs.plan.outputs.first_free_build }}
     secrets: inherit
 
   release:

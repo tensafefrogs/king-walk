@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Kahden väärän yrityksen jälkeen samassa siirrossa vihje tulee itsestään. Kahden seuraavan jälkeen näet nuolen.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Tehtävä, joka menee ohi tai jonka ratkaiset vihjeellä, palaa seuraavana päivänä ja sitten 3, 7, 14 ja 30 päivän päästä. Ratkaise se nopeasti, niin se odottaa pidempään; mene ohi, niin se alkaa alusta. Nämä kertaukset eivät muuta vahvuuslukuasi.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Noin 30 tehtävän jälkeen valmentajasi (Edistyminen-kohdassa) näyttää vahvuutesi ja sen, mitä harjoitella. ”Harjoittele heikkouksia” antaa 10 sekoitettua tehtävää, enimmäkseen niistä, kertomatta mikä on mikäkin. Harjoitus vaikuttaa vahvuuslukuusi puoliksi.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Arvoputket (Edistyminen-kohdassa): 15 tehtävää, jotka vaikeutuvat edetessä, avoinna joka arvolla. Ei vihjeitä, yksi virhe ja olet ulkona. Ne eivät vaikuta vahvuuslukuusi."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Arvoputket (Edistyminen-kohdassa): 15 tehtävää, jotka vaikeutuvat edetessä, avoinna joka arvolla. Ei vihjeitä, yksi virhe ja olet ulkona. Ne eivät vaikuta vahvuuslukuusi.",
+  "Unlock everything": "Avaa kaikki",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Valmentajasi: missä olet vahva, mitä kannattaa harjoitella, ja harjoitukset siihen",
+  "Rank streaks at every rank": "Arvoputket jokaisella arvolla",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widgetit Koti-valikkoon ja lukitulle näytölle sekä Ohjauskeskuksen painike",
+  "Home screen widgets and the Quick Settings tile": "Aloitusnäytön widgetit ja pika-asetusten ruutu",
+  "One payment and it's yours. No subscription.": "Maksat kerran ja se on sinun. Ei tilausta.",
+  "Unlock for {price}": "Avaa hintaan {price}",
+  "Restore purchase": "Palauta osto",
+  "Everything is unlocked. Thank you!": "Kaikki on avattu. Kiitos!",
+  "The purchase didn't go through. You can try again.": "Osto ei onnistunut. Voit yrittää uudelleen.",
+  "No earlier purchase was found.": "Aiempaa ostoa ei löytynyt.",
+  "Your purchase is waiting for approval.": "Ostosi odottaa hyväksyntää.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Valmentajasi tuntee nyt vahvuutesi ja heikkoutesi. Kokeile yhtä harjoitusta ilmaiseksi.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Avaa kaikki, niin näet vahvuutesi ja heikkoutesi ja voit harjoitella niin paljon kuin haluat.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Sovellus on ilmainen, ja siinä ovat kaikki tehtävät ja päivän tehtävä. Yksi maksu avaa valmentajan, arvoputket ja widgetit."
 };

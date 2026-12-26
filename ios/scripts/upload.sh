@@ -5,6 +5,7 @@
 # Needs: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (the .p8 file's contents), APPLE_TEAM_ID, BUNDLE_ID (the app's bundle ID,
 # like com.example.kingwalk; the widget gets BUNDLE_ID.widget), BUILD_NUMBER.
 # Optional: MARKETING_VERSION (the app version, like 1.0.1; default: project.yml's).
+# KW_FIRST_FREE_BUILD (the first free build's number, once the app is free; default: none, so nothing is locked).
 # Run from the repo root after prepare-web.sh and xcodegen.
 set -euo pipefail
 for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID BUNDLE_ID BUILD_NUMBER; do
@@ -43,6 +44,7 @@ fi
 xcodebuild -project ios/KingWalk.xcodeproj -scheme KingWalk -configuration Release \
   -destination 'generic/platform=iOS' -archivePath "$tmp/KingWalk.xcarchive" \
   DEVELOPMENT_TEAM="$APPLE_TEAM_ID" KW_BUNDLE_ID="$BUNDLE_ID" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+  KW_FIRST_FREE_BUILD="${KW_FIRST_FREE_BUILD:-}" \
   SWIFT_ACTIVE_COMPILATION_CONDITIONS="\$(inherited) ${KINGWALK_SWIFT_FLAGS:-}" \
   ${MARKETING_VERSION:+MARKETING_VERSION="$MARKETING_VERSION"} \
   "${signing[@]}" archive

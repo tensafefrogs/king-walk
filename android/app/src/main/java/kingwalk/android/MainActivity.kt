@@ -42,6 +42,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var web: WebView
     private lateinit var frame: FrameLayout
     private lateinit var updates: Updates
+    private var store: Store? = null          // the one-time unlock, once the app is free (Store.kt)
+    private var storeAnswer: JSONObject? = null          // its latest answer, until the page is ready
     private var lastNight: Boolean? = null          // dark mode as the page last heard it (onConfigurationChanged)
     private lateinit var saves: SaveStore
     private var startScripts = listOf<ScriptHandler>()
@@ -69,6 +71,7 @@ class MainActivity : ComponentActivity() {
         pendingOpen = requested(intent)
         PlayGames.init(this)
         updates = Updates(this).also { it.check() }
+        if (BuildConfig.STORE) store = Store(this, ::sendStore).also { it.start() }
 
         web = WebView(this)
         web.setBackgroundColor(ContextCompat.getColor(this, R.color.page))
@@ -146,6 +149,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         web.onResume()
+        store?.refresh(null)          // a purchase made elsewhere, a payment that went through
     }
 
     override fun onPause() {
@@ -162,6 +166,7 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         (web.parent as? ViewGroup)?.removeView(web)
         web.destroy()
+        store?.end()
         super.onDestroy()
     }
 
@@ -180,6 +185,7 @@ class MainActivity : ComponentActivity() {
             // Remove animations (Settings, Accessibility): Chrome passes it to pages as prefers-reduced-motion, the
             // WebView doesn't, so the app does
             .put("reducedMotion", !android.animation.ValueAnimator.areAnimatorsEnabled())
+        store?.let { app.put("store", JSONObject().put("full", it.full ?: JSONObject.NULL)) }
         Languages.current(this)?.let { app.put("lang", it) }          // the phone's per-app language (Languages.kt)
         val viewport = """
             window.kingWalkViewport=function(w,z){var m=document.querySelector('meta[name=viewport]');if(!m||!(w>0))return;
@@ -247,7 +253,8 @@ class MainActivity : ComponentActivity() {
             "haptic" -> Haptics.play(web, body.optString("kind"))
             "share" -> share(body.optString("text"))
             "review" -> review()
-            "ready" -> { pageReady = true; openRequested() }
+            "ready" -> { pageReady = true; storeAnswer?.let(::sendStore); openRequested() }
+            "store" -> store?.handle(body.optString("action"))
             "reminders" -> reminders(body.optInt("hour", -1), body.optJSONArray("items") ?: JSONArray())
             "widget" -> body.optJSONObject("data")?.let { Widgets.save(this, it) }
         }
@@ -260,6 +267,13 @@ class MainActivity : ComponentActivity() {
         pendingOpen = null
         val safe = what.filter { it.isLetter() }
         tellPage("window.kingWalkOpen&&kingWalkOpen('$safe')")
+    }
+
+    /** what Google Play said about the unlock (kingWalkStore in index.html); it answers on other threads */
+    private fun sendStore(answer: JSONObject) = runOnUiThread {
+        if (!pageReady) { storeAnswer = answer; return@runOnUiThread }
+        storeAnswer = null
+        web.evaluateJavascript("window.kingWalkStore&&kingWalkStore($answer)", null)
     }
 
     private fun tellPage(js: String) = runOnUiThread { web.evaluateJavascript(js, null) }

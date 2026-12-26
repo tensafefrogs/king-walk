@@ -13,6 +13,10 @@ Fixes players wouldn't notice, tooling and store plumbing stay out (the git log 
 - **Fixed: the board no longer grows and shifts while you scroll in Safari.** Its size followed Safari's toolbars and the app banner as they slid away. Live on the website; the apps have no toolbars, so nothing changes there.
 - **iPhone Duo in Safari, held upright:** the page lays out as a book, the board on one page and progress on the other, as the app does, instead of a board lying across the fold. Live on the website.
 
+### Built, not switched on (planned for 1.1; waits for the owner's go-ahead on price and release)
+
+- **King Walk becomes free to download, with one $1.99 unlock.** Every puzzle, reviews, the daily and its streak, hints, reminders, iCloud sync, Siri, Game Center and Play Games stay free, with no daily limit. The unlock opens the coach, rank streaks, and the widgets and Control Center button (on Android the widgets and Quick Settings tile). A free player gets one practice session when the coach is ready. Anyone who bought the iPhone and iPad app keeps everything. The website stays free and whole. Nothing changes for players until `first_free_build` (iOS) and `free` (Android) are set: "Going free" in `ios/README.md`.
+
 ### Next app version (1.0.8: sent to TestFlight and the Android closed test 2026-12-23; not submitted to the App Store)
 
 - **New: a hint comes up by itself when you're stuck.** Two wrong tries on the same move light up the piece to move, and two more draw the arrow; the next move starts again. Not in rank streaks, where one miss ends the run. In the daily puzzle it shows as a hint (the bulb) in the shared result. Live on the website; waits for the app.

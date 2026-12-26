@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "محاولتان خاطئتان في النقلة نفسها ويظهر تلميح تلقائيًا. ومحاولتان أخريان ويظهر السهم.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "اللغز الذي تخطئ فيه أو تحله بتلميح يعود في اليوم التالي، ثم بعد 3 و7 و14 و30 يومًا. إن حللته بسرعة انتظر مدة أطول، وإن أخطأت فيه بدأ من جديد. هذه المراجعات لا تغيّر تقييمك.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "بعد نحو 30 لغزًا يعرض مدربك (ضمن التقدم) نقاط قوتك وما تحتاج أن تركّز عليه. زر «تدرّب على نقاط ضعفك» يعطيك 10 ألغاز مختلطة، أغلبها منها، دون أن يقول أيّها أيّها. يُحتسب التدريب بنصف القيمة في تقييمك.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "سلاسل الرتب (ضمن التقدم): 15 لغزًا تزداد صعوبة كلما تقدمت، ومتاحة لكل الرتب. بلا تلميحات، وخطأ واحد يُخرجك. ولا تؤثر في تقييمك."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "سلاسل الرتب (ضمن التقدم): 15 لغزًا تزداد صعوبة كلما تقدمت، ومتاحة لكل الرتب. بلا تلميحات، وخطأ واحد يُخرجك. ولا تؤثر في تقييمك.",
+  "Unlock everything": "افتح كل شيء",
+  "Your coach: what you're strong at, what to work on, and practice for it": "مدرّبك: ما تتقنه، وما تحتاج إلى العمل عليه، وتدريب يناسبه",
+  "Rank streaks at every rank": "سلاسل الرتب لكل رتبة",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "أدوات الشاشة الرئيسية وشاشة القفل، وزر مركز التحكم",
+  "Home screen widgets and the Quick Settings tile": "أدوات الشاشة الرئيسية ومربّع الإعدادات السريعة",
+  "One payment and it's yours. No subscription.": "ادفع مرة واحدة ويصبح لك. بلا اشتراك.",
+  "Unlock for {price}": "افتح مقابل {price}",
+  "Restore purchase": "استعادة الشراء",
+  "Everything is unlocked. Thank you!": "كل شيء مفتوح الآن. شكرًا لك!",
+  "The purchase didn't go through. You can try again.": "لم تكتمل عملية الشراء. يمكنك المحاولة مرة أخرى.",
+  "No earlier purchase was found.": "لم نعثر على عملية شراء سابقة.",
+  "Your purchase is waiting for approval.": "عملية الشراء بانتظار الموافقة.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "صار مدرّبك يعرف نقاط قوتك وضعفك. جرّب جلسة تدريب واحدة مجانًا.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "افتح كل شيء لترى نقاط قوتك وضعفك وتتدرّب متى شئت.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "التطبيق مجاني، بكل الألغاز ولغز اليوم. دفعة واحدة تفتح المدرّب وسلاسل الرتب والأدوات."
 };

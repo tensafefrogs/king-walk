@@ -24,6 +24,7 @@ on:
       upload: {type: boolean, default: true}
       xcode27: {type: boolean, default: true}
       version: {type: string, default: '', description: 'App version (CFBundleShortVersionString); empty keeps project.yml''s'}
+      first_free_build: {type: string, default: '', description: 'The first free build (ios/release.json); empty while the app is sold for a price'}
     outputs:
       build_number:
         description: The uploaded build's number
@@ -99,5 +100,6 @@ jobs:
           BUNDLE_ID: ${{ vars.BUNDLE_ID }}
           BUILD_NUMBER: ${{ steps.number.outputs.build_number }}
           MARKETING_VERSION: ${{ inputs.version }}
+          KW_FIRST_FREE_BUILD: ${{ inputs.first_free_build }}
           ARCHIVE_SIGNING: ${{ vars.ARCHIVE_SIGNING }}   # optional: 'automatic' (see ios/scripts/upload.sh)
         run: ios/scripts/upload.sh

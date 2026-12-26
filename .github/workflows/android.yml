@@ -167,6 +167,7 @@ jobs:
       - name: Version and build number
         run: |
           echo "VERSION_NAME=$(python3 -c 'import json; print(json.load(open("android/release.json"))["version"])')" >> "$GITHUB_ENV"
+          echo "ANDROID_FREE=$(python3 -c 'import json; print(str(json.load(open("android/release.json")).get("free", False)).lower())')" >> "$GITHUB_ENV"
           # minutes since 1970: always higher than the last upload's, and far below Google Play's limit (2,100,000,000)
           echo "VERSION_CODE=$(( $(date +%s) / 60 ))" >> "$GITHUB_ENV"
       - name: The upload key

@@ -10,5 +10,8 @@
   "You cleanly solved a puzzle rated 300 or more above you.": "Has resuelto sin fallos un problema con una puntuación 300 o más por encima de la tuya.",
   "You got it this time": "Esta vez lo has conseguido",
   "You solved your first puzzle with no mistakes and no hints.": "Has resuelto tu primer problema sin errores ni pistas.",
-  "Your puzzle rating reached {n}.": "Tu puntuación de problemas ha llegado a {n}."
+  "Your puzzle rating reached {n}.": "Tu puntuación de problemas ha llegado a {n}.",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widgets de la pantalla de inicio y de bloqueo, y el botón del centro de control",
+  "The purchase didn't go through. You can try again.": "La compra no se ha completado. Puedes intentarlo de nuevo.",
+  "No earlier purchase was found.": "No se ha encontrado ninguna compra anterior."
 };

@@ -117,6 +117,18 @@ To submit 1.0 for review once TestFlight looks good:
 
 Not possible through Apple's API, so still done in App Store Connect: reading and answering App Review's messages, App Privacy answers, and agreements.
 
+### Going free
+
+The app can sell a one-time unlock (`KingWalk/Store.swift`; the screen is `offerUnlock` in `index.html`), but only in a build made with `first_free_build` in `release.json` (or `beta.json`). Without it nothing is locked or sold, so the code can sit on `main` while the app has a price. To switch, each step with the owner's go-ahead:
+
+1. **Make the product** in App Store Connect (the app → In-App Purchases): non-consumable, product ID `<bundle ID>.unlock`, $1.99, Family Sharing on, with a name, description and review screenshot. The first one goes to review together with an app version: add it to the version's page.
+2. **Test it on TestFlight:** put `first_free_build` and the new version in `beta.json`. TestFlight and App Review run in Apple's sandbox, where the original version is always "1.0", so everyone there sees the locked app and buys without paying. That means TestFlight can't show that earlier buyers keep everything; `testing/UnlockCases.swift` checks that rule.
+3. **Choose `first_free_build`:** a build number (`yyMMddHHmm`, as text) higher than every build that was sold for a price and no higher than the first free one. Anyone whose first download was an older build keeps everything. Never change it afterwards.
+4. **Change the words that say what it costs,** in every language: the listing (`store/listing.json`, `store/l10n/`, `android/store/listing.json`), the promotional text, screenshot captions that show paid features, `press/index.html` ("$0.99", "no in-app purchases"), the support page, and the review notes (what is locked and where Restore purchase is).
+5. **Submit the version with a manual release. Once it's approved, set the price to Free and then release it.** In that order, someone who downloads in between gets the old build, unlocked, for free; the other way round, someone would pay for an app that then asks for more.
+
+Android follows about four weeks later, once the iOS numbers are in, because Google Play never lets a free app cost money again: `android/README.md`, "Going free".
+
 ### Things that have gone wrong (and what to do instead)
 
 - **Emoji in What's New or What to Test.** App Store Connect refuses them as `INVALID_TEXT` and the run failed after the build (three times). `ios/store/release_config.py` now checks release.json and beta.json on every push (the Test workflow, through parity.js), naming each character; release.py reads them only through it.

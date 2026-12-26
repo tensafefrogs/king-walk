@@ -34,7 +34,11 @@ data class Progress(
     val dailyFreezes: Int = 0,      // streak freezes held: each covers one skipped day
     val dailyPlayed: String? = null, // the local date today's daily was played (solved or not), or ""
     val dailyBoards: List<DailyBoard> = emptyList(),   // today's daily puzzle and the next six
+    val locked: String? = null,     // the free app without the unlock: "Unlock everything", shown instead of the rest
 ) {
+    /** the words to show instead of the widget, or null when it's open */
+    val lockedText: String? get() = locked?.ifEmpty { null }
+
     /** the rating as the widgets show it: "?" while the level is still being found */
     val ratingText: String get() = if (placing) "?" else "$rating"
 
@@ -92,6 +96,7 @@ data class Progress(
                 dailyDay = str("dailyDay"), dailyStreak = int("dailyStreak"), dailyTodo = str("dailyTodo"), dailyDone = str("dailyDone"),
                 dailyLabel = str("dailyLabel"), dailyFreezes = int("dailyFreezes") ?: 0, dailyPlayed = str("dailyPlayed"),
                 dailyBoards = (0 until boards.length()).mapNotNull { boards.optJSONObject(it)?.let(DailyBoard::parse) },
+                locked = str("locked"),
             )
         }.getOrNull()
 

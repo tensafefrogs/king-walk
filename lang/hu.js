@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Ha ugyanannál a lépésnél kétszer tévedsz, magától megjelenik egy tipp. Még két tévedés után a nyíl is.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Az a feladvány, amit elrontasz vagy tippel oldasz meg, másnap visszajön, aztán 3, 7, 14 és 30 nap múlva. Ha gyorsan megoldod, tovább vár; ha elrontod, elölről kezdődik. Ezek az ismétlések nem változtatnak az értékszámodon.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Nagyjából 30 feladvány után az edződ (az Előrehaladás alatt) megmutatja, miben vagy erős és min dolgozz. A „Gyenge pontjaim gyakorlása” 10 vegyes feladványt ad, főleg ezekből, anélkül hogy elárulná, melyik melyik. A gyakorlás fele súllyal számít az értékszámodba.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rangsorozatok (az Előrehaladás alatt): 15 feladvány, egyre nehezebbek, bármely rangnál játszhatók. Nincs tipp, egy hiba, és kiestél. Az értékszámodat nem érintik."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rangsorozatok (az Előrehaladás alatt): 15 feladvány, egyre nehezebbek, bármely rangnál játszhatók. Nincs tipp, egy hiba, és kiestél. Az értékszámodat nem érintik.",
+  "Unlock everything": "Minden feloldása",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Az edződ: miben vagy erős, min kell dolgoznod, és gyakorlás hozzá",
+  "Rank streaks at every rank": "Rangsorozatok minden rangon",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widgetek a Főképernyőn és a zárolási képernyőn, valamint a Vezérlőközpont gombja",
+  "Home screen widgets and the Quick Settings tile": "Kezdőképernyő-widgetek és a Gyorsbeállítások csempéje",
+  "One payment and it's yours. No subscription.": "Egyszer fizetsz, és a tiéd. Nincs előfizetés.",
+  "Unlock for {price}": "Feloldás: {price}",
+  "Restore purchase": "Vásárlás visszaállítása",
+  "Everything is unlocked. Thank you!": "Minden fel van oldva. Köszönjük!",
+  "The purchase didn't go through. You can try again.": "A vásárlás nem sikerült. Megpróbálhatod újra.",
+  "No earlier purchase was found.": "Nem található korábbi vásárlás.",
+  "Your purchase is waiting for approval.": "A vásárlásod jóváhagyásra vár.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Az edződ már ismeri az erős és gyenge pontjaidat. Próbálj ki egy gyakorlást ingyen.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Oldj fel mindent, hogy lásd az erős és gyenge pontjaidat, és annyit gyakorolj, amennyit csak szeretnél.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Az app ingyenes, minden feladvánnyal és a napi feladvánnyal együtt. Egyetlen fizetés feloldja az edzőt, a rangsorozatokat és a widgeteket."
 };

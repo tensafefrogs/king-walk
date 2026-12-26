@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "同じ手で2回間違えると、ヒントが自動で出ます。さらに2回間違えると矢印も出ます。",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "ミスしたパズルやヒントを使って解いたパズルは、翌日、そのあと3日、7日、14日、30日後に再登場します。すばやく解けば間隔が延び、ミスすると最初からやり直しです。この復習はレーティングに影響しません。",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "約30問を解くと、コーチ（「進行状況」）が得意なことと苦手なことを教えてくれます。「苦手を練習する」では、主に苦手な種類から混ぜた10問を、どれがどれかを伏せて出題します。練習はレーティングに半分だけ反映されます。",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "ランクチャレンジ（「進行状況」から）：どんどん難しくなる15問。どのランクでも挑戦できます。ヒントなし、1回ミスしたら即終了。レーティングはノーダメージ。"
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "ランクチャレンジ（「進行状況」から）：どんどん難しくなる15問。どのランクでも挑戦できます。ヒントなし、1回ミスしたら即終了。レーティングはノーダメージ。",
+  "Unlock everything": "すべてのロックを解除",
+  "Your coach: what you're strong at, what to work on, and practice for it": "コーチ：得意なこと、練習すべきこと、そのための練習",
+  "Rank streaks at every rank": "すべてのランクのチャレンジ",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "ホーム画面とロック画面のウィジェット、コントロールセンターのボタン",
+  "Home screen widgets and the Quick Settings tile": "ホーム画面のウィジェットとクイック設定のタイル",
+  "One payment and it's yours. No subscription.": "一度の支払いでずっと使えます。定期購入ではありません。",
+  "Unlock for {price}": "{price}でロック解除",
+  "Restore purchase": "購入を復元",
+  "Everything is unlocked. Thank you!": "すべてのロックが解除されました。ありがとうございます！",
+  "The purchase didn't go through. You can try again.": "購入が完了しませんでした。もう一度お試しください。",
+  "No earlier purchase was found.": "以前の購入は見つかりませんでした。",
+  "Your purchase is waiting for approval.": "購入は承認待ちです。",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "コーチがあなたの得意と苦手をつかみました。練習を1回、無料で試せます。",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "すべてのロックを解除すると、得意と苦手がわかり、好きなだけ練習できます。",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "アプリは無料で、すべてのパズルとデイリーパズルを遊べます。一度の支払いで、コーチ、ランクチャレンジ、ウィジェットが使えるようになります。"
 };

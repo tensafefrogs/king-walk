@@ -66,3 +66,5 @@ jobs:
           ! cmp -s ios/KingWalk/SaveRank.swift /tmp/SaveRankMutant.swift || { echo "the mutation didn't apply: update this step"; exit 1; }
           swiftc /tmp/SaveRankMutant.swift testing/SaveRankCases.swift -o /tmp/save-rank-mutant
           if /tmp/save-rank-mutant testing/save-cases.json; then echo "the cases didn't notice SaveRank changing"; exit 1; fi
+      - name: Who keeps everything when the app becomes free (UnlockRule)
+        run: swiftc ios/KingWalk/UnlockRule.swift testing/UnlockCases.swift -o /tmp/unlock && /tmp/unlock

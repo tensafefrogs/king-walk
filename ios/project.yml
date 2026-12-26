@@ -16,6 +16,8 @@ settings:
     # The official build passes the BUNDLE_ID Actions variable (ios/scripts/upload.sh); this placeholder is for
     # simulator builds and copies that haven't set their own (README, "Your own copy").
     KW_BUNDLE_ID: com.example.kingwalk
+    # the first free build (ios/release.json, first_free_build); empty while the app is sold for a price (UnlockRule.swift)
+    KW_FIRST_FREE_BUILD: ""
 targets:
   KingWalk:
     type: application
@@ -50,6 +52,7 @@ targets:
         CFBundleDevelopmentRegion: en
         # the languages the game has (lang/ and the .lproj folders): iOS gives the page the player's one of these
         CFBundleLocalizations: [en, es, fr, de, it, pt-BR, pt-PT, nl, ru, ja, ko, zh-Hans, zh-Hant, ar, he, hi, mr, ur, bn, gu, pa, ta, te, kn, ml, or, th, tr, id, ms, vi, pl, cs, sk, sl, hr, uk, el, ro, hu, ca, sv, da, nb, fi]
+        KWFirstFreeBuild: $(KW_FIRST_FREE_BUILD)
         LSRequiresIPhoneOS: true
         LSApplicationCategoryType: public.app-category.board-games
         ITSAppUsesNonExemptEncryption: false

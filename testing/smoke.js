@@ -216,6 +216,10 @@ async function run(b, url, app) {
     const extra = fonts.filter(f => !/-latin-/.test(f)), names = await p.evaluate(() => $("langSel").options.length);
     if (extra.length || !fonts.length || names < 45) { bad++; console.log("FAIL fonts downloaded in English:", extra, names); } else console.log("fonts in English: " + new Set(fonts).size + ", all Latin, the menu open too");
     await ctx.close();
+    // hyphens: auto asks for U+2010, so a script's font that lists it is fetched on an English page now and then (1 in 8)
+    const faces = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8").match(/@font-face\s*\{[^}]*\}/g).filter(f => !/-latin-/.test(f));
+    const hyphen = faces.filter(f => ((f.match(/unicode-range:([^;}]*)/) || ["", "U+0-10FFFF"])[1]).split(",").some(r => { const [lo, hi] = r.trim().slice(2).split("-").map(x => parseInt(x, 16)); return lo <= 0x2010 && (hi || lo) >= 0x2010; })).map(f => f.match(/url\(([^)]*)/)[1]);
+    if (hyphen.length || !faces.length) { bad++; console.log("FAIL fonts for other scripts list the hyphen U+2010:", hyphen); }
   }
   // the board's size doesn't follow Safari's bars as they slide away while the page scrolls (dvh): it made the board
   // grow and the page jump. Chromium can't show the bars, so this reads the rule itself.

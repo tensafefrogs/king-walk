@@ -37,9 +37,14 @@ struct Progress: Codable, Equatable {
     var dailyPlayed: String? // the local date today's daily was played (solved or not), or ""
     var dailyBoards: [DailyBoard]?   // today's daily puzzle and the next six, for the daily widget's board
 
+    var locked: String?     // the free app without the unlock: "Unlock everything", shown instead of the rest
+
     static let key = "progress"
     static let widgetKind = "KingWalkProgress"
     static let dailyKind = "KingWalkDaily"
+
+    /// the words to show instead of the widget, or nil when it's open
+    var lockedText: String? { locked.flatMap { $0.isEmpty ? nil : $0 } }
 
     /// whether today's daily puzzle is solved, and the daily streak as it stands on this date (a skipped day ends it)
     func dailySolved(on date: Date = Date()) -> Bool { dailyDay == Daily.key(date) || dailyPlayed == Daily.key(date) }          // played today, solved or not
@@ -166,6 +171,8 @@ enum Daily {
     static func nextMidnight(after date: Date = Date()) -> Date {
         Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: date)) ?? date.addingTimeInterval(86400)
     }
+    /// the link a locked widget opens: the unlock
+    static let unlockURL = URL(string: "kingwalkgame://unlock")!
     /// the link widgets open: the app plays today's puzzle (kingwalkgame is in the app's URL types)
     static let url = URL(string: "kingwalkgame://daily")!
 }

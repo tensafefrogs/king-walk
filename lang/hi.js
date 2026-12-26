@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "एक ही चाल पर दो बार गलती हो तो संकेत अपने आप दिखता है। दो और गलतियों पर तीर भी दिखता है।",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "जो पहेली आपसे छूटे या जिसे आप संकेत लेकर हल करें, वह अगले दिन लौटती है, फिर 3, 7, 14 और 30 दिन बाद। जल्दी हल करें तो वह ज़्यादा देर बाद आती है; छूट जाए तो फिर से शुरू। इन दोहरावों से आपकी रेटिंग नहीं बदलती।",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "लगभग 30 पहेलियों के बाद आपका कोच (प्रगति में) दिखाता है कि आप किसमें मज़बूत हैं और किस पर काम करना है। “कमज़ोरियों का अभ्यास करें” आपको 10 मिली-जुली पहेलियाँ देता है, ज़्यादातर उन्हीं से, बिना बताए कि कौन-सी क्या है। अभ्यास आपकी रेटिंग में आधा गिना जाता है।",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "रैंक स्ट्रीक (प्रगति में): 15 पहेलियाँ जो आगे बढ़ते-बढ़ते कठिन होती जाती हैं, हर रैंक पर खुली। कोई संकेत नहीं, एक गलती और आप बाहर। इनका आपकी रेटिंग पर कोई असर नहीं पड़ता।"
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "रैंक स्ट्रीक (प्रगति में): 15 पहेलियाँ जो आगे बढ़ते-बढ़ते कठिन होती जाती हैं, हर रैंक पर खुली। कोई संकेत नहीं, एक गलती और आप बाहर। इनका आपकी रेटिंग पर कोई असर नहीं पड़ता।",
+  "Unlock everything": "सब कुछ अनलॉक करें",
+  "Your coach: what you're strong at, what to work on, and practice for it": "आपका कोच: आप किसमें मज़बूत हैं, किस पर काम करना है, और उसका अभ्यास",
+  "Rank streaks at every rank": "हर रैंक की स्ट्रीक",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "होम स्क्रीन और लॉक स्क्रीन विजेट, और कंट्रोल सेंटर बटन",
+  "Home screen widgets and the Quick Settings tile": "होम स्क्रीन विजेट और क्विक सेटिंग टाइल",
+  "One payment and it's yours. No subscription.": "एक बार भुगतान करें और यह आपका। कोई सब्सक्रिप्शन नहीं।",
+  "Unlock for {price}": "{price} में अनलॉक करें",
+  "Restore purchase": "खरीदारी बहाल करें",
+  "Everything is unlocked. Thank you!": "सब कुछ अनलॉक हो गया। धन्यवाद!",
+  "The purchase didn't go through. You can try again.": "खरीदारी पूरी नहीं हुई। आप फिर कोशिश कर सकते हैं।",
+  "No earlier purchase was found.": "पहले की कोई खरीदारी नहीं मिली।",
+  "Your purchase is waiting for approval.": "आपकी खरीदारी मंज़ूरी का इंतज़ार कर रही है।",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "आपका कोच अब आपकी मज़बूत और कमज़ोर बातें जानता है। एक अभ्यास सत्र मुफ़्त में आज़माएँ।",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "अपनी मज़बूत और कमज़ोर बातें देखने और जितना चाहें उतना अभ्यास करने के लिए सब कुछ अनलॉक करें।",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "ऐप मुफ़्त है, सभी पहेलियों और दैनिक पहेली के साथ। एक भुगतान से कोच, रैंक स्ट्रीक और विजेट अनलॉक होते हैं।"
 };

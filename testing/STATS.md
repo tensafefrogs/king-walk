@@ -71,6 +71,9 @@ Every event is named `<prefix>/<event>`. The prefix is `king-walk` for the websi
 | `reset` | Start over | menu |
 | `save-code/copy`, `save-code/load` | The save code is copied or loaded | menu → Advanced |
 | `icloud/newer` | The app found more progress in iCloud (another device played) and switched to it | `kingWalkCloud()` |
+| `store/shown/<where>` | The free app's unlock screen opened (apps only, once the app is free). `<where>`: `coach` (the progress card's button), `streak` (a rank streak tapped), `practice` (after the free practice session), `widget` (a locked widget tapped), `control` (the Control Center button or Quick Settings tile), `settings` | `offerUnlock()` |
+| `store/buy`, `store/bought`, `store/failed` | The unlock's buy button tapped; the payment went through; it didn't (closing the store's own sheet sends nothing) | `offerUnlock()`, `kingWalkStore()` |
+| `store/restored` | Restore purchase found an earlier purchase | `kingWalkStore()` |
 
 ## Reading them
 
@@ -80,6 +83,7 @@ Every event is named `<prefix>/<event>`. The prefix is `king-walk` for the websi
 - **The coach:** `coach-back/7d` against `back/7d` (Coached returns as a share of all returns), with `coach/holdback`
   against `coach/choice/any` for the holdback's size: if Coached players come back more than the holdback, the coach
   helps. `coach/practice-done/<n>` shows whether practice sessions go well (most should land around 6 to 8 of 10).
+- **The unlock:** `store/shown/...` → `store/buy` → `store/bought`, in the apps. `store/bought` against `start` is the share of new players who pay; `store/shown/...` shows which part of the unlock people wanted when they met it.
 - **Platforms:** `platform/...` counts, and the web against the apps (`king-walk/` against `king-walk-ios/` and `king-walk-android/`).
 
 GoatCounter counts unique visitors per event per day, so treat the numbers as approximate. Events made offline wait on the device (at most 1000, none older than 7 days) and are sent once it's back online, one every half second (GoatCounter takes at most 4 a second from a player), so they're counted on the day they arrive: a day's counts can include some of the week before. Open the GoatCounter dashboard and filter by `king-walk`.

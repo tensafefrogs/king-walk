@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "एकाच चालीत दोनदा चूक झाली की इशारा आपोआप दिसतो. आणखी दोन चुकांनंतर बाणही दिसतो.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "जे कोडे तुमचे चुकते किंवा इशारा घेऊन सुटते, ते दुसऱ्या दिवशी परत येते, मग 3, 7, 14 आणि 30 दिवसांनी. पटकन सोडवले तर ते जास्त थांबते; चुकले तर पुन्हा सुरुवातीपासून. या उजळण्यांनी तुमचे रेटिंग बदलत नाही.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "सुमारे 30 कोडी झाल्यावर तुमचा कोच (प्रगतीमध्ये) तुम्ही कशात भारी आहात आणि कशावर काम करायचे ते दाखवतो. “कमकुवत बाजूंचा सराव करा” तुम्हाला 10 मिश्र कोडी देते, बहुतेक त्यातूनच, कोणते कोणते ते न सांगता. सराव तुमच्या रेटिंगमध्ये अर्धा मोजला जातो.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "दर्जा स्ट्रीक (प्रगतीमध्ये): 15 कोडी, जी पुढे जाताना अवघड होत जातात, कोणत्याही दर्जावर खुली. इशारे नाहीत, एक चूक आणि तुम्ही बाद. यांचा तुमच्या रेटिंगवर परिणाम होत नाही."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "दर्जा स्ट्रीक (प्रगतीमध्ये): 15 कोडी, जी पुढे जाताना अवघड होत जातात, कोणत्याही दर्जावर खुली. इशारे नाहीत, एक चूक आणि तुम्ही बाद. यांचा तुमच्या रेटिंगवर परिणाम होत नाही.",
+  "Unlock everything": "सर्व काही अनलॉक करा",
+  "Your coach: what you're strong at, what to work on, and practice for it": "तुमचा कोच: तुमच्या जमेच्या बाजू, कशावर काम करायचे आणि त्याचा सराव",
+  "Rank streaks at every rank": "प्रत्येक दर्जाची स्ट्रीक",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "होम स्क्रीन आणि लॉक स्क्रीन विजेट, आणि कंट्रोल सेंटर बटण",
+  "Home screen widgets and the Quick Settings tile": "होम स्क्रीन विजेट आणि क्विक सेटिंग्ज टाइल",
+  "One payment and it's yours. No subscription.": "एकदाच पैसे भरा आणि ते तुमचे. सदस्यता नाही.",
+  "Unlock for {price}": "{price} मध्ये अनलॉक करा",
+  "Restore purchase": "खरेदी पुन्हा मिळवा",
+  "Everything is unlocked. Thank you!": "सर्व काही अनलॉक झाले. धन्यवाद!",
+  "The purchase didn't go through. You can try again.": "खरेदी पूर्ण झाली नाही. तुम्ही पुन्हा प्रयत्न करू शकता.",
+  "No earlier purchase was found.": "आधीची खरेदी सापडली नाही.",
+  "Your purchase is waiting for approval.": "तुमची खरेदी मंजुरीच्या प्रतीक्षेत आहे.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "तुमच्या कोचला आता तुमच्या जमेच्या आणि कमकुवत बाजू माहीत आहेत. एक सराव सत्र मोफत करून पाहा.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "तुमच्या जमेच्या आणि कमकुवत बाजू पाहण्यासाठी आणि हवा तितका सराव करण्यासाठी सर्व काही अनलॉक करा.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "अॅप मोफत आहे, सर्व कोडी आणि दैनिक कोड्यासह. एकदाच पैसे भरल्यावर कोच, दर्जा स्ट्रीक आणि विजेट अनलॉक होतात."
 };

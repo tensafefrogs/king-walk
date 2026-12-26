@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Efter två felaktiga försök på samma drag kommer en ledtråd av sig själv. Efter två till får du pilen.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Ett problem du missar eller löser med ledtråd kommer tillbaka nästa dag, sedan efter 3, 7, 14 och 30 dagar. Löser du det snabbt väntar det längre; missar du börjar det om. De här repetitionerna ändrar inte din rating.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Efter ungefär 30 problem visar din coach (under Framsteg) vad du är stark på och vad du bör öva på. ”Öva mina svaga punkter” ger dig 10 blandade problem, mest därifrån, utan att säga vilket som är vilket. Träning räknas till hälften i din rating.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rangsviter (under Framsteg): 15 problem som blir svårare och svårare, öppna på alla rangsteg. Inga ledtrådar, en miss och du är ute. Din rating påverkas inte."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rangsviter (under Framsteg): 15 problem som blir svårare och svårare, öppna på alla rangsteg. Inga ledtrådar, en miss och du är ute. Din rating påverkas inte.",
+  "Unlock everything": "Lås upp allt",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Din coach: vad du är stark på, vad du bör jobba med och övning på det",
+  "Rank streaks at every rank": "Sviter på varje rang",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widgetar för hemskärmen och låsskärmen, och knappen i Kontrollcenter",
+  "Home screen widgets and the Quick Settings tile": "Widgetar för startskärmen och rutan i Snabbinställningar",
+  "One payment and it's yours. No subscription.": "Betala en gång så är det ditt. Ingen prenumeration.",
+  "Unlock for {price}": "Lås upp för {price}",
+  "Restore purchase": "Återställ köp",
+  "Everything is unlocked. Thank you!": "Allt är upplåst. Tack!",
+  "The purchase didn't go through. You can try again.": "Köpet gick inte igenom. Du kan försöka igen.",
+  "No earlier purchase was found.": "Inget tidigare köp hittades.",
+  "Your purchase is waiting for approval.": "Ditt köp väntar på godkännande.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Din coach känner nu till dina starka och svaga sidor. Prova ett övningspass gratis.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Lås upp allt för att se dina starka och svaga sidor och öva så mycket du vill.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Appen är gratis, med alla problem och dagens problem. En betalning låser upp coachen, rangsviterna och widgetarna."
 };

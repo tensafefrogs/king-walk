@@ -14,3 +14,18 @@ struct OpenDailyIntent: AppIntent {
         return .result()
     }
 }
+
+/// The Control Center control's own: the control comes with the one-time unlock, Siri and Shortcuts don't, so the page
+/// is told which it was (kingWalkOpen in index.html). Not offered in the Shortcuts app, where it would be a twin.
+@available(iOS 18.0, *)
+struct OpenDailyControlIntent: AppIntent {
+    static var title: LocalizedStringResource = "Play today's puzzle"
+    static var isDiscoverable: Bool = false
+    static var openAppWhenRun: Bool = true
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        Launch.open("control")
+        return .result()
+    }
+}

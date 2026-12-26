@@ -60,6 +60,9 @@ Three things in that search card work against King Walk today:
 
 ### 4. Decide the price model **(owner, the biggest lever)**
 
+**Decided 26 December 2026:** A, at $1.99, with no daily limit: the unlock opens the coach, rank streaks, widgets and the Control Center button. The steps are "Going free" in `ios/README.md`.
+
+
 Options, best guess first:
 
 - **A. Free to download, one-time unlock ($2.99 to $4.99).** Free: the daily puzzle, placement and a few puzzles a day. Unlock: unlimited puzzles, the coach and practice, rank streaks. The search card says **Get**; the app can join the free charts; the website stays free as it is. Existing buyers keep everything (the receipt's original app version says they paid). Work: StoreKit 2 on iOS and Play Billing on Android, a paywall screen, restore purchases, App Review notes; about a week. Most competitors do this.

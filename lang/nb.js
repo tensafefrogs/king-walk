@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Etter to feil forsøk på samme trekk kommer det et tips av seg selv. Etter to til får du pilen.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "En oppgave du bommer på eller løser med tips, kommer tilbake dagen etter, så etter 3, 7, 14 og 30 dager. Løser du den raskt, venter den lenger; bommer du, starter den på nytt. Disse repetisjonene endrer ikke ratingen din.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Etter rundt 30 oppgaver viser coachen din (under Framgang) hva du er sterk på og hva du bør øve på. «Øv på svake punkter» gir deg 10 blandede oppgaver, mest fra dem, uten å si hvilken som er hvilken. Øving teller halvt på ratingen din.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rangrekker (under Framgang): 15 oppgaver som blir vanskeligere underveis, åpne på alle rangene. Ingen tips, én bom og du er ute. De påvirker ikke ratingen din."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rangrekker (under Framgang): 15 oppgaver som blir vanskeligere underveis, åpne på alle rangene. Ingen tips, én bom og du er ute. De påvirker ikke ratingen din.",
+  "Unlock everything": "Lås opp alt",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Coachen din: hva du er sterk i, hva du bør jobbe med, og øving på det",
+  "Rank streaks at every rank": "Rekker på alle rangtrinn",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widgeter for Hjem-skjermen og låst skjerm, og knappen i Kontrollsenter",
+  "Home screen widgets and the Quick Settings tile": "Widgeter for startskjermen og flisen i Hurtiginnstillinger",
+  "One payment and it's yours. No subscription.": "Betal én gang, så er det ditt. Ikke noe abonnement.",
+  "Unlock for {price}": "Lås opp for {price}",
+  "Restore purchase": "Gjenopprett kjøp",
+  "Everything is unlocked. Thank you!": "Alt er låst opp. Takk!",
+  "The purchase didn't go through. You can try again.": "Kjøpet gikk ikke gjennom. Du kan prøve igjen.",
+  "No earlier purchase was found.": "Fant ikke noe tidligere kjøp.",
+  "Your purchase is waiting for approval.": "Kjøpet ditt venter på godkjenning.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Coachen din kjenner nå de sterke og svake sidene dine. Prøv én øvingsøkt gratis.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Lås opp alt for å se de sterke og svake sidene dine og øve så mye du vil.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Appen er gratis, med alle oppgavene og dagens oppgave. Én betaling låser opp coachen, rangrekkene og widgetene."
 };

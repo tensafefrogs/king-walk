@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Με δύο λάθος προσπάθειες στην ίδια κίνηση, εμφανίζεται μόνη της μια υπόδειξη. Με άλλες δύο, βλέπεις και το βέλος.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Ένας γρίφος που δεν λύνεις, ή λύνεις με υπόδειξη, επιστρέφει την επόμενη μέρα, μετά σε 3, 7, 14 και 30 μέρες. Αν τον λύσεις γρήγορα, αργεί περισσότερο· αν τον χάσεις, ξεκινά από την αρχή. Αυτές οι επαναλήψεις δεν αλλάζουν τη βαθμολογία σου.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Μετά από περίπου 30 γρίφους, ο προπονητής σου (στην Πρόοδο) δείχνει τα δυνατά σου σημεία και τι θέλει δουλειά. Η «Εξάσκηση στα αδύναμα σημεία» σού δίνει 10 ανακατεμένους γρίφους, κυρίως από αυτά, χωρίς να λέει ποιος είναι ποιος. Η εξάσκηση μετράει μισή στη βαθμολογία σου.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Σερί βαθμίδων (στην Πρόοδο): 15 γρίφοι που δυσκολεύουν όσο προχωράς, ανοιχτά σε κάθε βαθμίδα. Χωρίς υποδείξεις, ένα λάθος και βγαίνεις. Δεν επηρεάζουν τη βαθμολογία σου."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Σερί βαθμίδων (στην Πρόοδο): 15 γρίφοι που δυσκολεύουν όσο προχωράς, ανοιχτά σε κάθε βαθμίδα. Χωρίς υποδείξεις, ένα λάθος και βγαίνεις. Δεν επηρεάζουν τη βαθμολογία σου.",
+  "Unlock everything": "Ξεκλείδωμα όλων",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Ο προπονητής σου: πού είσαι καλός, τι θέλει δουλειά και εξάσκηση σε αυτό",
+  "Rank streaks at every rank": "Σερί σε κάθε βαθμίδα",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Γραφικά στοιχεία στην οθόνη Αφετηρίας και στην οθόνη κλειδώματος, και το κουμπί στο Κέντρο ελέγχου",
+  "Home screen widgets and the Quick Settings tile": "Γραφικά στοιχεία αρχικής οθόνης και το πλακίδιο Γρήγορων ρυθμίσεων",
+  "One payment and it's yours. No subscription.": "Πληρώνεις μία φορά και είναι δικό σου. Χωρίς συνδρομή.",
+  "Unlock for {price}": "Ξεκλείδωμα με {price}",
+  "Restore purchase": "Επαναφορά αγοράς",
+  "Everything is unlocked. Thank you!": "Όλα ξεκλειδώθηκαν. Ευχαριστούμε!",
+  "The purchase didn't go through. You can try again.": "Η αγορά δεν ολοκληρώθηκε. Μπορείς να δοκιμάσεις ξανά.",
+  "No earlier purchase was found.": "Δεν βρέθηκε προηγούμενη αγορά.",
+  "Your purchase is waiting for approval.": "Η αγορά σου περιμένει έγκριση.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Ο προπονητής σου ξέρει πια τα δυνατά και τα αδύναμα σημεία σου. Δοκίμασε μία εξάσκηση δωρεάν.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Ξεκλείδωσέ τα όλα για να δεις τα δυνατά και τα αδύναμα σημεία σου και να εξασκείσαι όσο θέλεις.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Η εφαρμογή είναι δωρεάν, με όλους τους γρίφους και τον γρίφο της ημέρας. Μία πληρωμή ξεκλειδώνει τον προπονητή, τα σερί βαθμίδων και τα γραφικά στοιχεία."
 };

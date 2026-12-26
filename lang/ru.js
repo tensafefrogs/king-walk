@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "После двух ошибок на одном ходу подсказка появится сама. Ещё после двух появится стрелка.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Задача, которую вы не решили или решили с подсказкой, вернётся на следующий день, а потом через 3, 7, 14 и 30 дней. Решите быстро — вернётся позже; ошибётесь — всё начнётся заново. Эти повторения не меняют ваш рейтинг.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Примерно через 30 задач тренер (в разделе «Прогресс») покажет ваши сильные стороны и то, над чем работать. «Тренировать слабые места» даёт 10 перемешанных задач, в основном на это, не говоря, какая есть какая. Тренировка идёт в рейтинг наполовину.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Серии по званиям (в разделе «Прогресс»): 15 задач, и каждая труднее предыдущей, открыты при любом звании. Без подсказок, одна ошибка — и вы вылетели. Рейтинг они не трогают."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Серии по званиям (в разделе «Прогресс»): 15 задач, и каждая труднее предыдущей, открыты при любом звании. Без подсказок, одна ошибка — и вы вылетели. Рейтинг они не трогают.",
+  "Unlock everything": "Открыть всё",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Ваш тренер: сильные стороны, над чем работать и тренировки для этого",
+  "Rank streaks at every rank": "Серии на всех званиях",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Виджеты на экране «Домой» и экране блокировки и кнопка в Пункте управления",
+  "Home screen widgets and the Quick Settings tile": "Виджеты на главном экране и плитка в быстрых настройках",
+  "One payment and it's yours. No subscription.": "Один платёж, и всё ваше. Без подписки.",
+  "Unlock for {price}": "Открыть за {price}",
+  "Restore purchase": "Восстановить покупку",
+  "Everything is unlocked. Thank you!": "Всё открыто. Спасибо!",
+  "The purchase didn't go through. You can try again.": "Покупка не прошла. Можно попробовать ещё раз.",
+  "No earlier purchase was found.": "Прежняя покупка не найдена.",
+  "Your purchase is waiting for approval.": "Покупка ожидает одобрения.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Тренер уже знает ваши сильные и слабые стороны. Попробуйте одну тренировку бесплатно.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Откройте всё, чтобы видеть свои сильные и слабые стороны и тренироваться сколько угодно.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Приложение бесплатное, со всеми задачами и задачей дня. Один платёж открывает тренера, серии по званиям и виджеты."
 };

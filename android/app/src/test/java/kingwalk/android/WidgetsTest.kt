@@ -114,6 +114,13 @@ class WidgetsTest {
         assertEquals("nonsense: the middle", 4 to 4, b.copy(focus = "z9").focusSquare)
     }
 
+    /** the free app: the words in the widget's place; open again once the page sends none */
+    @Test fun locked() {
+        assertNull(Progress.parse(sent())!!.lockedText)
+        assertNull("unlocked: the page sends an empty one", Progress.parse(sent().put("locked", ""))!!.lockedText)
+        assertEquals("Unlock everything", Progress.parse(sent().put("locked", "Unlock everything"))!!.lockedText)
+    }
+
     @Test fun savesOnlyChanges() {
         val context = RuntimeEnvironment.getApplication()
         Widgets.save(context, sent())
@@ -151,6 +158,9 @@ class WidgetsTest {
         save("daily-black", Widgets.dailyLayout(context, waiting, Widgets.Size.LARGE, today.plusDays(1)), large)
         save("daily-plain", Widgets.dailyLayout(context, noBoard, Widgets.Size.SMALL, today), small)
         save("daily-empty", Widgets.dailyLayout(context, null, Widgets.Size.MEDIUM, today), wide)
+        val locked = waiting.copy(locked = "Unlock everything")
+        save("progress-locked", Widgets.progressLayout(context, locked, Widgets.Size.SMALL, today), small)
+        save("daily-locked", Widgets.dailyLayout(context, locked, Widgets.Size.LARGE, today), large)
         // the widget picker's pictures (res/drawable-nodpi/widget_preview_*.png; copied there by hand when they change)
         save("preview-progress", Widgets.progressLayout(context, Progress.sample(today), Widgets.Size.MEDIUM, today), wide)
         save("preview-daily", Widgets.dailyLayout(context, Progress.sample(today), Widgets.Size.SMALL, today), small)

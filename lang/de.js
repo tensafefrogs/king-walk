@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Nach zwei Fehlversuchen beim selben Zug kommt ein Tipp von selbst. Nach zwei weiteren siehst du den Pfeil.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Eine Aufgabe, die du verpasst oder mit Tipp löst, kommt am nächsten Tag wieder, dann nach 3, 7, 14 und 30 Tagen. Löst du sie schnell, wartet sie länger; verpasst du sie, fängt sie von vorn an. Diese Wiederholungen ändern deine Wertung nicht.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Nach etwa 30 Aufgaben zeigt dein Coach (unter Fortschritt), worin du stark bist und woran du arbeiten solltest. „Schwächen üben“ gibt dir 10 gemischte Aufgaben, vor allem dazu, ohne zu sagen, welche welche ist. Übung zählt halb für deine Wertung.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rang-Serien (unter Fortschritt): 15 Aufgaben, die immer schwerer werden, offen bei jedem Rang. Keine Tipps, ein Fehler und du bist raus. Deine Wertung kriegt davon nichts mit."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rang-Serien (unter Fortschritt): 15 Aufgaben, die immer schwerer werden, offen bei jedem Rang. Keine Tipps, ein Fehler und du bist raus. Deine Wertung kriegt davon nichts mit.",
+  "Unlock everything": "Alles freischalten",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Dein Coach: was du gut kannst, woran du arbeiten solltest, und Übung dafür",
+  "Rank streaks at every rank": "Rang-Serien auf jedem Rang",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widgets für Home-Bildschirm und Sperrbildschirm und die Taste im Kontrollzentrum",
+  "Home screen widgets and the Quick Settings tile": "Widgets für den Startbildschirm und die Kachel in den Schnelleinstellungen",
+  "One payment and it's yours. No subscription.": "Einmal zahlen, für immer deins. Kein Abo.",
+  "Unlock for {price}": "Für {price} freischalten",
+  "Restore purchase": "Kauf wiederherstellen",
+  "Everything is unlocked. Thank you!": "Alles ist freigeschaltet. Danke!",
+  "The purchase didn't go through. You can try again.": "Der Kauf hat nicht geklappt. Du kannst es noch einmal versuchen.",
+  "No earlier purchase was found.": "Kein früherer Kauf gefunden.",
+  "Your purchase is waiting for approval.": "Dein Kauf wartet auf Genehmigung.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Dein Coach kennt jetzt deine Stärken und Schwächen. Probiere eine Übungsrunde kostenlos aus.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Schalte alles frei, um deine Stärken und Schwächen zu sehen und so oft zu üben, wie du willst.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Die App ist kostenlos, mit allen Aufgaben und der Aufgabe des Tages. Eine einmalige Zahlung schaltet den Coach, die Rang-Serien und die Widgets frei."
 };

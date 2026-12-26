@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Si falles dos cops la mateixa jugada, surt una pista tota sola. Dos cops més i surt la fletxa.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Un problema que falles, o que resols amb pista, torna l'endemà i després al cap de 3, 7, 14 i 30 dies. Si el resols de pressa, triga més a tornar; si el falles, torna a començar. Aquests repassos no canvien la teva puntuació.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Després d'uns 30 problemes, el teu entrenador (a Progrés) mostra els teus punts forts i què has de treballar. «Practica els punts febles» et dona 10 problemes barrejats, sobretot d'aquests, sense dir quin és quin. La pràctica compta la meitat per a la teva puntuació.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Ratxes de rang (a Progrés): 15 problemes cada cop més difícils, oberts a qualsevol rang. Sense pistes, una errada i fora. La teva puntuació ni se n'assabenta."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Ratxes de rang (a Progrés): 15 problemes cada cop més difícils, oberts a qualsevol rang. Sense pistes, una errada i fora. La teva puntuació ni se n'assabenta.",
+  "Unlock everything": "Desbloqueja-ho tot",
+  "Your coach: what you're strong at, what to work on, and practice for it": "El teu entrenador: en què ets fort, què has de treballar i pràctica per fer-ho",
+  "Rank streaks at every rank": "Ratxes de tots els rangs",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Ginys de la pantalla d'inici i de bloqueig, i el botó del Centre de Control",
+  "Home screen widgets and the Quick Settings tile": "Ginys de la pantalla d'inici i la icona de configuració ràpida",
+  "One payment and it's yours. No subscription.": "Un sol pagament i és teu. Sense subscripció.",
+  "Unlock for {price}": "Desbloqueja per {price}",
+  "Restore purchase": "Restaura la compra",
+  "Everything is unlocked. Thank you!": "Tot està desbloquejat. Gràcies!",
+  "The purchase didn't go through. You can try again.": "La compra no s'ha completat. Pots tornar-ho a provar.",
+  "No earlier purchase was found.": "No s'ha trobat cap compra anterior.",
+  "Your purchase is waiting for approval.": "La teva compra està pendent d'aprovació.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "El teu entrenador ja coneix els teus punts forts i febles. Prova una sessió de pràctica gratis.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Desbloqueja-ho tot per veure els teus punts forts i febles i practicar tant com vulguis.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "L'app és gratuïta, amb tots els problemes i el del dia. Un sol pagament desbloqueja l'entrenador, les ratxes de rang i els ginys."
 };

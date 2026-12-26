@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Po dveh napačnih poskusih pri isti potezi se namig pokaže sam. Po še dveh se pokaže puščica.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Uganka, ki jo zgrešiš ali rešiš z namigom, se vrne naslednji dan, nato čez 3, 7, 14 in 30 dni. Reši jo hitro in počaka dlje; zgreši jo in začne znova. Ta ponavljanja ne spremenijo tvojega ratinga.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Po približno 30 ugankah ti trener (pod Napredek) pokaže, v čem si močan in kaj vaditi. »Vadi šibke točke« ti da 10 premešanih ugank, večinoma iz tega, ne da bi povedal, katera je katera. Vaja šteje polovično za tvoj rating.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Nizi nazivov (pod Napredek): 15 ugank, vsaka težja od prejšnje, odprti pri vsakem nazivu. Brez namigov, ena napaka in izpadeš. Na rating ne vplivajo."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Nizi nazivov (pod Napredek): 15 ugank, vsaka težja od prejšnje, odprti pri vsakem nazivu. Brez namigov, ena napaka in izpadeš. Na rating ne vplivajo.",
+  "Unlock everything": "Odkleni vse",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Tvoj trener: tvoje močne točke, kaj izboljšati in vaja za to",
+  "Rank streaks at every rank": "Nizi pri vsakem nazivu",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Pripomočki za začetni in zaklenjeni zaslon ter gumb v Nadzornem središču",
+  "Home screen widgets and the Quick Settings tile": "Pripomočki za začetni zaslon in ploščica v Hitrih nastavitvah",
+  "One payment and it's yours. No subscription.": "Plačaš enkrat in je tvoje. Brez naročnine.",
+  "Unlock for {price}": "Odkleni za {price}",
+  "Restore purchase": "Obnovi nakup",
+  "Everything is unlocked. Thank you!": "Vse je odklenjeno. Hvala!",
+  "The purchase didn't go through. You can try again.": "Nakup ni uspel. Lahko poskusiš znova.",
+  "No earlier purchase was found.": "Prejšnjega nakupa ni bilo mogoče najti.",
+  "Your purchase is waiting for approval.": "Tvoj nakup čaka na odobritev.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Tvoj trener zdaj pozna tvoje močne in šibke točke. Preizkusi eno vadbo brezplačno.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Odkleni vse, da vidiš svoje močne in šibke točke in vadiš, kolikor želiš.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Aplikacija je brezplačna, z vsemi ugankami in dnevno uganko. Eno plačilo odklene trenerja, nize nazivov in pripomočke."
 };
