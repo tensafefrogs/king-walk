@@ -60,7 +60,7 @@ Three things in that search card work against King Walk today:
 
 ### 4. Decide the price model **(owner, the biggest lever)**
 
-**Decided 26 December 2026:** A, at $4.99, with no daily limit: the unlock opens the coach, rank streaks, widgets and the Control Center button. The steps are "Going free" in `ios/README.md`.
+**Decided 26 December 2026:** A, at $1.99, with no daily limit: the unlock opens the coach, rank streaks, widgets and the Control Center button. The steps are "Going free" in `ios/README.md`.
 
 
 Options, best guess first:

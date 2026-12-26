@@ -4,7 +4,7 @@ What's planned for King Walk, and what's on hold. Done features move out of this
 
 ## Next
 
-**App Store funnel (planned 8 December 2026).** Only 1.7% of the people who see King Walk on the App Store open its page; most apps get 6 to 12%. `ios/store/funnel-plan.md` has the plan: measure sales, a subtitle and first screenshots that say what the app does, ratings sooner, featuring and In-App Events, and the price. Decided 26 December 2026: free to download with a one-time $4.99 unlock and no daily limit. It's built and switched off; what's left is "Going free" in `ios/README.md`.
+**App Store funnel (planned 8 December 2026).** Only 1.7% of the people who see King Walk on the App Store open its page; most apps get 6 to 12%. `ios/store/funnel-plan.md` has the plan: measure sales, a subtitle and first screenshots that say what the app does, ratings sooner, featuring and In-App Events, and the price. Decided 26 December 2026: free to download with a one-time $1.99 unlock and no daily limit. It's built and switched off; what's left is "Going free" in `ios/README.md`.
 
 **Learning by playing (proposed; the owner's brief of 26 November 2026).** Move King Walk toward a coach you improve with
 just by playing, built only on methods with good research behind them, so the website can say so honestly. Nothing here

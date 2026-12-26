@@ -15,7 +15,7 @@ Fixes players wouldn't notice, tooling and store plumbing stay out (the git log 
 
 ### Built, not switched on (planned for 1.1; waits for the owner's go-ahead on price and release)
 
-- **King Walk becomes free to download, with one $4.99 unlock.** Every puzzle, reviews, the daily and its streak, hints, reminders, iCloud sync, Siri, Game Center and Play Games stay free, with no daily limit. The unlock opens the coach, rank streaks, and the widgets and Control Center button (on Android the widgets and Quick Settings tile). A free player gets one practice session when the coach is ready. Anyone who bought the iPhone and iPad app keeps everything. The website stays free and whole. Nothing changes for players until `first_free_build` (iOS) and `free` (Android) are set: "Going free" in `ios/README.md`.
+- **King Walk becomes free to download, with one $1.99 unlock.** Every puzzle, reviews, the daily and its streak, hints, reminders, iCloud sync, Siri, Game Center and Play Games stay free, with no daily limit. The unlock opens the coach, rank streaks, and the widgets and Control Center button (on Android the widgets and Quick Settings tile). A free player gets one practice session when the coach is ready. Anyone who bought the iPhone and iPad app keeps everything. The website stays free and whole. Nothing changes for players until `first_free_build` (iOS) and `free` (Android) are set: "Going free" in `ios/README.md`.
 
 ### Next app version (1.0.8: sent to TestFlight and the Android closed test 2026-12-23; not submitted to the App Store)
 

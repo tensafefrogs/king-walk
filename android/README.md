@@ -78,7 +78,7 @@ Edit `release.json` (version, track, notes) and push to `main`, as for the iOS a
 
 As on iOS (`ios/README.md`, "Going free"), the one-time unlock is built (`Store.kt`) and off until `"free": true` is in `release.json`. To switch, with the owner's go-ahead:
 
-1. In Play Console, make a one-time product with the ID **`unlock`** at $4.99 and activate it. Add the testers under Setup → License testing, so they can buy without paying.
+1. In Play Console, make a one-time product with the ID **`unlock`** at $1.99 and activate it. Add the testers under Setup → License testing, so they can buy without paying.
 2. Check the Families policy and content rating answers: the app now has a purchase in it.
 3. Set `"free": true` in `release.json`, build, and try buying, restoring and a refund on the internal track.
 4. Set the app's price to Free. **This can't be undone:** Google Play never lets a free app have a price again.
