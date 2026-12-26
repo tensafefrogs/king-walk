@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "ଗୋଟିଏ ଚାଲରେ ଦୁଇଥର ଭୁଲ ହେଲେ ସଙ୍କେତ ଆପେ ଆପେ ଆସେ। ଆଉ ଦୁଇଥର ଭୁଲ ହେଲେ ତୀର ମଧ୍ୟ ଦେଖାଯାଏ।",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "ଯେଉଁ ପଜଲ ତୁମେ ଛାଡ଼ିଦିଅ ବା ସଙ୍କେତ ନେଇ ସମାଧାନ କର, ତାହା ପରଦିନ ଫେରେ, ତା'ପରେ 3, 7, 14 ଓ 30 ଦିନ ପରେ। ଶୀଘ୍ର ସମାଧାନ କଲେ ଅଧିକ ଦିନ ଅପେକ୍ଷା କରେ; ଛାଡ଼ିଦେଲେ ପୁଣି ଆରମ୍ଭରୁ। ଏହି ପୁନରାବୃତ୍ତି ତୁମ ରେଟିଂ ବଦଳାଏ ନାହିଁ।",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "ପ୍ରାୟ 30ଟି ପଜଲ ପରେ ତୁମ କୋଚ (\"ପ୍ରଗତି\" ଭିତରେ) ଦେଖାନ୍ତି ତୁମେ କେଉଁଥିରେ ଦକ୍ଷ ଓ କେଉଁଥିରେ କାମ କରିବା ଦରକାର। \"ଦୁର୍ବଳ ଦିଗଗୁଡ଼ିକ ଅଭ୍ୟାସ କର\" ତୁମକୁ 10ଟି ମିଶ୍ରିତ ପଜଲ ଦିଏ, ଅଧିକାଂଶ ସେଥିରୁ, କେଉଁଟି କ'ଣ ନ କହି। ଅଭ୍ୟାସ ତୁମ ରେଟିଂରେ ଅଧା ଗଣାଯାଏ।",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "ର‍୍ୟାଙ୍କ ଷ୍ଟ୍ରିକ (\"ପ୍ରଗତି\" ଭିତରେ): 15ଟି ପଜଲ ଯାହା କ୍ରମେ କଠିନ ହୁଏ, ଯେକୌଣସି ର‍୍ୟାଙ୍କରେ ଖୋଲା। ସଙ୍କେତ ନାହିଁ, ଗୋଟିଏ ଭୁଲରେ ତୁମେ ବାହାର। ଏଗୁଡ଼ିକ ତୁମ ରେଟିଂକୁ ଛୁଏଁ ନାହିଁ।"
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "ର‍୍ୟାଙ୍କ ଷ୍ଟ୍ରିକ (\"ପ୍ରଗତି\" ଭିତରେ): 15ଟି ପଜଲ ଯାହା କ୍ରମେ କଠିନ ହୁଏ, ଯେକୌଣସି ର‍୍ୟାଙ୍କରେ ଖୋଲା। ସଙ୍କେତ ନାହିଁ, ଗୋଟିଏ ଭୁଲରେ ତୁମେ ବାହାର। ଏଗୁଡ଼ିକ ତୁମ ରେଟିଂକୁ ଛୁଏଁ ନାହିଁ।",
+  "Unlock everything": "ସବୁକିଛି ଅନଲକ କର",
+  "Your coach: what you're strong at, what to work on, and practice for it": "ତୁମ କୋଚ: ତୁମର ଶକ୍ତି, କାହା ଉପରେ କାମ କରିବ, ଆଉ ତା'ର ଅଭ୍ୟାସ",
+  "Rank streaks at every rank": "ସବୁ ର‍୍ୟାଙ୍କର ଷ୍ଟ୍ରିକ",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "ହୋମ ସ୍କ୍ରିନ ଓ ଲକ ସ୍କ୍ରିନ ୱିଜେଟ, ଆଉ କଣ୍ଟ୍ରୋଲ ସେଣ୍ଟର ବଟନ",
+  "Home screen widgets and the Quick Settings tile": "ହୋମ ସ୍କ୍ରିନ ୱିଜେଟ ଆଉ କ୍ୱିକ ସେଟିଂସ ଟାଇଲ",
+  "One payment and it's yours. No subscription.": "ଥରେ ପଇସା ଦିଅ, ଏହା ତୁମର। କୌଣସି ସବସ୍କ୍ରିପସନ ନାହିଁ।",
+  "Unlock for {price}": "{price}ରେ ଅନଲକ କର",
+  "Restore purchase": "କିଣାକୁ ଫେରାଇ ଆଣ",
+  "Everything is unlocked. Thank you!": "ସବୁକିଛି ଅନଲକ ହୋଇଗଲା। ଧନ୍ୟବାଦ!",
+  "The purchase didn't go through. You can try again.": "କିଣା ସମ୍ପୂର୍ଣ୍ଣ ହେଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରିପାର।",
+  "No earlier purchase was found.": "ଆଗର କୌଣସି କିଣା ମିଳିଲା ନାହିଁ।",
+  "Your purchase is waiting for approval.": "ତୁମ କିଣା ଅନୁମୋଦନ ଅପେକ୍ଷାରେ ଅଛି।",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "ତୁମ କୋଚ ଏବେ ତୁମର ଶକ୍ତି ଓ ଦୁର୍ବଳତା ଜାଣେ। ଗୋଟିଏ ଅଭ୍ୟାସ ମାଗଣାରେ କରି ଦେଖ।",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "ତୁମର ଶକ୍ତି ଓ ଦୁର୍ବଳତା ଦେଖିବାକୁ ଆଉ ଯେତେ ଇଚ୍ଛା ଅଭ୍ୟାସ କରିବାକୁ ସବୁକିଛି ଅନଲକ କର।",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "ଆପ୍ ମାଗଣା, ସବୁ ପଜଲ ଓ ଦୈନିକ ପଜଲ ସହ। ଥରେ ପଇସା ଦେଲେ କୋଚ, ର‍୍ୟାଙ୍କ ଷ୍ଟ୍ରିକ ଓ ୱିଜେଟ ଅନଲକ ହୁଏ।"
 };

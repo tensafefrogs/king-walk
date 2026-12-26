@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Dua kali salah di langkah yang sama, petunjuk muncul sendiri. Dua kali lagi, panahnya muncul.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Puzzle yang kamu lewatkan, atau selesaikan dengan petunjuk, muncul lagi besoknya, lalu setelah 3, 7, 14, dan 30 hari. Selesaikan dengan cepat dan ia menunggu lebih lama; lewatkan dan ia mulai lagi. Ulangan ini tidak mengubah ratingmu.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Setelah sekitar 30 puzzle, pelatihmu (di Progres) menunjukkan kekuatanmu dan apa yang perlu dilatih. \"Latih kelemahanku\" memberimu 10 puzzle campuran, kebanyakan dari situ, tanpa memberi tahu yang mana. Latihan dihitung setengah untuk ratingmu.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Runtunan pangkat (di Progres): 15 puzzle yang makin lama makin sulit, terbuka di pangkat mana pun. Tanpa petunjuk, sekali salah langsung gugur. Tidak memengaruhi ratingmu."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Runtunan pangkat (di Progres): 15 puzzle yang makin lama makin sulit, terbuka di pangkat mana pun. Tanpa petunjuk, sekali salah langsung gugur. Tidak memengaruhi ratingmu.",
+  "Unlock everything": "Buka semuanya",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Pelatihmu: apa kekuatanmu, apa yang perlu dilatih, dan latihannya",
+  "Rank streaks at every rank": "Runtunan di semua pangkat",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widget Layar Utama dan Layar Terkunci, serta tombol Pusat Kontrol",
+  "Home screen widgets and the Quick Settings tile": "Widget layar utama dan kotak Setelan Cepat",
+  "One payment and it's yours. No subscription.": "Bayar sekali dan jadi milikmu. Tanpa langganan.",
+  "Unlock for {price}": "Buka seharga {price}",
+  "Restore purchase": "Pulihkan pembelian",
+  "Everything is unlocked. Thank you!": "Semuanya sudah terbuka. Terima kasih!",
+  "The purchase didn't go through. You can try again.": "Pembelian tidak berhasil. Kamu bisa mencoba lagi.",
+  "No earlier purchase was found.": "Tidak ada pembelian sebelumnya.",
+  "Your purchase is waiting for approval.": "Pembelianmu menunggu persetujuan.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Pelatihmu sudah tahu kekuatan dan kelemahanmu. Coba satu sesi latihan gratis.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Buka semuanya untuk melihat kekuatan dan kelemahanmu dan berlatih sesering yang kamu mau.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Aplikasi ini gratis, dengan semua puzzle dan puzzle harian. Satu pembayaran membuka pelatih, runtunan pangkat, dan widget."
 };

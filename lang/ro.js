@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "După două încercări greșite la aceeași mutare apare singur un indiciu. După încă două apare și săgeata.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "O problemă pe care o ratezi sau o rezolvi cu indiciu revine a doua zi, apoi după 3, 7, 14 și 30 de zile. Rezolv-o repede și așteaptă mai mult; ratează și o ia de la capăt. Aceste recapitulări nu îți schimbă ratingul.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "După vreo 30 de probleme, antrenorul tău (la Progres) îți arată la ce ești bun și la ce ai de lucrat. „Exersează punctele slabe” îți dă 10 probleme amestecate, mai ales din acestea, fără să spună care e care. Antrenamentul contează pe jumătate pentru rating.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Serii de rang (la Progres): 15 probleme tot mai grele, deschise la orice rang. Fără indicii, o greșeală și ai ieșit. Nu îți afectează ratingul."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Serii de rang (la Progres): 15 probleme tot mai grele, deschise la orice rang. Fără indicii, o greșeală și ai ieșit. Nu îți afectează ratingul.",
+  "Unlock everything": "Deblochează tot",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Antrenorul tău: la ce ești bun, la ce mai ai de lucrat și exersare pentru asta",
+  "Rank streaks at every rank": "Serii la fiecare rang",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widgeturi pe ecranul principal și pe ecranul de blocare și butonul din Centrul de control",
+  "Home screen widgets and the Quick Settings tile": "Widgeturi pe ecranul de pornire și cardul din Setări rapide",
+  "One payment and it's yours. No subscription.": "Plătești o dată și e al tău. Fără abonament.",
+  "Unlock for {price}": "Deblochează cu {price}",
+  "Restore purchase": "Restaurează achiziția",
+  "Everything is unlocked. Thank you!": "Totul e deblocat. Mulțumim!",
+  "The purchase didn't go through. You can try again.": "Achiziția nu a reușit. Poți încerca din nou.",
+  "No earlier purchase was found.": "Nu s-a găsit nicio achiziție anterioară.",
+  "Your purchase is waiting for approval.": "Achiziția ta așteaptă aprobarea.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Antrenorul tău îți știe acum punctele tari și slabe. Încearcă o sesiune de exersare gratuit.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Deblochează tot ca să-ți vezi punctele tari și slabe și să exersezi cât vrei.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Aplicația e gratuită, cu toate problemele și problema zilei. O singură plată deblochează antrenorul, seriile de rang și widgeturile."
 };

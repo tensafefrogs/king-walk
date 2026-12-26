@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "ஒரே நகர்த்தலில் இரண்டு முறை தவறினால் குறிப்பு தானாகவே வரும். மேலும் இரண்டு முறை தவறினால் அம்புக்குறியும் தெரியும்.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "நீங்கள் தவறவிட்ட அல்லது குறிப்புடன் தீர்த்த புதிர் மறுநாள், பிறகு 3, 7, 14, 30 நாட்களுக்குப் பிறகு திரும்ப வரும். விரைவாகத் தீர்த்தால் நீண்ட நேரம் காத்திருக்கும்; தவறவிட்டால் மீண்டும் தொடக்கத்திலிருந்து. இந்த மறுபார்வைகள் உங்கள் ரேட்டிங்கை மாற்றாது.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "சுமார் 30 புதிர்களுக்குப் பிறகு உங்கள் பயிற்சியாளர் (முன்னேற்றம் பகுதியில்) நீங்கள் வலிமையானவற்றையும் மேம்படுத்த வேண்டியவற்றையும் காட்டுவார். “பலவீனங்களைப் பயிற்சி செய்” உங்களுக்கு 10 கலந்த புதிர்களைத் தரும், பெரும்பாலும் அவற்றிலிருந்து, எது எது என்று சொல்லாமல். பயிற்சி உங்கள் ரேட்டிங்கில் பாதியாகக் கணக்கிடப்படும்.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "நிலைத் தொடர்கள் (முன்னேற்றம் பகுதியில்): போகப் போகக் கடினமாகும் 15 புதிர்கள், எந்த நிலையிலும் திறந்திருக்கும். குறிப்புகள் இல்லை, ஒரு தவறு செய்தால் வெளியே. இவை உங்கள் ரேட்டிங்கைப் பாதிக்காது."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "நிலைத் தொடர்கள் (முன்னேற்றம் பகுதியில்): போகப் போகக் கடினமாகும் 15 புதிர்கள், எந்த நிலையிலும் திறந்திருக்கும். குறிப்புகள் இல்லை, ஒரு தவறு செய்தால் வெளியே. இவை உங்கள் ரேட்டிங்கைப் பாதிக்காது.",
+  "Unlock everything": "அனைத்தையும் திற",
+  "Your coach: what you're strong at, what to work on, and practice for it": "உங்கள் பயிற்சியாளர்: உங்கள் பலம், மேம்படுத்த வேண்டியவை, அதற்கான பயிற்சி",
+  "Rank streaks at every rank": "எல்லா நிலைகளிலும் நிலைத் தொடர்கள்",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "முகப்புத் திரை, பூட்டுத் திரை விட்ஜெட்கள், கட்டுப்பாட்டு மையப் பொத்தான்",
+  "Home screen widgets and the Quick Settings tile": "முகப்புத் திரை விட்ஜெட்கள், விரைவு அமைப்புகள் கட்டம்",
+  "One payment and it's yours. No subscription.": "ஒரு முறை பணம் செலுத்தினால் உங்களுடையது. சந்தா இல்லை.",
+  "Unlock for {price}": "திறக்க: {price}",
+  "Restore purchase": "வாங்கியதை மீட்டெடு",
+  "Everything is unlocked. Thank you!": "அனைத்தும் திறந்துவிட்டது. நன்றி!",
+  "The purchase didn't go through. You can try again.": "வாங்குதல் நிறைவேறவில்லை. மீண்டும் முயலலாம்.",
+  "No earlier purchase was found.": "முந்தைய வாங்குதல் எதுவும் இல்லை.",
+  "Your purchase is waiting for approval.": "உங்கள் வாங்குதல் ஒப்புதலுக்காகக் காத்திருக்கிறது.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "உங்கள் பலங்களும் பலவீனங்களும் இப்போது பயிற்சியாளருக்குத் தெரியும். ஒரு பயிற்சியை இலவசமாக முயன்று பாருங்கள்.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "உங்கள் பலங்களையும் பலவீனங்களையும் பார்க்கவும், விரும்பும் அளவு பயிற்சி செய்யவும் அனைத்தையும் திறங்கள்.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "செயலி இலவசம்: எல்லாப் புதிர்களும் தினசரி புதிரும் உண்டு. ஒரே கட்டணத்தில் பயிற்சியாளர், நிலைத் தொடர்கள், விட்ஜெட்கள் திறக்கும்."
 };

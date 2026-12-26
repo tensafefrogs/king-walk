@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "একই চালে দুবার ভুল হলে নিজে থেকেই একটা হিন্ট আসে। আরও দুবার ভুল হলে তীরটাও দেখা যায়।",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "যে পাজল মিস করো বা হিন্ট নিয়ে সমাধান করো, সেটা পরদিন ফিরে আসে, তারপর 3, 7, 14 আর 30 দিন পরে। তাড়াতাড়ি সমাধান করলে বেশি দিন পরে আসে; মিস করলে আবার শুরু থেকে। এই রিভিউগুলোতে তোমার রেটিং বদলায় না।",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "প্রায় 30টি পাজলের পর তোমার কোচ (অগ্রগতিতে) দেখায় তুমি কোথায় ভালো আর কী নিয়ে কাজ করতে হবে। “দুর্বল দিকগুলো অনুশীলন করো” তোমাকে 10টি মেশানো পাজল দেয়, বেশিরভাগই ওগুলো থেকে, কোনটা কী তা না বলে। অনুশীলন তোমার রেটিংয়ে অর্ধেক গোনা হয়।",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "র‍্যাঙ্ক স্ট্রিক (অগ্রগতিতে): 15টি পাজল, যা ক্রমেই কঠিন হয়, যেকোনো র‍্যাঙ্কে খেলা যায়। কোনো হিন্ট নেই, একটা মিস হলেই বাদ। এতে তোমার রেটিং বদলায় না।"
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "র‍্যাঙ্ক স্ট্রিক (অগ্রগতিতে): 15টি পাজল, যা ক্রমেই কঠিন হয়, যেকোনো র‍্যাঙ্কে খেলা যায়। কোনো হিন্ট নেই, একটা মিস হলেই বাদ। এতে তোমার রেটিং বদলায় না।",
+  "Unlock everything": "সব আনলক করো",
+  "Your coach: what you're strong at, what to work on, and practice for it": "তোমার কোচ: কোথায় তুমি ভালো, কোথায় কাজ দরকার, আর তার অনুশীলন",
+  "Rank streaks at every rank": "সব র‍্যাঙ্কের স্ট্রিক",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "হোম স্ক্রিন ও লক স্ক্রিন উইজেট, আর কন্ট্রোল সেন্টার বোতাম",
+  "Home screen widgets and the Quick Settings tile": "হোম স্ক্রিন উইজেট আর কুইক সেটিংস টাইল",
+  "One payment and it's yours. No subscription.": "একবার টাকা দিলেই তোমার। কোনো সাবস্ক্রিপশন নেই।",
+  "Unlock for {price}": "{price} দিয়ে আনলক করো",
+  "Restore purchase": "আগের কেনা ফিরিয়ে আনো",
+  "Everything is unlocked. Thank you!": "সব আনলক হয়েছে। ধন্যবাদ!",
+  "The purchase didn't go through. You can try again.": "কেনা সম্পূর্ণ হয়নি। আবার চেষ্টা করতে পারো।",
+  "No earlier purchase was found.": "আগের কোনো কেনা পাওয়া যায়নি।",
+  "Your purchase is waiting for approval.": "তোমার কেনাটি অনুমোদনের অপেক্ষায় আছে।",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "তোমার কোচ এখন তোমার জোর আর দুর্বলতা জানে। একটি অনুশীলন সেশন বিনামূল্যে করে দেখো।",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "তোমার জোর আর দুর্বলতা দেখতে এবং যত খুশি অনুশীলন করতে সব আনলক করো।",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "অ্যাপটি বিনামূল্যে, সব পাজল আর দৈনিক পাজলসহ। একবার টাকা দিলে কোচ, র‍্যাঙ্ক স্ট্রিক আর উইজেট আনলক হয়।"
 };

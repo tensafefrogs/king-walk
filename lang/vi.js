@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Sai hai lần ở cùng một nước, gợi ý sẽ tự hiện ra. Sai thêm hai lần nữa thì mũi tên hiện ra.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Câu đố bạn bỏ lỡ, hoặc giải nhờ gợi ý, sẽ quay lại vào hôm sau, rồi sau 3, 7, 14 và 30 ngày. Giải nhanh thì nó chờ lâu hơn; bỏ lỡ thì bắt đầu lại. Những lần ôn này không làm thay đổi điểm của bạn.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Sau khoảng 30 câu đố, huấn luyện viên của bạn (trong mục Tiến trình) cho biết bạn mạnh ở đâu và cần luyện gì. \"Luyện điểm yếu\" cho bạn 10 câu đố trộn lẫn, phần lớn từ những dạng đó, mà không nói câu nào là dạng gì. Luyện tập chỉ tính một nửa vào điểm của bạn.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Chuỗi cấp bậc (trong mục Tiến trình): 15 câu đố khó dần, mở ở mọi cấp bậc. Không gợi ý, sai một lần là bị loại. Không ảnh hưởng đến điểm của bạn."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Chuỗi cấp bậc (trong mục Tiến trình): 15 câu đố khó dần, mở ở mọi cấp bậc. Không gợi ý, sai một lần là bị loại. Không ảnh hưởng đến điểm của bạn.",
+  "Unlock everything": "Mở khóa tất cả",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Huấn luyện viên: điểm mạnh, điều cần rèn thêm và bài luyện cho điều đó",
+  "Rank streaks at every rank": "Chuỗi ở mọi cấp bậc",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Tiện ích trên Màn hình chính và Màn hình khóa, cùng nút trong Trung tâm điều khiển",
+  "Home screen widgets and the Quick Settings tile": "Tiện ích trên màn hình chính và ô Cài đặt nhanh",
+  "One payment and it's yours. No subscription.": "Trả một lần là của bạn. Không cần đăng ký.",
+  "Unlock for {price}": "Mở khóa với giá {price}",
+  "Restore purchase": "Khôi phục giao dịch mua",
+  "Everything is unlocked. Thank you!": "Đã mở khóa tất cả. Cảm ơn bạn!",
+  "The purchase didn't go through. You can try again.": "Giao dịch mua không thành công. Bạn có thể thử lại.",
+  "No earlier purchase was found.": "Không tìm thấy giao dịch mua trước đây.",
+  "Your purchase is waiting for approval.": "Giao dịch mua của bạn đang chờ phê duyệt.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Huấn luyện viên đã biết điểm mạnh và điểm yếu của bạn. Hãy thử miễn phí một buổi luyện.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Mở khóa tất cả để xem điểm mạnh, điểm yếu và luyện tập bao nhiêu tùy thích.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Ứng dụng miễn phí, có mọi câu đố và câu đố hằng ngày. Trả một lần để mở khóa huấn luyện viên, chuỗi cấp bậc và tiện ích."
 };

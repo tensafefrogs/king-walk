@@ -108,12 +108,15 @@ def check(cfg, kind):
     if not isinstance(cfg, dict): return [f'{kind}.json: should be an object']
     if not re.fullmatch(r'\d+\.\d+(\.\d+)?', str(cfg.get('version', ''))):
         problems.append(f'version: "{cfg.get("version")}" should look like 1.0.5')
+    free = cfg.get('first_free_build')
+    if free is not None and not (isinstance(free, str) and re.fullmatch(r'\d{10}', free)):
+        problems.append('first_free_build: a build number as text, like "2701150000" (yyMMddHHmm), or leave it out while the app has a price')
     if kind == 'beta':
-        _keys('beta.json', cfg, {'version', 'xcode27', 'testflight', 'note'}, problems)
+        _keys('beta.json', cfg, {'version', 'first_free_build', 'xcode27', 'testflight', 'note'}, problems)
         if not isinstance(cfg.get('testflight'), dict): problems.append('testflight: beta.json needs its TestFlight groups')
     else:
         # a renamed "app_store" (app_store_next, app_store_held...) holds a version back: kept, not read
-        known = {'version', 'xcode27', 'build', 'testflight', 'app_store', 'release_now', 'note'}
+        known = {'version', 'first_free_build', 'xcode27', 'build', 'testflight', 'app_store', 'release_now', 'note'}
         _keys('release.json', {k: v for k, v in cfg.items() if not k.startswith('app_store_')}, known, problems)
         _bool('release.json', cfg, ['xcode27', 'build', 'release_now'], problems)
         if cfg.get('app_store') is not None: _app_store('app_store', cfg['app_store'], problems)

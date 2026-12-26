@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "ಒಂದೇ ನಡೆಯಲ್ಲಿ ಎರಡು ಬಾರಿ ತಪ್ಪಾದರೆ ಸುಳಿವು ತಾನಾಗಿಯೇ ಕಾಣಿಸುತ್ತದೆ. ಇನ್ನೆರಡು ಬಾರಿ ತಪ್ಪಾದರೆ ಬಾಣವೂ ಕಾಣಿಸುತ್ತದೆ.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "ನೀವು ತಪ್ಪಿದ ಅಥವಾ ಸುಳಿವಿನೊಂದಿಗೆ ಬಿಡಿಸಿದ ಒಗಟು ಮರುದಿನ, ನಂತರ 3, 7, 14 ಮತ್ತು 30 ದಿನಗಳ ನಂತರ ಮರಳಿ ಬರುತ್ತದೆ. ಬೇಗ ಬಿಡಿಸಿದರೆ ಹೆಚ್ಚು ಕಾಯುತ್ತದೆ; ತಪ್ಪಿದರೆ ಮತ್ತೆ ಆರಂಭದಿಂದ. ಈ ಪುನರಾವರ್ತನೆಗಳು ನಿಮ್ಮ ರೇಟಿಂಗ್ ಅನ್ನು ಬದಲಾಯಿಸುವುದಿಲ್ಲ.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "ಸುಮಾರು 30 ಒಗಟುಗಳ ನಂತರ ನಿಮ್ಮ ಕೋಚ್ (ಪ್ರಗತಿ ವಿಭಾಗದಲ್ಲಿ) ನೀವು ಯಾವುದರಲ್ಲಿ ಬಲಶಾಲಿ, ಯಾವುದನ್ನು ಸುಧಾರಿಸಬೇಕು ಎಂದು ತೋರಿಸುತ್ತಾರೆ. “ದುರ್ಬಲ ಅಂಶಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ” ನಿಮಗೆ 10 ಬೆರೆತ ಒಗಟುಗಳನ್ನು ಕೊಡುತ್ತದೆ, ಹೆಚ್ಚಾಗಿ ಅವುಗಳಿಂದ, ಯಾವುದು ಯಾವುದು ಎಂದು ಹೇಳದೆ. ಅಭ್ಯಾಸವು ನಿಮ್ಮ ರೇಟಿಂಗ್‌ಗೆ ಅರ್ಧದಷ್ಟು ಎಣಿಕೆಯಾಗುತ್ತದೆ.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "ಶ್ರೇಣಿ ಸರಣಿಗಳು (ಪ್ರಗತಿ ವಿಭಾಗದಲ್ಲಿ): ಮುಂದೆ ಹೋದಂತೆ ಕಠಿಣವಾಗುವ 15 ಒಗಟುಗಳು, ಯಾವುದೇ ಶ್ರೇಣಿಯಲ್ಲಿ ಆಡಬಹುದು. ಸುಳಿವುಗಳಿಲ್ಲ, ಒಂದು ತಪ್ಪು ಮಾಡಿದರೆ ಹೊರಗೆ. ಇವು ನಿಮ್ಮ ರೇಟಿಂಗ್ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವುದಿಲ್ಲ."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "ಶ್ರೇಣಿ ಸರಣಿಗಳು (ಪ್ರಗತಿ ವಿಭಾಗದಲ್ಲಿ): ಮುಂದೆ ಹೋದಂತೆ ಕಠಿಣವಾಗುವ 15 ಒಗಟುಗಳು, ಯಾವುದೇ ಶ್ರೇಣಿಯಲ್ಲಿ ಆಡಬಹುದು. ಸುಳಿವುಗಳಿಲ್ಲ, ಒಂದು ತಪ್ಪು ಮಾಡಿದರೆ ಹೊರಗೆ. ಇವು ನಿಮ್ಮ ರೇಟಿಂಗ್ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವುದಿಲ್ಲ.",
+  "Unlock everything": "ಎಲ್ಲವನ್ನೂ ಅನ್‌ಲಾಕ್ ಮಾಡಿ",
+  "Your coach: what you're strong at, what to work on, and practice for it": "ನಿಮ್ಮ ಕೋಚ್: ನಿಮ್ಮ ಬಲ, ಸುಧಾರಿಸಬೇಕಾದದ್ದು ಮತ್ತು ಅದಕ್ಕೆ ಅಭ್ಯಾಸ",
+  "Rank streaks at every rank": "ಪ್ರತಿ ಶ್ರೇಣಿಯ ಸರಣಿಗಳು",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "ಹೋಮ್ ಸ್ಕ್ರೀನ್ ಮತ್ತು ಲಾಕ್ ಸ್ಕ್ರೀನ್ ವಿಜೆಟ್‌ಗಳು, ಮತ್ತು ಕಂಟ್ರೋಲ್ ಸೆಂಟರ್ ಬಟನ್",
+  "Home screen widgets and the Quick Settings tile": "ಹೋಮ್ ಸ್ಕ್ರೀನ್ ವಿಜೆಟ್‌ಗಳು ಮತ್ತು ಕ್ವಿಕ್ ಸೆಟ್ಟಿಂಗ್ಸ್ ಟೈಲ್",
+  "One payment and it's yours. No subscription.": "ಒಮ್ಮೆ ಪಾವತಿಸಿ, ಅದು ನಿಮ್ಮದು. ಚಂದಾದಾರಿಕೆ ಇಲ್ಲ.",
+  "Unlock for {price}": "{price} ಗೆ ಅನ್‌ಲಾಕ್ ಮಾಡಿ",
+  "Restore purchase": "ಖರೀದಿ ಮರಳಿ ಪಡೆಯಿರಿ",
+  "Everything is unlocked. Thank you!": "ಎಲ್ಲವೂ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ. ಧನ್ಯವಾದಗಳು!",
+  "The purchase didn't go through. You can try again.": "ಖರೀದಿ ಪೂರ್ಣಗೊಳ್ಳಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಬಹುದು.",
+  "No earlier purchase was found.": "ಹಿಂದಿನ ಖರೀದಿ ಸಿಗಲಿಲ್ಲ.",
+  "Your purchase is waiting for approval.": "ನಿಮ್ಮ ಖರೀದಿ ಅನುಮೋದನೆಗೆ ಕಾಯುತ್ತಿದೆ.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "ನಿಮ್ಮ ಕೋಚ್‌ಗೆ ಈಗ ನಿಮ್ಮ ಬಲ ಮತ್ತು ದೌರ್ಬಲ್ಯಗಳು ತಿಳಿದಿವೆ. ಒಂದು ಅಭ್ಯಾಸವನ್ನು ಉಚಿತವಾಗಿ ಪ್ರಯತ್ನಿಸಿ.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "ನಿಮ್ಮ ಬಲ ಮತ್ತು ದೌರ್ಬಲ್ಯಗಳನ್ನು ನೋಡಲು ಮತ್ತು ಬೇಕಾದಷ್ಟು ಅಭ್ಯಾಸ ಮಾಡಲು ಎಲ್ಲವನ್ನೂ ಅನ್‌ಲಾಕ್ ಮಾಡಿ.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "ಆ್ಯಪ್ ಉಚಿತ, ಎಲ್ಲಾ ಒಗಟುಗಳು ಮತ್ತು ದೈನಂದಿನ ಒಗಟಿನೊಂದಿಗೆ. ಒಂದೇ ಪಾವತಿ ಕೋಚ್, ಶ್ರೇಣಿ ಸರಣಿಗಳು ಮತ್ತು ವಿಜೆಟ್‌ಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡುತ್ತದೆ."
 };

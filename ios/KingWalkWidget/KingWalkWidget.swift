@@ -22,7 +22,10 @@ struct ProgressEntry: TimelineEntry {
 struct ProgressProvider: TimelineProvider {
     func placeholder(in context: Context) -> ProgressEntry { ProgressEntry(date: Date(), progress: .sample) }
     func getSnapshot(in context: Context, completion: @escaping (ProgressEntry) -> Void) {
-        completion(ProgressEntry(date: Date(), progress: Progress.load() ?? (context.isPreview ? .sample : nil)))
+        let progress = Progress.load()
+        // the widget gallery shows what the widget looks like, also before there's any progress or the unlock
+        let sample = context.isPreview && (progress == nil || progress?.lockedText != nil)
+        completion(ProgressEntry(date: Date(), progress: sample ? .sample : progress))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<ProgressEntry>) -> Void) {
         // The app reloads the widgets when the player finishes a puzzle; on their own, they only change at midnight,
@@ -80,12 +83,14 @@ struct ProgressWidgetView: View {
 
     var body: some View {
         content
-            .widgetURL(entry.progress.map { $0.dailySolved(on: entry.date) } == false ? Daily.url : nil)
+            .widgetURL(entry.progress?.lockedText != nil ? Daily.unlockURL : entry.progress.map { $0.dailySolved(on: entry.date) } == false ? Daily.url : nil)
             .widgetBackground(family.isAccessory ? AnyView(Color.clear) : AnyView(Palette.backdrop()))
     }
 
     @ViewBuilder private var content: some View {
-        if let p = entry.progress {
+        if let locked = entry.progress?.lockedText {
+            LockedView(text: locked, compact: family.isAccessory)
+        } else if let p = entry.progress {
             switch family {
             case .accessoryCircular: CircularView(p: p)
             case .accessoryRectangular: RectangularView(p: p)
@@ -285,6 +290,26 @@ struct EmptyStateView: View {
     }
 }
 
+/// Either widget in the free app: tapping it opens the unlock
+struct LockedView: View {
+    let text: String
+    let compact: Bool
+    var body: some View {
+        if compact {
+            Label(text, systemImage: "lock.fill").font(.system(size: 13, weight: .semibold, design: .rounded)).minimumScaleFactor(0.6)
+        } else {
+            VStack(alignment: .leading, spacing: 6) {
+                PieceBadge(piece: "k")
+                Spacer()
+                Text("King Walk").font(Brand.number(19)).foregroundColor(Palette.cream)
+                Label(text, systemImage: "lock.fill").font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .foregroundColor(Palette.gold).lineLimit(3).minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
 // MARK: The daily puzzle widget
 
 /// Today's puzzle: its number and day, done or waiting, and the daily streak. Big and plain, so it reads from across
@@ -305,6 +330,16 @@ struct DailyWidgetView: View {
     let entry: ProgressEntry
 
     var body: some View {
+        if let locked = entry.progress?.lockedText {
+            LockedView(text: locked, compact: family.isAccessory)
+                .widgetURL(Daily.unlockURL)
+                .widgetBackground(family.isAccessory ? AnyView(Color.clear) : AnyView(Palette.backdrop()))
+        } else {
+            daily
+        }
+    }
+
+    @ViewBuilder private var daily: some View {
         let p = entry.progress, n = Daily.number(entry.date)
         let done = p?.dailySolved(on: entry.date) ?? false, streak = p?.dailyStreakNow(on: entry.date) ?? 0
         let status = done ? (p?.dailyDoneText ?? "Today's puzzle: done") : (p?.dailyTodoText ?? "Today's puzzle is ready")
@@ -587,7 +622,7 @@ struct BoardView: View {
 struct DailyControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "KingWalkDailyControl") {
-            ControlWidgetButton(action: OpenDailyIntent()) {
+            ControlWidgetButton(action: OpenDailyControlIntent()) {
                 Label("Daily puzzle", systemImage: "calendar")
             }
         }

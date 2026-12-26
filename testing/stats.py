@@ -108,6 +108,8 @@ def main():
     section('Spaced repetition (reviews finished, by step: 0 is the 1-day review, 4 the 30-day one)',
             [(f'step {k}: {w}', f'review/{w}/{k}') for k in range(5) for w in ('up', 'same', 'reset', 'learned') if w != 'learned' or k == 4])
     section('Help (times used; the game counts milestones, not every puzzle, so compare these over time)', [('first hint', 'hint/1'), ('second hint', 'hint/2'), ('first hint, by itself after 2 wrong tries', 'hint/auto/1'), ('second hint, by itself', 'hint/auto/2'), ('answer shown', 'answer')])
+    section('The unlock (the free apps)', [(f'shown: {w}', f'store/shown/{w}') for w in ('coach', 'streak', 'practice', 'widget', 'control', 'settings')]
+            + [('buy tapped', 'store/buy'), ('bought (of new players)', 'store/bought', 'start'), ('failed', 'store/failed', 'store/buy'), ('restored', 'store/restored')])
     section('Sharing', [('progress', 'share'), ('daily result', 'share/daily'), ('an achievement', 'share/award'), ('placement', 'share/placed')])
     section('Settings and other', [(e, e) for e in ('mode/easy', 'mode/normal', 'mode/hard', 'remind/8', 'remind/12', 'remind/18', 'remind/20', 'remind/off',
         'lefty-on', 'sound-off', 'haptics-off', 'gamecenter', 'rate-ask', 'rate-ask/placed', 'rate-ask/daily', 'rate-ask/solved', 'fold/table', 'fold/book', 'save-code/copy', 'save-code/load', 'icloud/newer', 'reset', 'tip/closed', 'app-promo')])

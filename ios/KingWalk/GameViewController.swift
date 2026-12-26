@@ -57,8 +57,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         // what the app offers the page, read by APP in index.html. platform is for the analytics event platform/<name>
         // (an iPad app on a Mac reports an iPad otherwise)
         let platform = ProcessInfo.processInfo.isiOSAppOnMac ? "mac" : UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
+        let store = Store.shared.isOn ? ",store:{full:\(Store.shared.fullLiteral)}" : ""   // the one-time unlock, once the app is free
         // channel: TestFlight's stats are counted apart from the App Store's (testers aren't players: index.html, TRACK_PREFIX)
-        content.addUserScript(WKUserScript(source: "window.kingWalkApp={platform:'\(platform)',channel:'\(Self.channel)',gameCenter:true,widget:true,reminders:true};",
+        content.addUserScript(WKUserScript(source: "window.kingWalkApp={platform:'\(platform)',channel:'\(Self.channel)',gameCenter:true,widget:true,reminders:true\(store)};",
                                            injectionTime: .atDocumentStart, forMainFrameOnly: true))
         // feel like an app: no pinch zoom, no text selection or long-press callouts (except in the save code box).
         // The viewport also carries the Larger Text scale (kingWalkViewport, below): the page is laid out at the web view's
@@ -78,6 +79,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         NotificationCenter.default.addObserver(self, selector: #selector(textSizeChanged),
                                                name: UIContentSizeCategory.didChangeNotification, object: nil)
         webView.load(URLRequest(url: startURL))
+        Store.shared.onAnswer = { [weak self] answer in self?.sendStore(answer) }
+        Store.shared.start()
         GameCenter.shared.presenter = self
         GameCenter.shared.signIn()
         NotificationCenter.default.addObserver(self, selector: #selector(openRequested), name: Launch.notification, object: nil)
@@ -103,6 +106,15 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     private func sendCloudSave(_ save: String) {
         guard pageReady, let literal = SaveStore.jsonLiteral([save]) else { return }
         webView.evaluateJavaScript("window.kingWalkCloud&&kingWalkCloud(\(literal)[0])")
+    }
+
+    /// what the App Store said about the unlock (kingWalkStore in index.html). The latest is kept until the page is ready
+    private var storeAnswer: [String: Any]?
+    private func sendStore(_ answer: [String: Any]) {
+        guard pageReady else { storeAnswer = answer; return }
+        storeAnswer = nil
+        guard let literal = SaveStore.jsonLiteral([answer]) else { return }
+        webView.evaluateJavaScript("window.kingWalkStore&&kingWalkStore(\(literal)[0])")
     }
 
     // MARK: Opening a part of the game (Launch, in Shared/Progress.swift)
@@ -214,10 +226,13 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
             if let board = body["board"] as? String, let value = body["value"] as? Int { GameCenter.shared.submit(board: board, value: value) }
         case "achieve":
             if let id = body["id"] as? String { GameCenter.shared.achieve(id) }
+        case "store":
+            if let action = body["action"] as? String { Store.shared.handle(action) }
         case "gamecenter":
             GameCenter.shared.showDashboard()
         case "ready":
             pageReady = true
+            if let answer = storeAnswer { sendStore(answer) }
             openRequested()
             saves.offerCloud()          // iCloud may have changed while the page loaded
         case "reminders":

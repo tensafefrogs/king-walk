@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "ഒരേ നീക്കത്തിൽ രണ്ടു തവണ തെറ്റിയാൽ ഒരു സൂചന തനിയെ വരും. രണ്ടു തവണ കൂടി തെറ്റിയാൽ അമ്പടയാളവും കാണാം.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "നഷ്ടമായതോ സൂചനയോടെ പരിഹരിച്ചതോ ആയ പസിൽ പിറ്റേന്നും, പിന്നെ 3, 7, 14, 30 ദിവസങ്ങൾക്ക് ശേഷവും തിരിച്ചുവരും. വേഗം പരിഹരിച്ചാൽ കൂടുതൽ കാത്തിരിക്കും; നഷ്ടമായാൽ വീണ്ടും തുടക്കം മുതൽ. ഈ ആവർത്തനങ്ങൾ നിങ്ങളുടെ റേറ്റിങ് മാറ്റില്ല.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "ഏകദേശം 30 പസിലുകൾക്ക് ശേഷം നിങ്ങളുടെ കോച്ച് (പുരോഗതിയിൽ) നിങ്ങൾ മിടുക്കരായതും മെച്ചപ്പെടുത്തേണ്ടതും കാണിക്കും. “ദുർബലമായവ പരിശീലിക്കൂ” നിങ്ങൾക്ക് 10 കലർന്ന പസിലുകൾ തരും, കൂടുതലും അവയിൽ നിന്ന്, ഏതെന്ന് പറയാതെ. പരിശീലനം നിങ്ങളുടെ റേറ്റിങ്ങിൽ പകുതിയേ കണക്കാക്കൂ.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "റാങ്ക് സ്ട്രീക്കുകൾ (\"പുരോഗതി\"യിൽ): ഒന്നിനൊന്ന് കടുപ്പം കൂടുന്ന 15 പസിലുകൾ, ഏത് റാങ്കിലും കളിക്കാം. സൂചനകളില്ല, ഒരു പിഴവിൽ പുറത്ത്. ഇവ നിങ്ങളുടെ റേറ്റിങ്ങിനെ ബാധിക്കില്ല."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "റാങ്ക് സ്ട്രീക്കുകൾ (\"പുരോഗതി\"യിൽ): ഒന്നിനൊന്ന് കടുപ്പം കൂടുന്ന 15 പസിലുകൾ, ഏത് റാങ്കിലും കളിക്കാം. സൂചനകളില്ല, ഒരു പിഴവിൽ പുറത്ത്. ഇവ നിങ്ങളുടെ റേറ്റിങ്ങിനെ ബാധിക്കില്ല.",
+  "Unlock everything": "എല്ലാം അൺലോക്ക് ചെയ്യൂ",
+  "Your coach: what you're strong at, what to work on, and practice for it": "നിങ്ങളുടെ കോച്ച്: നിങ്ങളുടെ ശക്തി, മെച്ചപ്പെടേണ്ടത്, അതിനുള്ള പരിശീലനം",
+  "Rank streaks at every rank": "എല്ലാ റാങ്കിലെയും സ്ട്രീക്കുകൾ",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "ഹോം സ്ക്രീൻ, ലോക്ക് സ്ക്രീൻ വിജറ്റുകൾ, കൺട്രോൾ സെന്റർ ബട്ടൺ",
+  "Home screen widgets and the Quick Settings tile": "ഹോം സ്ക്രീൻ വിജറ്റുകളും ക്വിക്ക് സെറ്റിങ്സ് ടൈലും",
+  "One payment and it's yours. No subscription.": "ഒരിക്കൽ പണമടച്ചാൽ നിങ്ങളുടേത്. സബ്സ്ക്രിപ്ഷൻ ഇല്ല.",
+  "Unlock for {price}": "{price} നൽകി അൺലോക്ക് ചെയ്യൂ",
+  "Restore purchase": "വാങ്ങിയത് വീണ്ടെടുക്കൂ",
+  "Everything is unlocked. Thank you!": "എല്ലാം അൺലോക്ക് ആയി. നന്ദി!",
+  "The purchase didn't go through. You can try again.": "വാങ്ങൽ പൂർത്തിയായില്ല. വീണ്ടും ശ്രമിക്കാം.",
+  "No earlier purchase was found.": "മുമ്പ് വാങ്ങിയതായി കണ്ടെത്തിയില്ല.",
+  "Your purchase is waiting for approval.": "നിങ്ങളുടെ വാങ്ങൽ അനുമതി കാത്തിരിക്കുന്നു.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "നിങ്ങളുടെ ശക്തിയും ദൗർബല്യങ്ങളും ഇപ്പോൾ കോച്ചിന് അറിയാം. ഒരു പരിശീലനം സൗജന്യമായി പരീക്ഷിക്കൂ.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "നിങ്ങളുടെ ശക്തിയും ദൗർബല്യങ്ങളും കാണാനും ഇഷ്ടമുള്ളത്ര പരിശീലിക്കാനും എല്ലാം അൺലോക്ക് ചെയ്യൂ.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "ആപ്പ് സൗജന്യമാണ്, എല്ലാ പസിലുകളും ഡെയ്‌ലി പസിലും ഉണ്ട്. ഒറ്റത്തവണ പണമടച്ചാൽ കോച്ച്, റാങ്ക് സ്ട്രീക്കുകൾ, വിജറ്റുകൾ എന്നിവ അൺലോക്ക് ആകും."
 };

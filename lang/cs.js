@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Po dvou chybných pokusech u stejného tahu se nápověda ukáže sama. Po dalších dvou se objeví šipka.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Úloha, kterou nevyřešíš nebo vyřešíš s nápovědou, se vrátí další den, pak za 3, 7, 14 a 30 dní. Vyřešíš ji rychle a počká déle; nevyřešíš ji a začne znovu. Tato opakování nemění tvůj rating.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Asi po 30 úlohách ti trenér (v sekci Postup) ukáže tvé silné stránky a na čem pracovat. „Trénovat slabá místa“ ti dá 10 promíchaných úloh, hlavně z nich, aniž by řekl, která je která. Trénink se do ratingu počítá napůl.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Série hodností (v sekci Postup): 15 úloh, které jsou čím dál těžší, otevřené v každé hodnosti. Bez nápověd, jedna chyba a končíš. Rating neovlivňují."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Série hodností (v sekci Postup): 15 úloh, které jsou čím dál těžší, otevřené v každé hodnosti. Bez nápověd, jedna chyba a končíš. Rating neovlivňují.",
+  "Unlock everything": "Odemknout vše",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Tvůj trenér: v čem jsi dobrý, na čem pracovat a k tomu trénink",
+  "Rank streaks at every rank": "Série na všech hodnostech",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widgety na ploše a zamknuté obrazovce a tlačítko v Ovládacím centru",
+  "Home screen widgets and the Quick Settings tile": "Widgety na ploše a dlaždice v Rychlém nastavení",
+  "One payment and it's yours. No subscription.": "Zaplatíš jednou a je to tvoje. Žádné předplatné.",
+  "Unlock for {price}": "Odemknout za {price}",
+  "Restore purchase": "Obnovit nákup",
+  "Everything is unlocked. Thank you!": "Všechno je odemčené. Děkujeme!",
+  "The purchase didn't go through. You can try again.": "Nákup se nepodařil. Můžeš to zkusit znovu.",
+  "No earlier purchase was found.": "Žádný dřívější nákup se nenašel.",
+  "Your purchase is waiting for approval.": "Tvůj nákup čeká na schválení.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Tvůj trenér už zná tvé silné a slabé stránky. Vyzkoušej jeden trénink zdarma.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Odemkni vše a uvidíš své silné a slabé stránky a můžeš trénovat, kolik chceš.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Aplikace je zdarma, se všemi úlohami i úlohou dne. Jedna platba odemkne trenéra, série hodností a widgety."
 };

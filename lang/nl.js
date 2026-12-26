@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Na twee foute pogingen bij dezelfde zet komt er vanzelf een tip. Na nog twee zie je de pijl.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Een puzzel die je mist of met een tip oplost, komt de volgende dag terug, daarna na 3, 7, 14 en 30 dagen. Los je hem snel op, dan wacht hij langer; mis je hem, dan begint hij opnieuw. Deze herhalingen veranderen je rating niet.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Na ongeveer 30 puzzels laat je coach (onder Voortgang) zien waar je sterk in bent en waar je aan moet werken. 'Oefen mijn zwakke punten' geeft je 10 gemengde puzzels, vooral daaruit, zonder te zeggen welke welke is. Oefenen telt voor de helft mee voor je rating.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rangreeksen (onder Voortgang): 15 puzzels die steeds moeilijker worden, open bij elke rang. Geen hints, één fout en je ligt eruit. Je rating merkt er niks van."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rangreeksen (onder Voortgang): 15 puzzels die steeds moeilijker worden, open bij elke rang. Geen hints, één fout en je ligt eruit. Je rating merkt er niks van.",
+  "Unlock everything": "Alles ontgrendelen",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Je coach: waar je sterk in bent, waar je aan moet werken en oefening daarvoor",
+  "Rank streaks at every rank": "Reeksen op elke rang",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widgets voor het begin- en toegangsscherm en de knop in het bedieningspaneel",
+  "Home screen widgets and the Quick Settings tile": "Widgets voor het startscherm en de tegel in Snelle instellingen",
+  "One payment and it's yours. No subscription.": "Eén keer betalen en het is van jou. Geen abonnement.",
+  "Unlock for {price}": "Ontgrendelen voor {price}",
+  "Restore purchase": "Aankoop herstellen",
+  "Everything is unlocked. Thank you!": "Alles is ontgrendeld. Bedankt!",
+  "The purchase didn't go through. You can try again.": "De aankoop is niet gelukt. Je kunt het opnieuw proberen.",
+  "No earlier purchase was found.": "Geen eerdere aankoop gevonden.",
+  "Your purchase is waiting for approval.": "Je aankoop wacht op goedkeuring.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Je coach kent nu je sterke en zwakke punten. Probeer één oefensessie gratis.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Ontgrendel alles om je sterke en zwakke punten te zien en zoveel te oefenen als je wilt.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "De app is gratis, met alle puzzels en de puzzel van de dag. Eén betaling ontgrendelt de coach, de rangreeksen en de widgets."
 };

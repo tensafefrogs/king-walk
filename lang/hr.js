@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Nakon dva pogrešna pokušaja na istom potezu savjet se pojavi sam. Nakon još dva pojavi se i strelica.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Zadatak koji promašiš ili riješiš uz savjet vraća se sljedeći dan, pa nakon 3, 7, 14 i 30 dana. Riješiš li ga brzo, čeka dulje; promašiš li ga, kreće ispočetka. Ta ponavljanja ne mijenjaju tvoj rejting.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Nakon otprilike 30 zadataka trener (pod Napredak) pokazuje u čemu si jak i na čemu trebaš raditi. „Vježbaj slabe točke” daje ti 10 izmiješanih zadataka, uglavnom iz toga, bez otkrivanja koji je koji. Vježba se računa upola u tvoj rejting.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Nizovi rangova (pod Napredak): 15 zadataka, svaki teži od prethodnog, otvoreni na svakom rangu. Bez savjeta, jedan promašaj i ispadaš. Na rejting ne utječu."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Nizovi rangova (pod Napredak): 15 zadataka, svaki teži od prethodnog, otvoreni na svakom rangu. Bez savjeta, jedan promašaj i ispadaš. Na rejting ne utječu.",
+  "Unlock everything": "Otključaj sve",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Tvoj trener: u čemu si jak, na čemu raditi i vježba za to",
+  "Rank streaks at every rank": "Nizovi na svakom rangu",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widgeti za početni i zaključani zaslon te gumb u Kontrolnom centru",
+  "Home screen widgets and the Quick Settings tile": "Widgeti za početni zaslon i pločica u Brzim postavkama",
+  "One payment and it's yours. No subscription.": "Platiš jednom i tvoje je. Bez pretplate.",
+  "Unlock for {price}": "Otključaj za {price}",
+  "Restore purchase": "Vrati kupnju",
+  "Everything is unlocked. Thank you!": "Sve je otključano. Hvala!",
+  "The purchase didn't go through. You can try again.": "Kupnja nije uspjela. Možeš pokušati ponovno.",
+  "No earlier purchase was found.": "Nije pronađena ranija kupnja.",
+  "Your purchase is waiting for approval.": "Tvoja kupnja čeka odobrenje.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Tvoj trener sad zna tvoje jake i slabe strane. Isprobaj jednu vježbu besplatno.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Otključaj sve da vidiš svoje jake i slabe strane i vježbaš koliko god želiš.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Aplikacija je besplatna, sa svim zadacima i dnevnim zadatkom. Jedno plaćanje otključava trenera, nizove rangova i widgete."
 };

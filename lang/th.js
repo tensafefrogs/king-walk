@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "เดินผิดสองครั้งในตาเดียวกัน คำใบ้จะขึ้นมาเอง ผิดอีกสองครั้งจะเห็นลูกศรด้วย",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "โจทย์ที่คุณพลาดหรือแก้ด้วยคำใบ้จะกลับมาวันถัดไป แล้วอีกครั้งหลัง 3, 7, 14 และ 30 วัน แก้ได้เร็วก็จะเว้นนานขึ้น พลาดก็เริ่มนับใหม่ การทบทวนนี้ไม่เปลี่ยนเรตติ้งของคุณ",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "หลังเล่นราว 30 โจทย์ โค้ชของคุณ (ในหน้าความคืบหน้า) จะบอกว่าคุณเก่งเรื่องไหนและควรฝึกเรื่องไหน ปุ่ม \"ฝึกจุดอ่อน\" ให้โจทย์คละ 10 ข้อ ส่วนใหญ่มาจากเรื่องเหล่านั้น โดยไม่บอกว่าข้อไหนเป็นแบบไหน การฝึกซ้อมนับครึ่งเดียวต่อเรตติ้งของคุณ",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "สตรีคประจำยศ (ในหน้าความคืบหน้า): 15 โจทย์ที่ยากขึ้นเรื่อย ๆ เล่นได้ทุกยศ ไม่มีคำใบ้ พลาดครั้งเดียวตกรอบ และไม่กระทบเรตติ้งของคุณ"
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "สตรีคประจำยศ (ในหน้าความคืบหน้า): 15 โจทย์ที่ยากขึ้นเรื่อย ๆ เล่นได้ทุกยศ ไม่มีคำใบ้ พลาดครั้งเดียวตกรอบ และไม่กระทบเรตติ้งของคุณ",
+  "Unlock everything": "ปลดล็อกทั้งหมด",
+  "Your coach: what you're strong at, what to work on, and practice for it": "โค้ชของคุณ: จุดแข็ง สิ่งที่ควรฝึก และแบบฝึกสำหรับเรื่องนั้น",
+  "Rank streaks at every rank": "สตรีคของทุกยศ",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "วิดเจ็ตหน้าจอโฮมและหน้าจอล็อก และปุ่มในศูนย์ควบคุม",
+  "Home screen widgets and the Quick Settings tile": "วิดเจ็ตหน้าจอหลักและไทล์การตั้งค่าด่วน",
+  "One payment and it's yours. No subscription.": "จ่ายครั้งเดียวเป็นของคุณ ไม่มีการสมัครสมาชิก",
+  "Unlock for {price}": "ปลดล็อกในราคา {price}",
+  "Restore purchase": "กู้คืนการซื้อ",
+  "Everything is unlocked. Thank you!": "ปลดล็อกทั้งหมดแล้ว ขอบคุณ!",
+  "The purchase didn't go through. You can try again.": "การซื้อไม่สำเร็จ ลองอีกครั้งได้",
+  "No earlier purchase was found.": "ไม่พบการซื้อก่อนหน้านี้",
+  "Your purchase is waiting for approval.": "การซื้อของคุณกำลังรอการอนุมัติ",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "ตอนนี้โค้ชรู้จุดแข็งและจุดอ่อนของคุณแล้ว ลองฝึกฟรีหนึ่งรอบ",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "ปลดล็อกทั้งหมดเพื่อดูจุดแข็งและจุดอ่อนของคุณ และฝึกได้มากเท่าที่ต้องการ",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "แอปนี้ฟรี มีโจทย์ทั้งหมดและโจทย์ประจำวัน จ่ายครั้งเดียวเพื่อปลดล็อกโค้ช สตรีคประจำยศ และวิดเจ็ต"
 };

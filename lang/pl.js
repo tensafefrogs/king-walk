@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Po dwóch błędnych próbach w tym samym ruchu podpowiedź pojawia się sama. Po dwóch kolejnych widać strzałkę.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Zadanie, którego nie rozwiążesz albo rozwiążesz z podpowiedzią, wraca następnego dnia, a potem po 3, 7, 14 i 30 dniach. Rozwiąż je szybko, a poczeka dłużej; pomyl się, a zacznie od nowa. Te powtórki nie zmieniają twojego rankingu.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Po około 30 zadaniach trener (w sekcji Postępy) pokazuje twoje mocne strony i to, nad czym pracować. „Trenuj słabe strony” daje ci 10 wymieszanych zadań, głównie z tego, bez mówienia, które jest które. Trening liczy się do rankingu za pół.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Serie rang (w sekcji Postępy): 15 zadań, coraz trudniejszych, otwarte przy każdej randze. Bez podpowiedzi, jeden błąd i odpadasz. Nie wpływają na ranking."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Serie rang (w sekcji Postępy): 15 zadań, coraz trudniejszych, otwarte przy każdej randze. Bez podpowiedzi, jeden błąd i odpadasz. Nie wpływają na ranking.",
+  "Unlock everything": "Odblokuj wszystko",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Twój trener: twoje mocne strony, nad czym pracować i trening do tego",
+  "Rank streaks at every rank": "Serie na każdej randze",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widżety na ekranie początkowym i blokady oraz przycisk w Centrum sterowania",
+  "Home screen widgets and the Quick Settings tile": "Widżety na ekranie głównym i kafelek Szybkich ustawień",
+  "One payment and it's yours. No subscription.": "Płacisz raz i masz na zawsze. Bez subskrypcji.",
+  "Unlock for {price}": "Odblokuj za {price}",
+  "Restore purchase": "Przywróć zakup",
+  "Everything is unlocked. Thank you!": "Wszystko odblokowane. Dziękujemy!",
+  "The purchase didn't go through. You can try again.": "Zakup się nie udał. Możesz spróbować ponownie.",
+  "No earlier purchase was found.": "Nie znaleziono wcześniejszego zakupu.",
+  "Your purchase is waiting for approval.": "Twój zakup czeka na zatwierdzenie.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Twój trener zna już twoje mocne i słabe strony. Wypróbuj jeden trening za darmo.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Odblokuj wszystko, aby zobaczyć swoje mocne i słabe strony i trenować, ile chcesz.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Aplikacja jest darmowa, ze wszystkimi zadaniami i zadaniem dnia. Jedna płatność odblokowuje trenera, serie rang i widżety."
 };

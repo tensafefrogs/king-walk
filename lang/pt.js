@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Erre duas vezes o mesmo lance e uma dica aparece sozinha. Mais duas e aparece a seta.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Um problema que você erra, ou resolve com dica, volta no dia seguinte e depois após 3, 7, 14 e 30 dias. Resolva rápido e ele demora mais a voltar; erre e ele recomeça. Essas revisões não mudam sua pontuação.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Depois de uns 30 problemas, seu treinador (em Progresso) mostra seus pontos fortes e o que treinar. \"Treinar meus pontos fracos\" dá 10 problemas misturados, principalmente desses, sem dizer qual é qual. O treino conta pela metade na sua pontuação.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Sequências por patente (em Progresso): 15 problemas que ficam cada vez mais difíceis, abertas em qualquer patente. Sem dicas, errou, tá fora. Sua pontuação nem fica sabendo."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Sequências por patente (em Progresso): 15 problemas que ficam cada vez mais difíceis, abertas em qualquer patente. Sem dicas, errou, tá fora. Sua pontuação nem fica sabendo.",
+  "Unlock everything": "Desbloquear tudo",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Seu treinador: seus pontos fortes, o que melhorar e treino para isso",
+  "Rank streaks at every rank": "Sequências em todas as patentes",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Widgets da Tela de Início e da Tela Bloqueada, e o botão da Central de Controle",
+  "Home screen widgets and the Quick Settings tile": "Widgets da tela inicial e o bloco das Configurações rápidas",
+  "One payment and it's yours. No subscription.": "Pague uma vez e é seu. Sem assinatura.",
+  "Unlock for {price}": "Desbloquear por {price}",
+  "Restore purchase": "Restaurar compra",
+  "Everything is unlocked. Thank you!": "Está tudo desbloqueado. Obrigado!",
+  "The purchase didn't go through. You can try again.": "A compra não foi concluída. Você pode tentar de novo.",
+  "No earlier purchase was found.": "Nenhuma compra anterior encontrada.",
+  "Your purchase is waiting for approval.": "Sua compra está aguardando aprovação.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Seu treinador já conhece seus pontos fortes e fracos. Experimente uma sessão de treino grátis.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Desbloqueie tudo para ver seus pontos fortes e fracos e treinar quanto quiser.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "O app é grátis, com todos os problemas e o problema do dia. Um único pagamento desbloqueia o treinador, as sequências por patente e os widgets."
 };

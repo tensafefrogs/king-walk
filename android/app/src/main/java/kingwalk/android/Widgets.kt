@@ -77,10 +77,22 @@ object Widgets {
         return build(fits)
     }
 
+    // MARK: The free app
+
+    /** what a locked widget opens: the unlock */
+    private fun unlock(context: Context) = PendingIntent.getActivity(context, 3, MainActivity.openIntent(context, "unlock"),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+    /** either widget in the free app: the name, and "Unlock everything" */
+    private fun lockedLayout(context: Context, text: String) = RemoteViews(context.packageName, R.layout.widget_empty).apply {
+        setTextViewText(R.id.empty_text, text)
+        setImageViewResource(R.id.empty_piece, R.drawable.widget_piece_wk)
+    }
+
     // MARK: The progress widget
 
     fun progressViews(context: Context, manager: AppWidgetManager, id: Int, p: Progress?): RemoteViews {
-        val open = PendingIntent.getActivity(context, 1, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        val open = if (p?.lockedText != null) unlock(context) else PendingIntent.getActivity(context, 1, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         return sized(context, manager, id, listOf(Size.SMALL, Size.MEDIUM)) { size ->
             progressLayout(context, p, size, LocalDate.now()).apply { setOnClickPendingIntent(android.R.id.background, open) }
@@ -90,6 +102,7 @@ object Widgets {
     /** one size of the progress widget, for the date given (the daily chip changes at midnight) */
     fun progressLayout(context: Context, p: Progress?, size: Size, today: LocalDate): RemoteViews {
         if (p == null) return RemoteViews(context.packageName, R.layout.widget_empty)
+        p.lockedText?.let { return lockedLayout(context, it) }
         val v = RemoteViews(context.packageName, if (size == Size.SMALL) R.layout.widget_progress_small else R.layout.widget_progress_medium)
         v.setImageViewResource(R.id.piece, WidgetArt.pieceRes("w" + p.piece).takeIf { it != 0 } ?: R.drawable.widget_piece_wp)
         val done = p.dailySolved(today)
@@ -123,7 +136,7 @@ object Widgets {
     // MARK: The daily widget
 
     fun dailyViews(context: Context, manager: AppWidgetManager, id: Int, p: Progress?): RemoteViews {
-        val open = PendingIntent.getActivity(context, 2, MainActivity.openIntent(context, "daily"),
+        val open = if (p?.lockedText != null) unlock(context) else PendingIntent.getActivity(context, 2, MainActivity.openIntent(context, "daily"),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         return sized(context, manager, id, listOf(Size.SMALL, Size.MEDIUM, Size.LARGE)) { size ->
             dailyLayout(context, p, size, LocalDate.now()).apply { setOnClickPendingIntent(android.R.id.background, open) }
@@ -132,6 +145,7 @@ object Widgets {
 
     /** one size of the daily widget for a date: today's board once the game has sent it, else its number and the day */
     fun dailyLayout(context: Context, p: Progress?, size: Size, today: LocalDate): RemoteViews {
+        p?.lockedText?.let { return lockedLayout(context, it) }
         val done = p?.dailySolved(today) ?: false
         val streak = p?.dailyStreakNow(today) ?: 0
         // before the game has sent its own words, the app's: "Daily puzzle", "Today's puzzle"

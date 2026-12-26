@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "ایک ہی چال پر دو بار غلطی ہو تو اشارہ خود بخود آ جاتا ہے۔ دو اور غلطیوں پر تیر بھی نظر آتا ہے۔",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "جو پزل آپ سے رہ جائے یا جسے آپ اشارے سے حل کریں، وہ اگلے دن لوٹتا ہے، پھر 3، 7، 14 اور 30 دن بعد۔ جلدی حل کریں تو زیادہ دیر بعد آتا ہے؛ رہ جائے تو دوبارہ شروع سے۔ ان دہرائیوں سے آپ کی ریٹنگ نہیں بدلتی۔",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "تقریباً 30 پزلز کے بعد آپ کا کوچ (پیش رفت میں) دکھاتا ہے کہ آپ کس میں مضبوط ہیں اور کس پر کام کرنا ہے۔ ”کمزوریوں کی مشق کریں“ آپ کو 10 ملے جلے پزلز دیتا ہے، زیادہ تر انہی میں سے، یہ بتائے بغیر کہ کون سا کیا ہے۔ مشق آپ کی ریٹنگ میں آدھی گنی جاتی ہے۔",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "درجوں کے سلسلے (پیش رفت میں): 15 پزلز جو آگے بڑھتے ہوئے مشکل ہوتے جاتے ہیں، ہر درجے پر کھلے۔ کوئی اشارہ نہیں، ایک غلطی اور آپ باہر۔ ان کا آپ کی ریٹنگ پر کوئی اثر نہیں پڑتا۔"
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "درجوں کے سلسلے (پیش رفت میں): 15 پزلز جو آگے بڑھتے ہوئے مشکل ہوتے جاتے ہیں، ہر درجے پر کھلے۔ کوئی اشارہ نہیں، ایک غلطی اور آپ باہر۔ ان کا آپ کی ریٹنگ پر کوئی اثر نہیں پڑتا۔",
+  "Unlock everything": "سب کچھ ان لاک کریں",
+  "Your coach: what you're strong at, what to work on, and practice for it": "آپ کا کوچ: آپ کی مضبوط جگہیں، کس پر کام کرنا ہے، اور اس کی مشق",
+  "Rank streaks at every rank": "ہر درجے کے سلسلے",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "ہوم اسکرین اور لاک اسکرین ویجٹ، اور کنٹرول سینٹر کا بٹن",
+  "Home screen widgets and the Quick Settings tile": "ہوم اسکرین ویجٹ اور کوئیک سیٹنگز ٹائل",
+  "One payment and it's yours. No subscription.": "ایک بار ادائیگی کریں اور یہ آپ کا۔ کوئی سبسکرپشن نہیں۔",
+  "Unlock for {price}": "{price} میں ان لاک کریں",
+  "Restore purchase": "خریداری بحال کریں",
+  "Everything is unlocked. Thank you!": "سب کچھ ان لاک ہو گیا۔ شکریہ!",
+  "The purchase didn't go through. You can try again.": "خریداری مکمل نہیں ہوئی۔ آپ دوبارہ کوشش کر سکتے ہیں۔",
+  "No earlier purchase was found.": "پہلے کی کوئی خریداری نہیں ملی۔",
+  "Your purchase is waiting for approval.": "آپ کی خریداری منظوری کی منتظر ہے۔",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "آپ کا کوچ اب آپ کی مضبوط اور کمزور جگہیں جانتا ہے۔ ایک مشق مفت آزمائیں۔",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "اپنی مضبوط اور کمزور جگہیں دیکھنے اور جتنی چاہیں مشق کرنے کے لیے سب کچھ ان لاک کریں۔",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "ایپ مفت ہے، تمام پزل اور روزانہ پزل کے ساتھ۔ ایک ادائیگی سے کوچ، درجوں کے سلسلے اور ویجٹ ان لاک ہوتے ہیں۔"
 };

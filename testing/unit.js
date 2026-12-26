@@ -973,6 +973,55 @@ function helpers() {
     check(want.test(t) && !/[\u0660-\u0669]/.test(t), `${locale}: the reminder times read ${t}`, t);
     await w.ctx.close();
   }
+  // the free app's unlock (Store in index.html): what's locked, the one free practice session, buying, restoring and refunds
+  const shop = store => page("", `window.sent = []; window.webkit = { messageHandlers: { kingwalk: { postMessage: m => window.sent.push(m) } } };
+    window.kingWalkApp = { widget: true, reminders: true${store ? ", store: " + store : ""} };`);
+  const READY = `{ const q = me(); delete q.place; q.n = 60; q.coach = { fork: [12, -3], pin: [10, -2], attack: [9, 2] }; renderPanel(); }`;
+  const LOOK = `({ locked: isLocked(), row: !$("storeRow").hidden, help: !$("helpStore").hidden, choice: !$("choiceRow").hidden, coach: [...$("coachBox").querySelectorAll("button")].map(b => b.textContent), areas: !!$("coachBox").querySelector(".co-all"), runs: $("runsSum").textContent.startsWith("\u{1F512}") })`;
+  { const w = await shop("{ full: false }");
+    const seen = await w.p.evaluate(`(() => { ${READY} return ${LOOK}; })()`);
+    check(seen.locked && seen.row && seen.help && !seen.choice && !seen.areas && seen.runs && seen.coach.join() === "Practise my weak spots,Unlock everything", "free app: the coach offers one practice and the unlock, without the weak spots", seen);
+    const r = await w.p.evaluate(async () => {
+      const out = {}, dlg = () => document.querySelector(".cele.unlock:not(.out)"), btns = () => [...dlg().querySelectorAll("button")], ops = a => window.sent.filter(m => m.op === "store" && m.action === a).length;
+      const widget = async () => { reportProgress(me()); await nap(300); return window.sent.filter(m => m.op === "widget").pop().data.locked; };
+      out.widget = await widget();
+      startRun(0); out.streak = !!dlg() && !RUN; out.askedPrice = ops("price");
+      kingWalkStore({ full: false, price: "4,99 \u20ac" }); out.label = btns().map(b => b.textContent).pop();
+      btns().pop().click(); out.buy = ops("buy"); out.waits = btns().pop().disabled && !btns()[0].disabled && !!dlg();
+      kingWalkStore({ full: false, result: "cancelled" }); out.cancelled = !btns().pop().disabled && dlg().querySelector(".dlg-err").textContent === "";
+      kingWalkStore({ full: false, result: "failed" }); out.failed = dlg().querySelector(".dlg-err").textContent;
+      kingWalkStore({ full: false, result: "pending" }); out.pending = dlg().querySelector(".dlg-err").textContent;
+      btns()[1].click(); out.restore = ops("restore"); kingWalkStore({ full: false, result: "none" }); out.none = dlg().querySelector(".dlg-err").textContent;
+      btns()[0].click(); await nap(600); out.closed = !dlg();
+      kingWalkOpen("control"); out.control = !!dlg() && !DAILY; btns()[0].click(); await nap(600);
+      kingWalkOpen("unlock"); out.fromWidget = !!dlg(); btns()[0].click(); await nap(600);
+      startPractice(); out.trial = !!(RUN && RUN.practice) && me().trial === true; out.kept = cleanState(JSON.parse(JSON.stringify(S))).players[S.active || 0].trial;
+      leaveRun(); await nap(600); startPractice(); out.second = !RUN && !!dlg();
+      renderPanel(); out.after = [...$("coachBox").querySelectorAll("button")].map(b => b.textContent).join();
+      kingWalkStore({ full: true, result: "bought" }); await nap(900); out.bought = !dlg() && !isLocked(); out.thanks = (document.querySelector(".cele-title") || {}).textContent;
+      document.querySelectorAll(".cele .go").forEach(x => x.click()); out.open = await widget();
+      return out; });
+    const all = await w.p.evaluate(LOOK);
+    check(r.widget === "Unlock everything" && r.open === "", "free app: the widgets are told they're locked, and open again once bought", r);
+    check(r.streak && r.askedPrice === 1 && r.label === "Unlock for 4,99 \u20ac", "free app: a rank streak opens the unlock with the store's price", r);
+    check(r.buy === 1 && r.waits && r.cancelled && r.failed === "The purchase didn't go through. You can try again." && r.pending === "Your purchase is waiting for approval.", "free app: buying waits for the store and says what happened", r);
+    check(r.restore === 1 && r.none === "No earlier purchase was found." && r.closed, "free app: restoring", r);
+    check(r.control && r.fromWidget, "free app: the Control Center button and a locked widget open the unlock", r);
+    check(r.trial && r.kept === true && r.second && r.after === "Unlock everything", "free app: one practice session, remembered in the save", r);
+    check(r.bought && r.thanks === "Everything is unlocked. Thank you!" && !all.locked && !all.row && all.choice && all.areas && !all.runs, "free app: buying opens everything", { r, all });
+    const back = await w.p.evaluate(LOOK.replace("({", "(kingWalkStore({ full: false }), {"));
+    check(back.locked && back.row && !back.areas, "free app: a refund locks it again", back);
+    check(!w.errs.length, "free app: no page errors", w.errs);
+    await w.ctx.close(); }
+  // nothing is locked: the website, an app sold for a price, a buyer, and a store that hasn't answered
+  for (const [what, store, web, help] of [["the website", null, true, false], ["an app with a price", null, false, false], ["a buyer", "{ full: true }", false, true], ["no answer from the store yet", "{ full: null }", false, true]]) {
+    const w = web ? await page() : await shop(store);
+    const s = await w.p.evaluate(`(() => { ${READY} return ${LOOK}; })()`);
+    const o = await w.p.evaluate(() => { offerUnlock("settings"); startRun(0); return { offer: !!document.querySelector(".cele.unlock"), run: !!RUN }; });
+    check(!s.locked && !s.row && s.help === help && s.choice && s.areas && !s.runs && !o.offer && o.run, what + ": everything is open", { s, o });
+    if (store === "{ full: null }") { const late = await w.p.evaluate(`(kingWalkStore({ full: false }), isLocked())`); check(late, "the store's answer, when it comes, locks what isn't bought", late); }
+    await w.ctx.close();
+  }
   check(!errs.length, "no page errors", errs);
   await b.close(); srv.close();
   console.log(`${good} passed, ${bad} failed`);

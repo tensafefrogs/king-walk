@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "同一步走错两次，提示会自动出现；再错两次，箭头也会出现。",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "做错或用提示解出的谜题会在第二天再出现，之后再隔 3、7、14、30 天出现。解得快就隔得更久；做错就从头开始。这些复习不会改变你的等级分。",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "做了约 30 题后，教练（在“进度”中）会告诉你擅长什么、需要加强什么。“练习我的弱项”会给你 10 道混合题，大多来自这些类型，但不说哪题是哪种。练习只按一半计入等级分。",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "段位挑战（在“进度”中）：15 道题，越来越难，任何段位都能挑战。没有提示，错一次就出局。等级分完全不受影响。"
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "段位挑战（在“进度”中）：15 道题，越来越难，任何段位都能挑战。没有提示，错一次就出局。等级分完全不受影响。",
+  "Unlock everything": "解锁全部",
+  "Your coach: what you're strong at, what to work on, and practice for it": "你的教练：你的强项、需要加强的地方，以及对应的练习",
+  "Rank streaks at every rank": "每个段位的挑战",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "主屏幕和锁定屏幕小组件，以及控制中心按钮",
+  "Home screen widgets and the Quick Settings tile": "主屏幕小组件和快捷设置图块",
+  "One payment and it's yours. No subscription.": "一次付费，永久使用。不是订阅。",
+  "Unlock for {price}": "以 {price} 解锁",
+  "Restore purchase": "恢复购买",
+  "Everything is unlocked. Thank you!": "已全部解锁。谢谢你！",
+  "The purchase didn't go through. You can try again.": "购买没有完成。你可以再试一次。",
+  "No earlier purchase was found.": "没有找到以前的购买记录。",
+  "Your purchase is waiting for approval.": "你的购买正在等待批准。",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "教练现在知道你的强项和弱项了。免费试一次练习吧。",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "解锁全部，就能查看你的强项和弱项，想练多少就练多少。",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "应用免费，包含所有谜题和每日谜题。一次付费即可解锁教练、段位挑战和小组件。"
 };

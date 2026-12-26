@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "같은 수에서 두 번 틀리면 힌트가 저절로 나와요. 두 번 더 틀리면 화살표도 나와요.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "틀렸거나 힌트를 쓰고 푼 퍼즐은 다음 날, 그다음엔 3일, 7일, 14일, 30일 뒤에 다시 나와요. 빨리 풀면 더 오래 기다렸다 나오고, 틀리면 처음부터 다시 시작해요. 이 복습은 레이팅에 영향을 주지 않아요.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "퍼즐을 30개쯤 풀면 코치(진행 상황에서)가 강점과 보완할 점을 보여 줘요. '약점 연습하기'는 주로 그런 유형에서 섞은 퍼즐 10개를 어떤 유형인지 알려 주지 않고 내 줘요. 연습은 레이팅에 절반만 반영돼요.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "등급 도전(진행 상황에서): 갈수록 어려워지는 15문제, 어느 등급에서나 도전할 수 있어요. 힌트 없음, 한 번 틀리면 바로 탈락. 레이팅은 건드리지 않아요."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "등급 도전(진행 상황에서): 갈수록 어려워지는 15문제, 어느 등급에서나 도전할 수 있어요. 힌트 없음, 한 번 틀리면 바로 탈락. 레이팅은 건드리지 않아요.",
+  "Unlock everything": "모두 잠금 해제",
+  "Your coach: what you're strong at, what to work on, and practice for it": "코치: 내 강점, 보완할 점, 그에 맞는 연습",
+  "Rank streaks at every rank": "모든 등급의 등급 도전",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "홈 화면과 잠금 화면 위젯, 제어 센터 버튼",
+  "Home screen widgets and the Quick Settings tile": "홈 화면 위젯과 빠른 설정 타일",
+  "One payment and it's yours. No subscription.": "한 번만 결제하면 계속 쓸 수 있어요. 구독이 아니에요.",
+  "Unlock for {price}": "{price}에 잠금 해제",
+  "Restore purchase": "구매 복원",
+  "Everything is unlocked. Thank you!": "모두 잠금 해제됐어요. 고마워요!",
+  "The purchase didn't go through. You can try again.": "구매가 완료되지 않았어요. 다시 시도할 수 있어요.",
+  "No earlier purchase was found.": "이전 구매를 찾지 못했어요.",
+  "Your purchase is waiting for approval.": "구매가 승인을 기다리고 있어요.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "이제 코치가 내 강점과 약점을 알아요. 연습 한 번을 무료로 해 보세요.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "모두 잠금 해제하면 강점과 약점을 보고 원하는 만큼 연습할 수 있어요.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "앱은 무료이고 모든 퍼즐과 데일리 퍼즐이 들어 있어요. 한 번 결제하면 코치, 등급 도전, 위젯이 열려요."
 };

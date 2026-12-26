@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "אחרי שני ניסיונות שגויים באותו מסע מופיע רמז מעצמו. אחרי עוד שניים מופיע גם החץ.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "חידה שפספסת או פתרת עם רמז חוזרת למחרת, ואז אחרי 3, 7, 14 ו־30 ימים. פותרים אותה מהר, והיא מחכה יותר; מפספסים, והיא מתחילה מחדש. החזרות האלה לא משנות את הדירוג שלך.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "אחרי כ־30 חידות, המאמן (תחת ״התקדמות״) מראה במה את/ה חזק/ה ועל מה כדאי לעבוד. ״להתאמן על הנקודות החלשות״ נותן 10 חידות מעורבבות, בעיקר מהן, בלי לומר איזו היא איזו. אימון נספר כחצי בדירוג שלך.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "רצפי דרגה (תחת ״התקדמות״): 15 חידות שהולכות ונעשות קשות יותר, פתוחים בכל דרגה. בלי רמזים, פספוס אחד ובחוץ. הם לא משפיעים על הדירוג שלך."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "רצפי דרגה (תחת ״התקדמות״): 15 חידות שהולכות ונעשות קשות יותר, פתוחים בכל דרגה. בלי רמזים, פספוס אחד ובחוץ. הם לא משפיעים על הדירוג שלך.",
+  "Unlock everything": "פתיחת הכול",
+  "Your coach: what you're strong at, what to work on, and practice for it": "המאמן: במה כוחך, על מה לעבוד, ואימון שמתאים לזה",
+  "Rank streaks at every rank": "רצפים בכל הדרגות",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "ווידג׳טים למסך הבית ולמסך הנעילה, והכפתור במרכז הבקרה",
+  "Home screen widgets and the Quick Settings tile": "ווידג׳טים למסך הבית והאריח בהגדרות המהירות",
+  "One payment and it's yours. No subscription.": "תשלום אחד וזה שלך. בלי מינוי.",
+  "Unlock for {price}": "פתיחה תמורת {price}",
+  "Restore purchase": "שחזור רכישה",
+  "Everything is unlocked. Thank you!": "הכול פתוח. תודה!",
+  "The purchase didn't go through. You can try again.": "הרכישה לא הושלמה. אפשר לנסות שוב.",
+  "No earlier purchase was found.": "לא נמצאה רכישה קודמת.",
+  "Your purchase is waiting for approval.": "הרכישה ממתינה לאישור.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "המאמן כבר מכיר את הנקודות החזקות והחלשות שלך. אפשר לנסות אימון אחד בחינם.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "פתיחת הכול תראה לך את הנקודות החזקות והחלשות שלך, עם אימונים בלי הגבלה.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "האפליקציה בחינם, עם כל החידות והחידה היומית. תשלום אחד פותח את המאמן, את רצפי הדרגה ואת הווידג׳טים."
 };

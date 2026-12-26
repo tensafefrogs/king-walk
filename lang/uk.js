@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Після двох помилок на одному ході підказка з’явиться сама. Ще після двох з’явиться стрілка.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Задача, яку ти не розв’язав або розв’язав із підказкою, повертається наступного дня, а потім через 3, 7, 14 і 30 днів. Розв’яжеш швидко — чекатиме довше; помилишся — почнеться заново. Ці повторення не змінюють твій рейтинг.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Приблизно після 30 задач тренер (у розділі «Прогрес») покаже твої сильні сторони і над чим працювати. «Тренувати слабкі місця» дає 10 перемішаних задач, здебільшого на це, не кажучи, яка є яка. Тренування йде в рейтинг наполовину.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Серії за званнями (у розділі «Прогрес»): 15 задач, кожна складніша за попередню, відкриті за будь-якого звання. Без підказок, одна помилка — і ти вибуваєш. На рейтинг вони не впливають."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Серії за званнями (у розділі «Прогрес»): 15 задач, кожна складніша за попередню, відкриті за будь-якого звання. Без підказок, одна помилка — і ти вибуваєш. На рейтинг вони не впливають.",
+  "Unlock everything": "Відкрити все",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Твій тренер: сильні сторони, над чим працювати й тренування для цього",
+  "Rank streaks at every rank": "Серії на всіх званнях",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Віджети на початковому екрані й екрані блокування та кнопка в Центрі керування",
+  "Home screen widgets and the Quick Settings tile": "Віджети на головному екрані й плитка у швидких налаштуваннях",
+  "One payment and it's yours. No subscription.": "Один платіж, і все твоє. Без підписки.",
+  "Unlock for {price}": "Відкрити за {price}",
+  "Restore purchase": "Відновити покупку",
+  "Everything is unlocked. Thank you!": "Усе відкрито. Дякуємо!",
+  "The purchase didn't go through. You can try again.": "Покупка не вдалася. Можна спробувати ще раз.",
+  "No earlier purchase was found.": "Попередньої покупки не знайдено.",
+  "Your purchase is waiting for approval.": "Покупка очікує на схвалення.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Тренер уже знає твої сильні й слабкі сторони. Спробуй одне тренування безкоштовно.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Відкрий усе, щоб бачити свої сильні й слабкі сторони й тренуватися скільки завгодно.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Застосунок безкоштовний, з усіма задачами й задачею дня. Один платіж відкриває тренера, серії за званнями й віджети."
 };

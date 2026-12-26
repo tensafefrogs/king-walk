@@ -6,6 +6,7 @@
 //   ANDROID_KEYSTORE, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD  the upload key, for release builds
 //   ANDROID_PLAY_GAMES_APP_ID, ANDROID_PLAY_GAMES_IDS  Google Play Games: the game's project id and the map from the
 //     page's achievement and leaderboard ids to Play's (store/playgames.py prints it); without them Play Games is off
+//   ANDROID_FREE  "true" once the app is free on Google Play, which turns the one-time unlock on (Store.kt)
 //   SITE_URL  the website, whose links open the app (App Links; the site's .well-known/assetlinks.json names the app)
 plugins {
     id("com.android.application")
@@ -28,6 +29,8 @@ android {
         buildConfigField("String", "PLAY_GAMES_APP_ID", "\"$games\"")
         val gameIds = (env("ANDROID_PLAY_GAMES_IDS") ?: "{}").replace("\\", "\\\\").replace("\"", "\\\"")
         buildConfigField("String", "PLAY_GAMES_IDS", "\"$gameIds\"")
+        // the one-time unlock is sold only once the app is free on Google Play ("free" in android/release.json)
+        buildConfigField("boolean", "STORE", (env("ANDROID_FREE") == "true").toString())
         resValue("string", "game_services_project_id", games)
         manifestPlaceholders["siteHost"] = env("SITE_URL")?.let { Regex("^https?://([^/:]+)").find(it)?.groupValues?.get(1) } ?: "kingwalk.invalid"
     }
@@ -73,6 +76,7 @@ dependencies {
     implementation("androidx.webkit:webkit:1.14.0")
     implementation("com.google.android.play:review-ktx:2.0.2")
     implementation("com.google.android.play:app-update-ktx:2.1.0")
+    implementation("com.android.billingclient:billing:8.3.0")
     implementation("com.google.android.gms:play-services-games-v2:21.0.0")
     implementation("androidx.fragment:fragment:1.8.8")          // review pulls in an old one, which mishandles permission results
     testImplementation("junit:junit:4.13.2")

@@ -343,6 +343,7 @@ details > .body { margin-top: 10px; animation: rise 0.28s var(--ease-out) both; 
 .dlg { padding: 22px 0 18px; }
 .dlg .cele-title { font-size: 28px; }
 .dlg .cele-text { white-space: pre-line; }
+.unlock .cele-text { text-align: start; }
 .dlg textarea { display: block; box-sizing: border-box; width: calc(100% - 36px); margin: 14px 18px 0; height: 96px; resize: none; padding: 10px 12px;
   border: 3px solid var(--p-ink); border-radius: 14px; background: #fff; color: var(--p-ink); font: 16px/1.35 ui-monospace, Menlo, monospace; word-break: break-all; }          /* 16 px: iOS zooms into any smaller text box it focuses */
 .dlg textarea:focus { outline: none; box-shadow: 0 0 0 3px var(--p-gold); }
@@ -961,7 +962,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           </div>
         </div>
         <p class="note" id="modeNote" aria-live="polite"></p>
-        <div class="setrow"><span>Puzzle choice</span>
+        <div class="setrow" id="choiceRow"><span>Puzzle choice</span>
           <div class="seg two" id="choiceSeg">
             <button type="button" data-choice="coached" aria-pressed="true">Coached</button>
             <button type="button" data-choice="any" aria-pressed="false">Any kind</button>
@@ -973,6 +974,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <div class="setrow" id="remindRow" hidden><span id="remindLabel">Daily reminder</span><select id="remindSel" aria-labelledby="remindLabel"></select></div>
         <p class="note" id="remindNote" hidden>Notifications are off for King Walk. Turn them on in the Settings app.</p>
         <div class="setrow" id="widgetRow" hidden><span>Home Screen widget</span><span id="widgetCtl"></span></div>
+        <div class="setrow" id="storeRow" hidden><span>King Walk</span><button type="button" id="storeBtn" class="btn small"></button></div>
         <div class="setrow" id="gcRow" hidden><span>Game Center</span><button type="button" id="gcBtn" class="btn small">Leaderboards and achievements</button></div>
         <div class="menu-sec">
           <details>
@@ -990,6 +992,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
               <li>The daily puzzle is the same for everyone each day. Monday's is gentle, and each day gets a little harder, up to Sunday. Solve it every day to grow your daily streak. It doesn't touch your rating.</li>
               <li>Every 7 days in a row earns a streak freeze (you can hold 2). Skip a day and one is used, so your streak keeps going.</li>
               <li>Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.</li>
+              <li id="helpStore" hidden></li>
               <li id="helpSaved">Progress is saved in this browser only. There are no accounts.</li>
               <li>The name: a king walk is when a king marches up the board to help win the game. You start at Pawn rank and work your way up to King.</li>
             </ul>
@@ -1372,6 +1375,7 @@ function cleanState(raw) {
     q.coach = cleanCoach(p.coach);
     q.choice = p.choice === "any" ? "any" : "coached"; if (p.holdback === true) q.holdback = true; else delete q.holdback;
     if (p.coachMet === true) q.coachMet = true;          /* the "Your coach is ready" card was shown */
+    if (p.trial === true) q.trial = true;          /* the free app's one practice session was started (Store) */
     q.runs = {}; if (p.runs && typeof p.runs === "object") for (const r of RANKS) if (p.runs[r[2]] > 0) q.runs[r[2]] = clamp(count(p.runs[r[2]]), 0, STREAK_LEN);
     if (p.now && BANDS.includes(p.now.b) && p.now.i >= 0) q.now = { b: p.now.b, i: count(p.now.i), review: !!p.now.review, tries: clamp(count(p.now.tries), 0, 3), f: !!p.now.f, h: clamp(count(p.now.h), 0, 2) };
     players.push(q);
@@ -1541,7 +1545,7 @@ async function pickPuzzle(resume) {
    Only from a chunk or two near that rating: when none turns up, the usual choice goes ahead, with no extra downloads. */
 const COACH_SHARE = 0.3;
 async function pickCoached(p, target) {
-  if (p.choice === "any" || !coachReady(p) || Math.random() >= COACH_SHARE) return null;
+  if (isLocked() || p.choice === "any" || !coachReady(p) || Math.random() >= COACH_SHARE) return null;
   const weak = coachWeak(p); if (!weak.length) return null;
   const area = weak[p.n % weak.length], aim = clamp(target - 50, MIN_R, MAX_R), b = bandOf(aim), bits = seenBits(b, bandSize(b));
   const cands = await findInBand(b, pz => Math.abs(pz.r - aim) <= 120 && puzzleAreas(pz).includes(area), i => isSeen(bits, i), 2);
@@ -1610,6 +1614,12 @@ const APP = (() => {
     return Object.assign({ os: h ? "ios" : "android", platform: h ? "iphone" : "android-phone", gameCenter: false, widget: false }, window.kingWalkApp || {}, { post });
   } catch (e) { return null; }
 })();
+/* The free app's one-time unlock (the store part is ios/KingWalk/Store.swift and android's Store.kt; the screen is
+   offerUnlock, below). The app says whether it sells one in kingWalkApp.store = { full }: true (bought, or bought the
+   app when it cost money), false (not), or null (not known yet, so nothing is locked: better a moment unlocked than a
+   buyer locked out). No store, as on the website and in an app sold for a price: everything is open. */
+const Store = { on: !!(APP && APP.store), full: !(APP && APP.store && APP.store.full === false), price: "" };
+const isLocked = () => Store.on && !Store.full;
 /* Settings for this copy (config.js, written from GitHub Actions variables when the site deploys and the app builds) */
 const CONFIG = Object.assign({ goatcounter: "", site: "", appStoreId: "", appLive: false, qr: "", playId: "", playLive: false }, window.KING_WALK_CONFIG || {});
 /* The website's address: on the web, wherever this page is; in the app, the configured site */
@@ -1722,7 +1732,8 @@ function reportProgress(p, puzzle) {
     const data = { rating: p.rating, placing: !!p.place, rank: rankName(ri), rankLine: p.place ? T("Finding your level") : T("{rank} rank", { rank: rankName(ri) }), nextLine: p.place ? "" : nxt ? T("{n} to {rank}", { n: nxt[0] - p.rating, rank: rankName(ri + 1) }) : T("Top rank"),
       labels: { chart: T("Rating over time"), solved: T("solved"), inRow: T("in a row"), best: T("best run") }, piece: RANKS[ri][2], next: nxt ? nxt[1] : "", toNext: nxt ? nxt[0] - p.rating : 0,
       solved: p.solved, streak: p.streak, best: p.best, played: p.n, hist: p.hist.slice(-30), at: Date.now(),
-      dailyDay: p.daily.last ? dayKey(p.daily.last) : "", dailyStreak: p.daily.streak, dailyTodo: T("Today's puzzle is ready"), dailyDone: T("Today's puzzle: done"), dailyLabel: T("Daily"), dailyFreezes: p.daily.freezes || 0, dailyPlayed: dailyDone(p) ? dayKey(dayNumber()) : "" };
+      dailyDay: p.daily.last ? dayKey(p.daily.last) : "", dailyStreak: p.daily.streak, dailyTodo: T("Today's puzzle is ready"), dailyDone: T("Today's puzzle: done"), dailyLabel: T("Daily"), dailyFreezes: p.daily.freezes || 0, dailyPlayed: dailyDone(p) ? dayKey(dayNumber()) : "",
+      locked: isLocked() ? T("Unlock everything") : "" };          /* the free app: the widgets show this instead, and open the unlock */
     /* today's puzzle and the next six, for the daily widget's board (it has them past midnight, the app closed) */
     dailyBoards().then(b => { data.dailyBoards = b; }, () => {}).then(() => APP.post({ op: "widget", data }));
   }
@@ -2253,6 +2264,13 @@ function renderCoach() {
   const line = (cls, text) => { const el = document.createElement("p"); el.className = cls; el.textContent = text; box.append(el); return el; };
   if (!coachReady(p)) { line("note", T("Your coach is learning your game. Play about 30 puzzles to see your strong and weak spots.")); return; }
   try { if (!localStorage.getItem("kw-coach-ready")) { localStorage.setItem("kw-coach-ready", "1"); track("coach/ready"); } } catch (e) {}
+  if (isLocked()) {          /* the free app: one practice session to try it, then the unlock */
+    line("note", p.trial ? T("Unlock everything to see your strong and weak spots and practise as often as you like.") : T("Your coach knows your strong and weak spots now. Try one practice session for free."));
+    const btn = (label, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn co-go" + cls; b.textContent = label; b.addEventListener("click", fn); box.append(b); };
+    if (!p.trial) btn(T("Practise my weak spots"), " primary", askPractice);
+    btn(T("Unlock everything"), p.trial ? " primary" : "", () => offerUnlock("coach"));
+    return;
+  }
   const weak = coachWeak(p), strong = coachStrong(p);
   line("co-sub", T("Work on"));
   if (!weak.length) line("note", T("Nothing stands out to work on right now. Keep going."));
@@ -2775,6 +2793,8 @@ window.kingWalkCloud = raw => {
 /* the same link followed with the game already open in this tab changes only the address */
 window.addEventListener("hashchange", () => { if (location.hash !== "#daily") return; history.replaceState(null, "", location.pathname + location.search); window.kingWalkOpen("daily"); });
 window.kingWalkOpen = what => {
+  if (what === "unlock" || (what === "control" && isLocked())) { if (isLocked()) offerUnlock(what === "control" ? "control" : "widget"); return; }          /* a locked widget; the Control Center button or Quick Settings tile */
+  if (what === "control") what = "daily";
   dropStaleDaily();
   if (what !== "daily" || !dailyOpen()) return;
   track("open/daily");          /* the app: a widget, Control Center, Siri, the quick action or a reminder */
@@ -2830,6 +2850,7 @@ async function pickRunPuzzle() {
   throw new Error("no puzzle for the streak");
 }
 function startRun(ri) {
+  if (isLocked()) { offerUnlock("streak"); return; }
   DAILY = null;
   RUN = { rank: ri, step: 0, used: new Set(), over: false };
   closeMenu();
@@ -2865,6 +2886,7 @@ function askPractice() {
 /* extra: an area to count as weak for this session (a "more like this" offer, such as after the daily) */
 function startPractice(extra) {
   const p = me(), weak = coachWeak(p).slice();
+  if (isLocked()) { if (p.trial) { offerUnlock("practice"); return; } p.trial = true; save(); }
   if (extra && AREAS.includes(extra) && !weak.includes(extra)) weak.unshift(extra);
   const slots = shuffle(Array.from({ length: PRACTICE_LEN }, (_, k) => k < PRACTICE_WEAK && weak.length ? "w" : "o"));
   const from = {}; for (const a of weak) from[a] = coachStrength(p, a);
@@ -2908,7 +2930,7 @@ function stepPractice(score) {
   r.over = true; showEndSet(); $("nextLabel").textContent = T("Back to puzzles");
   track("coach/practice-done/" + r.good);
   setTimeout(() => whenNoCard(() => openDialog({ title: T("{n} of {total}", { n: r.good, total: PRACTICE_LEN }), text: practiceSummary(P),
-    buttons: [{ label: T("Back to puzzles"), onClick: () => { if (RUN && RUN.practice) leaveRun(); } }, { label: T("Practise again"), primary: true, onClick: () => startPractice() }] })), REDUCED ? 300 : 900);          /* after any achievement's card */
+    buttons: [{ label: T("Back to puzzles"), onClick: () => { if (RUN && RUN.practice) leaveRun(); } }, isLocked() ? { label: T("Unlock everything"), primary: true, onClick: () => offerUnlock("practice") } : { label: T("Practise again"), primary: true, onClick: () => startPractice() }] })), REDUCED ? 300 : 900);          /* after any achievement's card */
 }
 /* the card's text: each weak area that came up, then the rest ("Pins: 3 of 4 · Forks: 2 of 2 · Others: 2 of 4"), and a
    line for each weak area the coach now rates higher than at the start */
@@ -2957,7 +2979,7 @@ function finishRun(clean) {
 }
 function renderRuns() {
   const row = $("runRow"), p = me(); row.textContent = "";
-  $("runsSum").textContent = T("{n} of {total} cleared", { n: RANKS.filter(r => (p.runs[r[2]] || 0) >= STREAK_LEN).length, total: RANKS.length });
+  $("runsSum").textContent = (isLocked() ? "\ud83d\udd12 " : "") + T("{n} of {total} cleared", { n: RANKS.filter(r => (p.runs[r[2]] || 0) >= STREAK_LEN).length, total: RANKS.length });
   RANKS.forEach((r, i) => {
     const best = p.runs[r[2]] || 0, cleared = best >= STREAK_LEN, frac = best / STREAK_LEN;
     const b = document.createElement("button"); b.type = "button"; b.className = "run-btn" + (cleared ? " cleared" : best ? "" : " untried");
@@ -3219,6 +3241,9 @@ function renderPanel(fromRating) {
     '<polygon points="4,64 ' + line + ' 296,64" fill="url(#cg)" stroke="none"/>' +
     '<polyline points="' + line + '" fill="none" stroke="var(--accent)" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>';
   const dot = $("chartDot"); dot.style.left = (X(h.length - 1) / 300 * 100) + "%"; dot.style.top = (Y(h[h.length - 1]) / 64 * 100) + "%";
+  $("choiceRow").hidden = $("choiceNote").hidden = isLocked();          /* the coach's choice of puzzles comes with the unlock */
+  $("storeRow").hidden = !isLocked(); $("storeBtn").textContent = T("Unlock everything");
+  $("helpStore").hidden = !Store.on; if (Store.on) $("helpStore").textContent = T("The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.");
   renderRuns(); renderCoach(); renderDaily(); renderRemind(); renderLang();
 }
 
@@ -3483,6 +3508,43 @@ function openDialog({ title, text, field, buttons }) {
   setTimeout(() => (ta || btns[btns.length - 1]).focus({ preventScroll: true }), 50);
   return { el, field: ta, buttons: btns, close, error: m => { el.querySelector(".dlg-err").textContent = m; } };
 }
+
+/* ---------- the unlock (the free app; see Store) ----------
+   One screen says what the payment adds, with the store's own price. It only opens when the player taps something the
+   unlock has, or the row in Settings: never by itself over a puzzle. The app does the buying and answers through
+   kingWalkStore({ full, price, result }): result is "bought", "restored", "none" (nothing to restore), "pending" (a
+   parent has to approve), "failed" or "cancelled". */
+let unlockDialog = null;
+function offerUnlock(where) {
+  if (!isLocked() || (unlockDialog && unlockDialog.el.isConnected && !unlockDialog.el.classList.contains("out"))) return;
+  track("store/shown/" + where);
+  const ask = action => { unlockDialog.error(""); wait(true); APP.post({ op: "store", action }); return false; };
+  const wait = on => unlockDialog.buttons.slice(1).forEach(b => { b.disabled = on; });
+  unlockDialog = openDialog({ title: T("Unlock everything"),
+    text: [T("Your coach: what you're strong at, what to work on, and practice for it"), T("Rank streaks at every rank"),
+      APP && APP.os === "android" ? T("Home screen widgets and the Quick Settings tile") : T("Home Screen and Lock Screen widgets, and the Control Center button")].map(t => "\u2022 " + t).join("\n")
+      + "\n\n" + T("One payment and it's yours. No subscription."),
+    buttons: [{ label: T("Close") }, { label: T("Restore purchase"), onClick: () => ask("restore") }, { label: buyLabel(), primary: true, onClick: () => { track("store/buy"); return ask("buy"); } }] });
+  unlockDialog.wait = wait;
+  unlockDialog.el.classList.add("unlock");
+  if (!Store.price) APP.post({ op: "store", action: "price" });          /* offline at launch: ask again */
+}
+const buyLabel = () => Store.price ? T("Unlock for {price}", { price: Store.price }) : T("Unlock everything");
+window.kingWalkStore = ({ full, price, result } = {}) => {
+  if (!Store.on) return;
+  const was = isLocked(), d = unlockDialog && unlockDialog.el.isConnected ? unlockDialog : null;
+  if (price) Store.price = String(price);
+  if (typeof full === "boolean") Store.full = full;
+  if (d) { d.buttons[2].textContent = buyLabel(); if (result) d.wait(false); }
+  if (was !== isLocked()) { renderPanel(); reportProgress(me()); }          /* the widgets lock or open too */
+  if (was && !isLocked()) {
+    if (d) d.close();
+    if (result === "bought" || result === "restored") { track("store/" + result); haptic("rank"); whenNoCard(() => openDialog({ title: T("Everything is unlocked. Thank you!"), text: "", buttons: [{ label: T("Continue"), primary: true }] })); }
+  } else if (d && result === "failed") { track("store/failed"); d.error(T("The purchase didn't go through. You can try again.")); }
+  else if (d && result === "none") d.error(T("No earlier purchase was found."));
+  else if (d && result === "pending") d.error(T("Your purchase is waiting for approval."));
+};
+$("storeBtn").addEventListener("click", () => offerUnlock("settings"));
 
 /* ---------- a fold (see the CSS) ----------
    The iOS app on iPhone Duo reports the fold with window.kingWalkFold({x, y, w, h}) in CSS pixels (null when there

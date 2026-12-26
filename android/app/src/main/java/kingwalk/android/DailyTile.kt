@@ -19,7 +19,7 @@ class DailyTile : TileService() {
     @SuppressLint("StartActivityAndCollapseDeprecated")
     override fun onClick() {
         super.onClick()
-        val open = MainActivity.openIntent(this, "daily")
+        val open = MainActivity.openIntent(this, "control")          // the tile comes with the unlock: the page opens the daily, or the offer
         if (Build.VERSION.SDK_INT >= 34) {
             startActivityAndCollapse(PendingIntent.getActivity(this, 2, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
         } else {

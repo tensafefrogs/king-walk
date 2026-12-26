@@ -395,5 +395,20 @@
   "Two wrong tries on the same move and a hint comes up by itself. Two more and you get the arrow.": "Aynı hamlede iki yanlış denemeden sonra ipucu kendiliğinden gelir. İki yanlış daha yaparsan ok da görünür.",
   "A puzzle you miss, or solve with a hint, comes back the next day, then after 3, 7, 14 and 30 days. Solve it quickly and it waits longer; miss it and it starts again. These reviews don't change your rating.": "Kaçırdığın ya da ipucuyla çözdüğün bir bulmaca ertesi gün, sonra 3, 7, 14 ve 30 gün sonra geri gelir. Hızlı çözersen daha uzun bekler; kaçırırsan baştan başlar. Bu tekrarlar puanını değiştirmez.",
   "After about 30 puzzles your coach (under Progress) shows what you're strong at and what to work on. Practise my weak spots gives you 10 mixed puzzles, mostly from those, without saying which is which. Practice counts half toward your rating.": "Yaklaşık 30 bulmacadan sonra koçun (İlerleme bölümünde) neyde güçlü olduğunu ve neye çalışman gerektiğini gösterir. \"Zayıf yönlerimi çalış\" sana çoğu bunlardan olan 10 karışık bulmaca verir, hangisinin ne olduğunu söylemeden. Alıştırma, puanına yarım sayılır.",
-  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rütbe serileri (İlerleme bölümünde): Gittikçe zorlaşan 15 bulmaca, her rütbede açık. İpucu yok, tek hatada elenirsin. Puanını etkilemezler."
+  "Rank streaks (under Progress): 15 puzzles that get harder as you go, open at any rank. No hints, one miss and you're out. They don't touch your rating.": "Rütbe serileri (İlerleme bölümünde): Gittikçe zorlaşan 15 bulmaca, her rütbede açık. İpucu yok, tek hatada elenirsin. Puanını etkilemezler.",
+  "Unlock everything": "Hepsinin kilidini aç",
+  "Your coach: what you're strong at, what to work on, and practice for it": "Koçun: güçlü yönlerin, çalışman gerekenler ve bunun için alıştırma",
+  "Rank streaks at every rank": "Her rütbede rütbe serileri",
+  "Home Screen and Lock Screen widgets, and the Control Center button": "Ana ekran ve kilit ekranı widget'ları ile Denetim Merkezi düğmesi",
+  "Home screen widgets and the Quick Settings tile": "Ana ekran widget'ları ve Hızlı Ayarlar kutusu",
+  "One payment and it's yours. No subscription.": "Bir kez öde, senin olsun. Abonelik yok.",
+  "Unlock for {price}": "Kilidi aç: {price}",
+  "Restore purchase": "Satın alımı geri yükle",
+  "Everything is unlocked. Thank you!": "Her şeyin kilidi açıldı. Teşekkürler!",
+  "The purchase didn't go through. You can try again.": "Satın alma tamamlanamadı. Tekrar deneyebilirsin.",
+  "No earlier purchase was found.": "Önceki bir satın alma bulunamadı.",
+  "Your purchase is waiting for approval.": "Satın alman onay bekliyor.",
+  "Your coach knows your strong and weak spots now. Try one practice session for free.": "Koçun artık güçlü ve zayıf yönlerini biliyor. Bir alıştırmayı ücretsiz dene.",
+  "Unlock everything to see your strong and weak spots and practise as often as you like.": "Güçlü ve zayıf yönlerini görmek ve istediğin kadar çalışmak için hepsinin kilidini aç.",
+  "The app is free, with every puzzle and the daily. One payment unlocks the coach, rank streaks and the widgets.": "Uygulama, tüm bulmacalar ve günün bulmacasıyla ücretsizdir. Tek bir ödeme koçun, rütbe serilerinin ve widget'ların kilidini açar."
 };
