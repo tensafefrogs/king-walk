@@ -1,8 +1,9 @@
 // Makes the App Store header and search results art (creative assets, iOS 27 and later), also the press kit's key art:
 // the King Walk icon, name and tagline in the middle, between two real puzzle boards from the game, tilted, on the
 // brand's deep teal. An iPhone shows only part of the header: about the middle 56% of the width and the top 63% of the
-// height (measured from a phone, December 2026), so the icon, name and tagline sit inside x 22-78%, y 12-60% (the
-// 21:9 cut keeps y 12-88%) and the boards, at the sides, may be cut.
+// height (measured from a phone, December 2026). The icon, name and tagline sit inside the art safe area Apple gives for
+// the universal image (1402x962 at x 1921, y 660: "Creative assets specifications" in App Store Connect Help), which
+// every device shows; the boards, at the sides, may be cut. The script stops if they don't fit.
 // Also the website's link preview, og.png (1200x630): the same board and tagline, laid out for a wide card.
 // usage: node ios/store/header.js [--play]     Needs Playwright.
 // Also Google Play's feature graphic, android/store/feature-1024x500.png (the same board and tagline, 1024x500, RGB);
@@ -51,19 +52,25 @@ const font = (name, w) => `@font-face{font-family:${name};font-weight:${w};src:u
       background-size:184px 184px;background-position:0 0,92px 92px;mask-image:radial-gradient(80% 80% at 50% 50%,#000,transparent)}
     .board{position:absolute;width:860px;filter:drop-shadow(0 50px 90px rgba(0,0,0,.5)) drop-shadow(0 8px 20px rgba(0,0,0,.3))}
     .board img{display:block;width:100%}
-    .b1{left:-60px;top:290px;transform:perspective(2600px) rotateY(24deg) rotateX(4deg) rotate(-4deg)}
-    .b2{right:-60px;top:230px;transform:perspective(2600px) rotateY(-24deg) rotateX(4deg) rotate(4deg)}
-    .mid{position:absolute;left:0;right:0;top:330px;z-index:1;display:flex;flex-direction:column;align-items:center;gap:48px}
-    .row{display:flex;align-items:center;gap:50px}
-    .mark{width:210px;height:210px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}.mark svg{width:100%;height:100%}
-    .word svg{width:660px;height:auto;display:block}
-    .tag{font:600 72px/1.12 Fredoka,sans-serif;color:#fdfbf2;margin:0;letter-spacing:-.01em;text-align:center}.tag b{color:#f2c230;font-weight:600}
+    .b1{left:20px;top:290px;transform:perspective(2600px) rotateY(24deg) rotateX(4deg) rotate(-4deg)}
+    .b2{right:20px;top:230px;transform:perspective(2600px) rotateY(-24deg) rotateX(4deg) rotate(4deg)}
+    .mid{position:absolute;left:0;right:0;top:340px;z-index:1;display:flex;flex-direction:column;align-items:center;gap:32px}
+    .mark{width:190px;height:190px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}.mark svg{width:100%;height:100%}
+    .word svg{width:680px;height:auto;display:block;margin:-24px 0 -12px}
+    .tag{font:600 52px/1.12 Fredoka,sans-serif;color:#fdfbf2;margin:0;letter-spacing:-.01em;text-align:center}.tag b{color:#f2c230;font-weight:600}
     </style></head><body><div class="grid"></div>
     <div class="board b1"><img src="data:image/png;base64,${board.toString("base64")}"></div>
     <div class="board b2"><img src="data:image/png;base64,${board2.toString("base64")}"></div>
-    <div class="mid"><div class="row"><div class="mark">${mark}</div><div class="word">${word}</div></div><p class="tag">Chess puzzles that <b>fight back.</b></p></div>
+    <div class="mid"><div class="mark">${mark}</div><div class="word">${word}</div><p class="tag">Chess puzzles that <b>fight back.</b></p></div>
     </body></html>`);
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
+  // Apple's safe area, in this page's pixels (the picture is drawn at 2x)
+  const outside = await p.evaluate(() => [...document.querySelectorAll(".mark,.word svg,.tag")].filter(e => {
+    const range = document.createRange(); range.selectNodeContents(e);
+    const q = e.matches(".tag") ? range.getBoundingClientRect() : e.getBoundingClientRect();
+    return q.left < 1921 / 2 || q.right > (1921 + 1402) / 2 || q.top < 660 / 2 || q.bottom > (660 + 962) / 2;
+  }).map(e => { const q = e.getBoundingClientRect(); return [e.className.baseVal ?? e.className, q.left, q.right, q.top, q.bottom].join(" "); }));
+  if (outside.length) throw new Error("outside Apple's art safe area: " + outside.join("; "));
   await p.screenshot({ path: path.join(out, "raw-16x9.png") });
 
   // 3. the link preview: 1200x630, drawn at 2x
