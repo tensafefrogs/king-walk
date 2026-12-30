@@ -16,8 +16,8 @@ Chinese. This page says how the game picks and loads them, how to add one, and t
   localStorage as `kw-lang`), else the player's first language the game has, with the regional table their region
   asks for. It loads only those files (a player in English loads none).
 - **Language pages:** the website build makes kingwalk.app/de/, /hi/, /pt-PT/… (`scripts/langpages.py`): the page with
-  its language fixed, its title and description from that language's App Store listing (also in the link preview
-  tags), its files reached from one folder down (`KW_ROOT`), and hreflang links between all of them, also in the
+  its language fixed, a title and description for search (`scripts/web-words.json` and the first sentence of that
+  language's App Store listing), a short text about the game and links to every language under the board, its files reached from one folder down (`KW_ROOT`), and hreflang links between all of them, also in the
   sitemap. They're how search engines, which crawl in English, see the game in each language. The repo has only the
   one `index.html`; the pages exist on the website. `KW_LANG` tells the
   game what was picked; dates and times follow the player's own region (`LOCALE`), with digits always 0-9.
@@ -45,6 +45,7 @@ Chinese. This page says how the game picks and loads them, how to add one, and t
    fontsource packages on npm have the files and ranges); check joined scripts in `letter-spacing: 0`.
 4. The app: the `.lproj` folders (`ios/KingWalk/<lproj>.lproj/`, `ios/KingWalkWidget/<lproj>.lproj/`) and the tag in
    both `CFBundleLocalizations` lists in `ios/project.yml`.
+   And its search title and "free in your browser" line in `scripts/web-words.json`: the words people there search for.
 5. The store: `ios/store/l10n/<locale>.json` (as `es-ES.json`) with `"from_version"`, the first app version whose
    build has the language; the locale in the screenshots list in `.github/workflows/store.yml`; and What's New for it
    in `ios/release.json` when that version ships.

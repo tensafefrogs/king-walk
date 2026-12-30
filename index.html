@@ -503,6 +503,18 @@ html.fold-h .appbar, html.fold-v .appbar, html.fold-h .appfoot, html.fold-v .app
 .appfoot a b { color: var(--accent); font-weight: 700; white-space: nowrap; unicode-bidi: isolate; }
 .appfoot .tip-x { flex: none; }
 .appfoot img.qr { width: 76px; height: 76px; border-radius: 6px; padding: 2px; background: #fff; box-sizing: border-box; image-rendering: pixelated; }          /* on a computer: scan with an iPhone (dark on light, in either theme) */
+/* the website's section under the game (scripts/langpages.py writes it into each language's page): what King Walk is,
+   the app, and every language's page */
+.about { max-width: 616px; width: calc(100% - 2 * var(--u)); margin: calc(var(--u) * 2) auto; padding-bottom: env(safe-area-inset-bottom, 0px); color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+.about h2, .about h3 { margin: 0 0 6px; color: var(--fg); font: 600 20px/1.25 var(--font-display); }
+.about h3 { margin-top: 18px; font-size: 16px; }
+.about p { margin: 0 0 8px; }
+.about ul { margin: 0 0 8px; padding-inline-start: 20px; }
+.about nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+.about a { display: inline-block; padding-block: 4px; color: var(--accent); font-weight: 700; font-size: 14px; text-decoration: none; }
+.about a:hover { text-decoration: underline; }
+.about a[aria-current] { color: var(--fg); }
+html.fold-h .about, html.fold-v .about { display: none; }
 .cele-app { margin: 10px 22px 0; font: 600 13.5px/1.4 var(--font-body); color: var(--p-deep); animation: cele-up 0.4s 0.3s ease-out both; }
 .cele-app a, .cele-app button { color: var(--p-teal); font-weight: 800; text-decoration: none; white-space: nowrap; }
 .cele-app button { all: unset; color: var(--p-teal); font-weight: 800; cursor: pointer; border-radius: 6px; }          /* Remind me at 6 pm: a link-like button */
@@ -2440,6 +2452,8 @@ function showPlaced(p, clean) {          /* clean: the last placement puzzle was
     then: () => { checkAwards(p); if (clean) setTimeout(() => whenNoCard(() => maybeAskForRating(p, "placed")), REDUCED ? 400 : 1300); },          /* after any rank award checkAwards shows (it waits 900 ms) */
     onShare: sh => { const t = RANK_GLYPH[ri] + " King Walk \u00b7 " + T("You placed at {rank}", { rank }) + " \u00b7 " + p.rating + (SHARE_URL ? "\n" + SHARE_URL : "");
       shareOut(sh, t, "share/placed"); } });
+  /* on the website, the first moment there's progress worth keeping; the other card lines wait for the daily puzzle */
+  promoLine("placed", STORE.android ? T("Never miss a day: the app reminds you and puts today's puzzle on your Home Screen.") : T("In the app, progress follows you between your devices with iCloud."));
 }
 function celebrate(ids) {
   const id = ids.shift(); if (!id || !AWARDS[id]) return;
@@ -3385,6 +3399,20 @@ function promoFoot() {
 }
 inAppBar();
 if (Promo.ok) promoFoot();
+/* the website's section under the game (scripts/langpages.py): its text hides when the game shows another language than
+   the page was written in (the main page, for a player in German), and its app part follows the device's store */
+if ($("about")) {
+  $("aboutText").hidden = $("aboutText").lang !== LANG_TAG;
+  const a = $("aboutApp");
+  if (a && !Promo.ok) a.closest(".about-app").hidden = true;
+  else if (a) {
+    Promo.link("about", a);
+    if (STORE.android) { const box = a.closest(".about-app"); box.querySelector("h3").textContent = STORE.title; box.querySelector("ul").replaceWith(Object.assign(document.createElement("p"), { textContent: STORE.pitch })); a.textContent = STORE.name + " \u203a"; }
+  }
+  /* the main page shows the player's own language: English, picked here, has to be remembered as the choice */
+  const en = $("about").querySelector('nav a[lang="en"]');
+  if (en) en.addEventListener("click", () => { try { localStorage.setItem("kw-lang", "en"); } catch (e) {} });
+}
 if (Promo.ok) {
   /* the settings the app has: shown with a link instead of a control */
   const appOnly = (row, control) => { const a = Promo.link("settings", document.createElement("a")); a.className = "app-only"; a.textContent = T("In the app \u203a"); control.hidden = true; control.after(a); $(row).hidden = false; };

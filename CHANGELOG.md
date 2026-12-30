@@ -9,6 +9,8 @@ Fixes players wouldn't notice, tooling and store plumbing stay out (the git log 
 
 ### On the website
 
+- **Easier to find in search, in every language.** Each language's page has a title and description written for the free website (they described the paid app), and a short text under the board says what King Walk is, with links to the App Store and to every language. Live on the website once merged; the apps don't have it.
+- **The card that says where you placed mentions the app,** at most once a week with the other suggestions. Website only.
 - **Performance improvements.** Live on the website; waits for the app.
 - **Fixed: the board no longer grows and shifts while you scroll in Safari.** Its size followed Safari's toolbars and the app banner as they slid away. Live on the website; the apps have no toolbars, so nothing changes there.
 - **iPhone Duo in Safari, held upright:** the page lays out as a book, the board on one page and progress on the other, as the app does, instead of a board lying across the fold. Live on the website.

@@ -14,14 +14,7 @@ import json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from langpages import STORE, VARIANTS, RTL   # the same listing for each language as its page uses
-
-
-def table(tag):
-    f = os.path.join(ROOT, 'lang', tag + '.js')
-    if not os.path.exists(f): return {}
-    s = open(f, encoding='utf-8').read()
-    return json.loads(s[s.index('{', s.index('] = ')):s.rindex('}') + 1])
+from langpages import STORE, VARIANTS, RTL, table   # the same listing for each language as its page uses
 
 
 def listing(tag):

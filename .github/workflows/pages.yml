@@ -130,7 +130,8 @@ jobs:
               open('_site/index.html', 'w').write(html)
               print('structured data: added')
               # a sitemap for search engines, and a robots.txt pointing to it (robots.txt only counts at a domain's root)
-              pages = ['', 'press/', 'support.html', 'privacy.html', 'terms.html']
+              # (not press/: it's noindex, for journalists with the link)
+              pages = ['', 'support.html', 'privacy.html', 'terms.html']
               open('_site/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                   + ''.join(f'  <url><loc>{site}{p}</loc></url>\n' for p in pages) + '</urlset>\n')
               print('sitemap.xml:', len(pages), 'pages')

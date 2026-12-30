@@ -859,11 +859,19 @@ function helpers() {
     fs.writeFileSync(path.join(site, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://example.org/</loc></url>\n</urlset>\n');
     require("child_process").execFileSync("python3", [path.join(repo, "scripts", "langpages.py"), site, "https://example.org/"]);
     const de = fs.readFileSync(path.join(site, "de", "index.html"), "utf8"), sm = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
-    check(/<html lang="de">/.test(de) && /<title>King Walk: Schachrätsel<\/title>/.test(de) && /hreflang="hi" href="https:\/\/example.org\/hi\/"/.test(de)
+    check(/<html lang="de">/.test(de) && /<title>Schachaufgaben &amp; Schachrätsel kostenlos online \| King Walk<\/title>/.test(de) && /hreflang="hi" href="https:\/\/example.org\/hi\/"/.test(de)
       && /<link rel="canonical" href="https:\/\/example.org\/de\/">/.test(de) && /url\(\.\.\/fonts\//.test(de) && /<use [^>]*href="#pc-/.test(de),
       "language page: German title, lang, canonical, hreflang, files one folder up, in-page links untouched");
     check(/<html lang="ar" dir="rtl">/.test(fs.readFileSync(path.join(site, "ar", "index.html"), "utf8")) && fs.existsSync(path.join(site, "pt-PT", "index.html")), "language page: Arabic right to left; regional pages made");
     check((sm.match(/<loc>/g) || []).length === 46 && /xhtml:link rel="alternate" hreflang="x-default"/.test(sm), "sitemap: every language page, with hreflang links", (sm.match(/<loc>/g) || []).length);
+    // what search engines read without running the page: the text under the game and a link to every language, on every
+    // page; nothing that says the free website costs money; and only hreflang codes Google takes
+    const root = fs.readFileSync(path.join(site, "index.html"), "utf8"), tagsMade = fs.readdirSync(site).filter(d => fs.existsSync(path.join(site, d, "index.html")));
+    const badPages = ["."].concat(tagsMade).filter(d => { const s = fs.readFileSync(path.join(site, d, "index.html"), "utf8"), nav = (s.match(/<footer class="about"[\s\S]*?<\/footer>/) || [""])[0];
+      return (nav.match(/<a [^>]*hreflang=/g) || []).length !== 46 || (nav.match(/<li>/g) || []).length < 6 || !/<title>[^<]+ \| King Walk<\/title>/.test(s); });
+    check(tagsMade.length === 45 && !badPages.length, "every page has its search title, the text under the game and links to every language", { made: tagsMade.length, badPages });
+    check(!/hreflang="(es-419|pt-BR)"/.test(root) && /hreflang="es"/.test(root), "hreflang codes are ones Google takes");
+    check(/content="Kostenlos im Browser/.test(de) && !/Einmal zahlen|In-App/.test(de.replace(/<script[\s\S]*?<\/script>/g, "")), "the German page's description is the free website's, not the paid app's");
     const dectx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(repo, "lang", "de.js"), "utf8"), dectx);
     const deHint = dectx.window.KW_STRINGS.de.Hint;
     const srv2 = await server.start(site), ctx2 = await b.newContext({ locale: "en-US" }), p2 = await ctx2.newPage(), bad = [], errs2 = [];
