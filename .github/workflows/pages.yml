@@ -142,6 +142,8 @@ jobs:
           PY
           # the page in each language (kingwalk.app/de/…), with hreflang links and sitemap entries (scripts/langpages.py)
           python3 scripts/langpages.py _site "$SITE_URL"
+          # three reading pages in English: kingwalk.app/learn/, /learn/mate-in-2/ and /learn/chess-forks/ (scripts/learn.js)
+          node scripts/learn.js _site "$SITE_URL"
           du -sh _site
       - uses: actions/upload-pages-artifact@v5
         with:

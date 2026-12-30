@@ -44,7 +44,7 @@ const PLATFORM_ONLY = { lang: "android" };          // the phone's per-app langu
   const page = read("index.html"), langs = JSON.parse(page.match(/var LANGS = (\[[^\]]+\])/)[1]).filter(t => t !== "en");
   const variants = JSON.parse(read("scripts/langpages.py").match(/^VARIANTS = (\[[^\]]*\])/m)[1].replace(/'/g, '"'));
   const game = ["/"].concat(langs.concat(variants).map(t => `/${t}/`)), missed = game.filter(p => !claims(p));
-  const other = ["/press/", "/privacy.html", "/terms.html", "/support.html", "/404.html", "/index.html"].concat(fs.readdirSync(ROOT).filter(d => !d.startsWith(".") && fs.statSync(path.join(ROOT, d)).isDirectory()).map(d => `/${d}/`)), taken = other.filter(claims);
+  const other = ["/press/", "/learn/", "/learn/mate-in-2/", "/learn/chess-forks/", "/privacy.html", "/terms.html", "/support.html", "/404.html", "/index.html"].concat(fs.readdirSync(ROOT).filter(d => !d.startsWith(".") && fs.statSync(path.join(ROOT, d)).isDirectory()).map(d => `/${d}/`)), taken = other.filter(claims);
   check(!missed.length && !taken.length, "the Android app opens the game's and language pages' links, and no other page's", { missed, taken }); }
 // the store scripts against pretend stores: each script prints "ok", or what went wrong
 const fake = (script, what) => { let out = ""; try { out = execFileSync("python3", ["-I", path.join(ROOT, script)], { encoding: "utf8" }).trim(); } catch (e) { out = String(e.stdout || e.message); }

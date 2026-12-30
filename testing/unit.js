@@ -872,6 +872,17 @@ function helpers() {
     check(tagsMade.length === 45 && !badPages.length, "every page has its search title, the text under the game and links to every language", { made: tagsMade.length, badPages });
     check(!/hreflang="(es-419|pt-BR)"/.test(root) && /hreflang="es"/.test(root), "hreflang codes are ones Google takes");
     check(/content="Kostenlos im Browser/.test(de) && !/Einmal zahlen|In-App/.test(de.replace(/<script[\s\S]*?<\/script>/g, "")), "the German page's description is the free website's, not the paid app's");
+    // the reading pages (scripts/learn.js): every mate they show is forced, whatever the reply, and every fork wins
+    // something; the pages have their boards, link to each other, and join the sitemap
+    { const learn = require("../scripts/learn.js"), { Chess } = require("../chess.js"); learn.build(site, "https://example.org/");
+      const forced = (id, band) => { const z = learn.puzzle(id, band), g = new Chess(z.fen); g.move(z.moves[0], { sloppy: true });
+        return g.moves().every(r => { g.move(r); const ok = g.moves().some(m => { g.move(m); const k = g.in_checkmate(); g.undo(); return k; }); g.undo(); return ok; }); };
+      const notMate = learn.MATES.filter(([id, band]) => !forced(id, band)).map(m => m[0]), notWon = learn.FORKS.filter(([id, band]) => !/x\w\d$/.test(learn.puzzle(id, band).text)).map(m => m[0]);
+      check(!notMate.length && !notWon.length, "reading pages: every mate in 2 is forced, every fork wins a piece", { notMate, notWon });
+      const pg = d => fs.readFileSync(path.join(site, d, "index.html"), "utf8"), m = pg("learn/mate-in-2"), dead = [];
+      for (const d of ["learn", "learn/mate-in-2", "learn/chess-forks"]) for (const [, u] of pg(d).matchAll(/(?:href|src)="(\.\.\/[^"]*)"/g)) if (!/support\.html$/.test(u) && !fs.existsSync(path.join(site, d, u))) dead.push(d + ": " + u);
+      check((m.match(/class="bd"/g) || []).length === 6 && (m.match(/<details>/g) || []).length === 6 && /1, 3, 7, 14 and 30 days/.test(pg("learn")) && !dead.length
+        && (fs.readFileSync(path.join(site, "sitemap.xml"), "utf8").match(/\/learn\//g) || []).length === 3, "reading pages: six boards each, the game's review days, no dead links, in the sitemap", dead); }
     const dectx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(repo, "lang", "de.js"), "utf8"), dectx);
     const deHint = dectx.window.KW_STRINGS.de.Hint;
     const srv2 = await server.start(site), ctx2 = await b.newContext({ locale: "en-US" }), p2 = await ctx2.newPage(), bad = [], errs2 = [];

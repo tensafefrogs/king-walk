@@ -9,6 +9,7 @@ Fixes players wouldn't notice, tooling and store plumbing stay out (the git log 
 
 ### On the website
 
+- **Three pages to read, in English:** how King Walk trains you (spaced repetition, mixed practice, the coach, and what the research says), and mate in 2 and chess fork puzzles with each solution explained. kingwalk.app/learn/, linked under the board. Website only.
 - **Easier to find in search, in every language.** Each language's page has a title and description written for the free website (they described the paid app), and a short text under the board says what King Walk is, with links to the App Store and to every language. Live on the website once merged; the apps don't have it.
 - **The card that says where you placed mentions the app,** at most once a week with the other suggestions. Website only.
 - **Performance improvements.** Live on the website; waits for the app.

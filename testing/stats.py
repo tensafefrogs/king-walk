@@ -91,8 +91,8 @@ def main():
         + [(f'  in {l}', f'lang/{l}', 'start') for l in sorted({e.split('/', 1)[1] for k in cols for e in c[k] if e.startswith('lang/')})]
         + [(f'  wanted {l} (not in the game)', f'lang-wanted/{l}', 'start') for l in sorted({e.split('/', 1)[1] for k in cols for e in c[k] if e.startswith('lang-wanted/')})])
     if 'web' in cols:          # page views: the path is the page's canonical address, / or /de/, without the events' prefix
-        views = {p: n for p, n in raw.items() if re.fullmatch(r'/([a-z]{2}(-[A-Za-z]{2,4})?/)?', p)}
-        print('Website visits by page (/ shows each player their own language; /de/ and the others are what search engines list)')
+        views = {p: n for p, n in raw.items() if re.fullmatch(r'/([a-z]{2}(-[A-Za-z]{2,4})?/|learn/([a-z0-9-]+/)?)?', p)}
+        print('Website visits by page (/ shows each player their own language; /de/ and the others are what search engines list; /learn/ and its two are the English reading pages)')
         for p, n in sorted(views.items(), key=lambda x: -x[1]): print(f'  {p:<34}{n:>7}')
         if not views: print('  none')
         print()

@@ -67,8 +67,11 @@ def about(tag, words, l, names, store_url, up):
     here = ' aria-current="page"'
     links = ' '.join(f'<a href="{up if k == "en" else up + k + "/"}" hreflang="{HREFLANG.get(k, k)}" lang="{k}"{here if k == tag else ""}>{h.escape(n)}</a>'
                      for k, n in names)
+    # the three reading pages are in English (scripts/learn.js), so only the English page points to them
+    learn = ('<p>More: <a href="learn/">How King Walk trains you</a> · <a href="learn/mate-in-2/">Mate in 2 puzzles</a> · '
+             '<a href="learn/chess-forks/">Chess fork puzzles</a></p>') if tag == 'en' else ''
     return (f'<footer class="about" id="about"><section id="aboutText" lang="{tag}"><h2>{h.escape(words[0])}</h2>'
-            f'<p>{h.escape(first_sentence(l))} {h.escape(words[1])}</p>{ul(WEB_POINTS)}{app}</section>'
+            f'<p>{h.escape(first_sentence(l))} {h.escape(words[1])}</p>{ul(WEB_POINTS)}{learn}{app}</section>'
             f'<nav aria-label="{h.escape(t.get("Language", "Language"), quote=True)}">{links}</nav></footer>\n')
 
 
