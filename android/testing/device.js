@@ -28,17 +28,18 @@ async function live() {
   return page;
 }
 const errs = [];
-/** whether fn becomes true on the page within 10 seconds (the phone turning or changing theme takes a moment) */
-const until = fn => live().then(p => p.waitForFunction(fn, null, { timeout: 10000 })).then(() => true, () => false);
+/** whether fn becomes true on the page within 30 seconds (the phone turning, changing theme or passing on the back
+    gesture takes a moment, and longer on a slow machine) */
+const until = fn => live().then(p => p.waitForFunction(fn, null, { timeout: 30000 })).then(() => true, () => false);
 
 let device;
-// the whole run takes about 4 minutes: if it's still going after 12, something hangs (adb, the emulator, a page that
+// the whole run takes about 4 minutes (12 on a slow machine): if it's still going after 16, something hangs (adb, the emulator, a page that
 // never answers), so say where, show the phone's log and stop, rather than wait for GitHub's limit
 setTimeout(async () => {
   console.log(`FAIL the run stopped answering after "${last}"`);
   await report();
   process.exit(1);
-}, 12 * 60 * 1000);
+}, 16 * 60 * 1000);
 /** what the phone saw: the app's crash, if any, its last log lines, and the screen (each step given 20 seconds) */
 async function report() {
   if (!device) return;
@@ -48,15 +49,50 @@ async function report() {
   console.log("--- the app's log\n" + (await sh(`logcat -d -t 400 | grep -iE "${PKG}|chromium|webview|AndroidRuntime"`)).slice(-8000));
   await within(device.screenshot({ path: path.join(out, "failed.png") }).catch(() => {}));
 }
+/* A new emulator says it has booted while Google's own apps are still starting for the first time. On a slow GitHub machine
+   that takes minutes: the phone's own screen and then the game stop answering ("ANR" in its log), and Playwright, which
+   looks the WebView up with shell commands, loses the page or never finds it (about half the runs on a slow machine,
+   December 2026). So on an emulator the Google apps the game has nothing to do with are switched off, and the test starts
+   once the phone has calmed down. A phone plugged in by hand is left alone. */
+const NOT_NEEDED = ["gm", "dialer", "apps.messaging", "youtube", "apps.youtube.music", "apps.maps", "apps.photos", "apps.docs", "calendar", "contacts",
+  "googlequicksearchbox", "apps.wellbeing", "projection.gearhead", "videos", "deskclock", "apps.nbu.files"].map(p => "com.google.android." + p).concat("com.android.chrome");
+async function settle(sh) {
+  if (!/^emulator-/.test(device.serial())) return;
+  await sh(NOT_NEEDED.map(p => `pm disable-user --user 0 ${p}`).join("; ") + " 2>/dev/null");
+  const from = Date.now(), secs = () => Math.round((Date.now() - from) / 1000);
+  let load;
+  do { await sleep(5000); load = parseFloat(await sh("cat /proc/loadavg")); } while (!(load < CALM) && secs() < 360);
+  console.log(`the phone was ${load < CALM ? "calm" : "still busy"} after ${secs()} s (load ${load})`);
+  await clear(sh);
+}
+/** answer a phone's "... isn't responding" message with Wait: it stays on top and takes the back gesture meant for the
+    game (switching such messages off isn't the way: Android then closes the slow app without asking) */
+async function clear(sh) {
+  if (!/^emulator-/.test(device.serial())) return;
+  for (let i = 0; i < 4; i++) {
+    const top = (await sh("dumpsys window | grep mCurrentFocus")).trim();
+    if (!/Not Responding|Application Error/.test(top)) return;
+    const ui = await sh("uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1; cat /data/local/tmp/ui.xml");
+    const button = id => ui.match(new RegExp(`aerr_${id}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`));
+    const wait = button("wait") || button("close");          // Close app first would stop the phone's own screen; an app that has crashed has only Close
+    console.log("the phone shows " + top + (button("wait") ? ": answered Wait" : wait ? ": closed" : ""));
+    if (wait) await sh(`input tap ${(+wait[1] + +wait[3]) >> 1} ${(+wait[2] + +wait[4]) >> 1}`);
+    await sleep(3000);
+  }
+}
+const CALM = 3;          // tasks waiting for its 2 processors, over the last minute; 10 to 30 just after the start
 (async () => {
   [device] = await _android.devices();
   if (!device) throw new Error("no device: start an emulator or connect a phone (adb devices)");
   console.log("device:", device.model(), device.serial());
   const sh = async c => (await device.shell(c)).toString();
+  await settle(sh);
   await device.installApk(fs.readFileSync(apk));
   await sh(`pm clear ${PKG}`);
   // notifications allowed up front: the permission dialog is Android's, not the game's
   await sh(`pm grant ${PKG} android.permission.POST_NOTIFICATIONS`).catch(() => {});
+
+  const focus = async () => (await sh("dumpsys window | grep mCurrentFocus")).trim();          // what's in front, if the back gesture went elsewhere
 
   /* start the app and attach to its page. Right after the phone's per-app language changes and the app is stopped,
      Playwright sometimes never sees the new WebView (twice in November 2026, at the German step, with nothing in the
@@ -119,8 +155,8 @@ async function report() {
   await shot("2-solved.png");
   // a celebration may be showing (the first solve): the back gesture closes it
   if (await (await live()).evaluate(() => !!document.querySelector(".cele:not(.out)"))) {
-    await sh("input keyevent KEYCODE_BACK"); await sleep(800);
-    check(await (await live()).evaluate(() => !document.querySelector(".cele:not(.out)")), "back closes the celebration");
+    await clear(sh); await sh("input keyevent KEYCODE_BACK");
+    check(await until(() => !document.querySelector(".cele:not(.out)")), "back closes the celebration", await focus());
   }
   const n1 = await (await live()).evaluate(() => me().n);
   check(n1 >= 1, "a puzzle was played", String(n1));
@@ -145,18 +181,18 @@ async function report() {
     "both widgets are offered", providers.split("\n").filter(l => l.includes(PKG)).slice(0, 4).join(" | "));
 
   // the menu: open it, then back closes it and the app stays open
-  await (await live()).evaluate(() => { if (!$("menu").classList.contains("open")) $("menuBtn").click(); }); await sleep(600);
-  check(await (await live()).evaluate(() => $("menu").classList.contains("open")), "the menu opens");
+  await (await live()).evaluate(() => { if (!$("menu").classList.contains("open")) $("menuBtn").click(); });
+  check(await until(() => $("menu").classList.contains("open")), "the menu opens"); await sleep(600);
   await shot("3-menu.png");
-  await sh("input keyevent KEYCODE_BACK"); await sleep(800);
-  check(await (await live()).evaluate(() => !$("menu").classList.contains("open")), "back closes the menu");
+  await clear(sh); await sh("input keyevent KEYCODE_BACK");
+  check(await until(() => !$("menu").classList.contains("open")), "back closes the menu", await focus()); await sleep(800);
   const top = await sh("dumpsys activity activities | grep -E 'topResumedActivity|mResumedActivity' | head -1");
   check(top.includes(PKG), "the app is still in front after back closed the menu", top.trim());
 
   // the daily reminder: turn it on, and alarms are set for the coming days
   await (await live()).evaluate(() => { const s = $("remindSel"); s.value = String([...s.options].map(o => o.value).find(v => +v >= 0)); s.dispatchEvent(new Event("change", { bubbles: true })); });
-  await sleep(1500);
-  const alarms = await sh(`dumpsys alarm | grep -c "${PKG}"`).catch(() => "0");
+  let alarms = "0";
+  for (let i = 0; i < 7 && !(parseInt(alarms, 10) > 0); i++) { await sleep(1500); alarms = await sh(`dumpsys alarm | grep -c "${PKG}"`).catch(() => "0"); }
   check(parseInt(alarms, 10) > 0, "reminders are scheduled", alarms.trim());
 
   // closed and opened again: the same progress
@@ -174,11 +210,12 @@ async function report() {
   // a reminder's tap opens the daily puzzle
   await sh(`am start -W -n ${ACTIVITY} --es open daily`);
   await sleep(2500);
-  check(await (await live()).evaluate(() => typeof DAILY !== "undefined" && !!DAILY), "a reminder's tap opens the daily puzzle");
+  check(await until(() => typeof DAILY !== "undefined" && !!DAILY), "a reminder's tap opens the daily puzzle");
   await shot("5-daily.png");
 
   // larger text: the page is laid out at the phone's font size
   await sh("settings put system font_scale 1.3"); await sleep(2500);
+  await until(() => /initial-scale=1\.3/.test(document.querySelector("meta[name=viewport]").content));
   const vp = await (await live()).evaluate(() => document.querySelector("meta[name=viewport]").content);
   check(/initial-scale=1\.3/.test(vp), "the page follows the phone's font size", vp);
   check(await (await live()).evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "nothing runs off the side at a bigger font size");
@@ -232,7 +269,7 @@ async function report() {
   page = await open(`-a kingwalk.android.OPEN --es open daily -p ${PKG}`);
   page.on("pageerror", e => errs.push(e.message));
   await sleep(2500);
-  check(await (await live()).evaluate(() => typeof DAILY !== "undefined" && !!DAILY), "the shortcut opens the daily puzzle");
+  check(await until(() => typeof DAILY !== "undefined" && !!DAILY), "the shortcut opens the daily puzzle");
 
   // a shared daily puzzle's link (the website's address, #daily) opens the app on it (App Links; on a phone Android
   // sends such links to the app once the site's assetlinks.json names it, here the test names the app itself)
@@ -241,7 +278,7 @@ async function report() {
     page = await open(`-a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "${process.env.SITE_URL.replace(/\/?$/, "/")}#daily" -p ${PKG}`);
     page.on("pageerror", e => errs.push(e.message));
     await sleep(2500);
-    check(await (await live()).evaluate(() => typeof DAILY !== "undefined" && !!DAILY), "a link to the daily puzzle opens it in the app");
+    check(await until(() => typeof DAILY !== "undefined" && !!DAILY), "a link to the daily puzzle opens it in the app");
   }
 
   check(!errs.length, "no page errors", errs.join(" | "));

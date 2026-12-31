@@ -81,7 +81,7 @@ jobs:
   emulator:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 50
     permissions:
       contents: write          # the screenshots branch, below
     steps:
@@ -99,7 +99,7 @@ jobs:
       - name: Play the app on an emulator (Android 13)
         id: first
         continue-on-error: true          # the next step tries again on a fresh emulator; a fault in the app fails both
-        timeout-minutes: 15          # up to 12 minutes for the test, and the emulator's start
+        timeout-minutes: 20          # up to 16 minutes for the test, and the emulator's start
         uses: reactivecircus/android-emulator-runner@v2
         with:
           # Android 13 (per-app languages need 13 or later), the image most often run on GitHub's machines. Android 15,
@@ -112,13 +112,19 @@ jobs:
           ram-size: 4096M
           cores: 2          # the machine has 4: the rest are for adb and the test
           disable-animations: true
+          # a 720 x 1600 screen at the same page size as the pixel_7's 1080 x 2400: the machine's processor draws it all, and
+          # on a slow one the full size took seconds a frame, so Android called the app stuck
+          pre-emulator-launch-script: sed -i -E '/^(hw\.lcd\.(width|height|density)|skin\.)/d; $ a hw.lcd.width=720\nhw.lcd.height=1600\nhw.lcd.density=280' "$HOME/.android/avd/test.avd/config.ini"
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: node android/testing/device.js "$(find apk -name app-debug.apk | head -1)" android-shots
-      # The emulator here sometimes falls over by itself (its own shell segfaulting, the page dropped), and once it has, a
-      # second try on it fails too (47ce8c9). So the second try starts a new emulator; a real fault in the app fails both.
+      - name: If the emulator itself crashed, say so
+        if: steps.first.outcome == 'failure'
+        run: sudo dmesg | grep -iE 'segfault|traps:|out of memory|killed process' | tail || true
+      # Rarely the emulator itself crashes (in its drawing thread: once in some 60 tries on slowed-down machines, December
+      # 2026), and a second try on it fails too. So the second try starts a new emulator; a real fault in the app fails both.
       - name: Once more, on a fresh emulator
         if: steps.first.outcome == 'failure'
-        timeout-minutes: 15
+        timeout-minutes: 20
         uses: reactivecircus/android-emulator-runner@v2
         with:
           # Android 13 (per-app languages need 13 or later), the image most often run on GitHub's machines. Android 15,
@@ -131,6 +137,9 @@ jobs:
           ram-size: 4096M
           cores: 2          # the machine has 4: the rest are for adb and the test
           disable-animations: true
+          # a 720 x 1600 screen at the same page size as the pixel_7's 1080 x 2400: the machine's processor draws it all, and
+          # on a slow one the full size took seconds a frame, so Android called the app stuck
+          pre-emulator-launch-script: sed -i -E '/^(hw\.lcd\.(width|height|density)|skin\.)/d; $ a hw.lcd.width=720\nhw.lcd.height=1600\nhw.lcd.density=280' "$HOME/.android/avd/test.avd/config.ini"
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: node android/testing/device.js "$(find apk -name app-debug.apk | head -1)" android-shots
       - uses: actions/upload-artifact@v6
