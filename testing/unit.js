@@ -32,6 +32,12 @@ function translations() {
   const LANGS = JSON.parse(html.match(/var LANGS = (\[[^\]]+\])/)[1]);
   const lacking = [...LANGS.filter(t => t !== "en"), "pt-PT", "es-ES", "zh-Hant"].filter(t => !(C[t] && C[t].every(Boolean)));
   check(!lacking.length, "cta.js has the Play card in every language (python3 scripts/cta.py)", lacking);
+  // the browser breaks a long word with U+2010, which the Latin fonts leave out: a script's font that claims it is
+  // downloaded for English text whenever a word is broken (the Arabic one was, now and then)
+  const claims = [...html.matchAll(/@font-face\s*\{[^}]*\}/g)].map(m => m[0]).filter(f => /unicode-range/.test(f) && !/-latin-/.test(f)
+    && f.match(/unicode-range:([^;}]*)/)[1].split(",").some(r => { const [lo, hi = lo] = r.trim().slice(2).split("-").map(x => parseInt(x, 16)); return lo <= 0x2011 && hi >= 0x2010; }))
+    .map(f => f.match(/fonts\/([^)]*)/)[1]);
+  check(!claims.length, "no other script's font claims the hyphen a broken word gets", claims);
   for (const f of ["support.html", "privacy.html", "terms.html"]) { const pg = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
     check(/<a class="play" id="play" href="\.\/">/.test(pg) && /<script src="cta\.js">/.test(pg), f + " starts with the Play card"); }
   return Object.keys(langs);
